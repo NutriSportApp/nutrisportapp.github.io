@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mon programme</title>
+<meta name="theme-color" content="#f2f3ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a100e" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Mon programme">
+<meta name="author" content="Dilahk">
+<meta name="description" content="Séances du soir, régime et suivi du poids sur 13 semaines.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+/* VOICE: encourageant, calme, pratique : un carnet de bord qu'on ouvre chaque jour
+   LOOK: appli iOS sobre : grands titres, cartes blanches à ombre douce, barre d'onglets givrée
+   COLOUR and TYPE: vert émeraude dominant, mangue en accent, corail pour l'alerte ; police système (SF Pro sur iPhone) */
+:root{color-scheme:light dark;
+--bg:light-dark(#f2f3ef,#0a100e);--card:light-dark(#fff,#141c19);--card2:light-dark(#f6f7f4,#1a2420);
+--ink:light-dark(#111a16,#eef3f0);--mute:light-dark(#69766f,#94a59d);--line:light-dark(#e6e8e2,#25302b);
+--g:light-dark(#17604a,#5cc49a);--g2:light-dark(#0d3f31,#2f8a67);--gs:light-dark(#e2f0e9,#16302a);
+--acc:light-dark(#17604a,#1f7a5e);--acc2:light-dark(#0d3f31,#0f4232);--m:#f39c38;--c:light-dark(#d4432d,#ff7b65);--shc:light-dark(rgba(20,40,30,.07),rgba(0,0,0,.35))}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.app{max-width:560px;margin:0 auto;padding:env(safe-area-inset-top) 16px calc(100px + env(safe-area-inset-bottom))}
+header.top{padding:22px 2px 6px}
+header.top h1{margin:0;font-size:32px;line-height:1.12;font-weight:800;letter-spacing:-.025em}
+header.top p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.hrow{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.over{color:var(--g);font-size:14px;font-weight:700;margin-bottom:2px}
+.pill{font:inherit;font-size:14px;font-weight:700;background:var(--gs);color:var(--g);border:0;border-radius:99px;height:34px;padding:0 14px;cursor:pointer;flex:none;margin-bottom:4px}
+.strip{display:flex;align-items:center;gap:4px;margin:14px 0 6px}
+.strip .sa{flex:none;width:28px;height:44px;border:0;background:none;color:var(--mute);font-size:24px;cursor:pointer;padding:0}
+.days{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.d7{font:inherit;border:0;background:var(--card);box-shadow:0 1px 2px var(--shc);border-radius:14px;padding:6px 0 7px;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;color:var(--ink)}
+.d7 span{font-size:11px;font-weight:600;color:var(--mute)}
+.d7 b{font-size:17px;line-height:1.2}
+.d7 i{width:6px;height:6px;border-radius:50%;background:transparent}
+.d7 i.se{background:var(--m)}.d7 i.ok{background:var(--g)}
+.d7.td b{color:var(--g)}
+.d7.on{background:var(--acc);color:#fff;box-shadow:0 4px 12px color-mix(in srgb,var(--g) 35%,transparent)}
+.d7.on span,.d7.on b{color:#fff}.d7.on i.ok{background:#fff}
+h2{font-size:13px;margin:28px 4px 8px;line-height:1.2;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:700}
+.card{background:var(--card);border:0;border-radius:20px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 2px var(--shc),0 6px 20px var(--shc)}
+.hero{display:flex;gap:16px;align-items:center;margin:14px 0 4px;padding:16px 18px;border-radius:24px;color:#fff;background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 10px 28px color-mix(in srgb,var(--g) 30%,transparent)}
+.hero .ring{width:92px;height:92px;flex:none}
+.hero .ring circle:first-child{stroke:rgba(255,255,255,.2)}
+.hero b{font-size:19px;display:block;line-height:1.25;letter-spacing:-.01em}
+.hero span{opacity:.85;font-size:14px}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line);cursor:pointer}
+.chk:first-of-type{border-top:0}
+.chk input{appearance:none;-webkit-appearance:none;flex:none;width:26px;height:26px;border:2px solid light-dark(#c5d0ca,#3b4b44);border-radius:50%;margin:1px 0 0;display:grid;place-items:center;cursor:pointer;background:transparent;transition:background .15s,border-color .15s}
+.chk input:checked{background:var(--acc);border-color:var(--acc)}
+.chk input:checked::after{content:"";width:11px;height:6px;border:2.5px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.chk input:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--m);outline-offset:2px}
+.chk .n{font-weight:600}.chk .d{color:var(--mute);font-size:14px;line-height:1.4}
+.chk.done .n{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--mute)}
+.reps{margin-left:auto;font-weight:700;color:var(--g);white-space:nowrap;font-size:14px;padding-left:8px;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;background:var(--gs);color:var(--g);border-radius:99px;padding:3px 12px;font-size:13px;font-weight:700}
+.warn{background:light-dark(#fff2ee,#271612);box-shadow:none}
+.warn b{color:var(--c)}
+.note{color:var(--mute);font-size:13px;line-height:1.45}
+select,input[type=number],input[type=date]{font:inherit;font-size:16px;height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card2);color:var(--ink);padding:0 12px;width:100%;-webkit-appearance:none;appearance:none}
+input[type=date]{display:flex;align-items:center}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 18px) 21px,calc(100% - 13px) 21px;background-size:5px 5px;background-repeat:no-repeat}
+.btn{font:inherit;font-weight:700;background:var(--acc);color:#fff;border:0;border-radius:14px;height:50px;padding:0 18px;cursor:pointer;box-shadow:0 4px 14px color-mix(in srgb,var(--g) 28%,transparent)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:var(--gs);color:var(--g);box-shadow:none}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+label.f{display:block;font-size:13px;color:var(--mute);font-weight:600;margin-bottom:4px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.kpi{background:var(--card);border-radius:18px;padding:12px;box-shadow:0 1px 2px var(--shc),0 6px 20px var(--shc)}
+.kpi b{display:block;font-size:clamp(19px,5.6vw,24px);line-height:1.15;white-space:nowrap;letter-spacing:-.02em}
+.kpi span{font-size:12px;color:var(--mute);font-weight:600}
+.fig{position:relative;height:200px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+td,th{padding:9px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child,th:first-child{text-align:left}th{font-size:12px;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.del{background:none;border:0;color:var(--mute);cursor:pointer;min-width:36px;min-height:36px;font-size:18px}
+ul.l{margin:2px 0;padding:0;list-style:none}ul.l li{margin:0;padding:7px 0 7px 18px;position:relative;border-top:1px solid var(--line)}ul.l li:first-child{border-top:0}
+ul.l li::before{content:"";position:absolute;left:2px;top:15px;width:6px;height:6px;border-radius:50%;background:var(--m)}
+.weeks{display:grid;gap:6px}
+.wk{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--card);box-shadow:0 1px 2px var(--shc)}
+.wk.now{box-shadow:0 0 0 2px var(--m),0 6px 18px var(--shc)}
+.wk.past{opacity:.55}
+.wk b{font-size:14px}.wk span{font-size:14px;color:var(--mute)}
+.ph{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:color-mix(in srgb,var(--card) 82%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--line);display:flex;justify-content:center;padding:6px 4px env(safe-area-inset-bottom)}
+nav.tabs a{flex:1;max-width:130px;text-align:center;padding:2px 2px 8px;color:var(--mute);text-decoration:none;font-size:11px;font-weight:600;letter-spacing:.01em}
+nav.tabs a svg{display:block;margin:0 auto 2px;width:56px;height:30px;padding:3px 16px;border-radius:99px;transition:background .2s}
+nav.tabs a.on{color:var(--g)}nav.tabs a.on svg{background:var(--gs)}
+.sv{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translate(-50%,8px);font-size:13px;font-weight:600;background:var(--ink);color:var(--bg);border-radius:99px;padding:7px 14px;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;z-index:6}
+.sv.on{opacity:1;transform:translate(-50%,0)}
+a{color:var(--g);font-weight:600}
+.fx{display:block;width:100%;max-width:340px;height:auto;margin:8px auto;background:#f1f3f2;border-radius:16px}
+.fx .sk{fill:#eceef1}.fx .skf{fill:#cdd3d9}.fx .ol>*{stroke:#6f7880;stroke-width:2.2;stroke-linejoin:round}.fx .fi>*{stroke:none}
+.fx .mu{fill:#e5533d}.fx .muf{fill:#c24a3b}.fx ellipse.mu{stroke:#b8402c;stroke-width:.5}
+.fx .gs{fill:#8c96a0;stroke:none}.fx .gh{opacity:.16}.fx .hr{fill:#5f666d}
+.fx .pr{stroke:#c7b089;stroke-width:3}.fx .pf{fill:#dcc9a3}.fx .gr{stroke:#d3d8dd;stroke-width:1.5}.fx .tw{stroke:var(--m);stroke-width:3;stroke-linecap:round}.fx .bl{fill:#e5533d;opacity:.35}.fx .so{fill:rgba(40,50,60,.1)}
+.mus{font-size:13px;color:var(--mute);margin:2px 0 6px;text-align:center}.mus i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#e5533d;margin-right:5px}
+.kn{margin:6px 0;font-size:14px;color:var(--ink)}
+.tfig{margin:8px auto 4px;width:100%;max-width:420px}
+.tm .fx{max-width:420px;background:#f1f3f2}
+.tm .mus{color:rgba(255,255,255,.85)}
+.tm .big{font-size:clamp(64px,22vw,120px)}
+.ex{border-top:1px solid var(--line)}.ex:first-of-type{border-top:0}
+.ex .chk{border-top:0}
+.ex details{margin:-6px 0 10px 38px;font-size:14px;color:var(--mute)}
+.ex summary{cursor:pointer;color:var(--g);font-weight:600;min-height:32px;display:flex;align-items:center;list-style:none}
+.ex summary::-webkit-details-marker{display:none}
+.ex summary::after{content:"›";margin-left:6px;font-size:18px;transition:transform .2s}.ex details[open] summary::after{transform:rotate(90deg)}
+.ex details ul{margin:4px 0;padding-left:18px}
+.grp{font-size:12px;font-weight:700;color:var(--g);margin:16px 0 2px;text-transform:uppercase;letter-spacing:.05em}
+.knee{color:var(--c);font-weight:600}
+.go{width:100%;margin-top:12px}
+.sup{padding:0}
+.sup summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 16px}
+.sup summary::-webkit-details-marker{display:none}
+.sup summary::after{content:"›";margin-left:auto;font-size:22px;color:var(--mute);transition:transform .2s}.sup[open] summary::after{transform:rotate(90deg)}
+.sup .bd2{padding:0 16px 14px;border-top:1px solid var(--line)}
+.sup .ic{flex:none;width:36px;height:36px;border-radius:11px;background:var(--gs);color:var(--g);display:grid;place-items:center;font-weight:800;font-size:15px}
+.buy{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:8px 14px;border-radius:99px;background:var(--gs);text-decoration:none;font-size:14px}
+.row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.row2 .btn{flex:1 1 140px}
+.tm{position:fixed;inset:0;background:linear-gradient(160deg,#17604a,#0d3f31);color:#fff;z-index:9;display:none;flex-direction:column;padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));text-align:center}
+.tm.on{display:flex}
+.tm .ph2{font-size:14px;opacity:.85}
+.tm .nm{font-size:clamp(26px,7vw,40px);font-weight:800;line-height:1.1;margin:10px 0 6px;text-wrap:balance;letter-spacing:-.02em}
+.tm .cs{opacity:.9;max-width:420px;margin:0 auto;font-size:15px}
+.tm .big{font-size:clamp(88px,30vw,160px);font-weight:800;line-height:1;margin:auto 0 8px;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.tm.rest{background:linear-gradient(160deg,#34433d,#1f2a26)}
+.tm .nx{opacity:.85;font-size:15px;margin-bottom:16px}
+.tm .bar{height:6px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden;margin-bottom:16px}.tm .bar i{display:block;height:100%;background:var(--m)}
+.tm .bt{display:flex;gap:10px}.tm .bt button{flex:1;height:54px;border:0;border-radius:16px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;background:rgba(255,255,255,.16);color:#fff}
+.tm .bt button.main{background:#fff;color:#17604a}
+@media(prefers-reduced-motion:no-preference){.ring circle.p{transition:stroke-dashoffset .5s ease}}
+.credit{text-align:center;color:var(--mute);font-size:12px;font-weight:600;letter-spacing:.02em;margin:32px 0 0}
+</style>
+</head>
+<body>
+<div class="sv" id="sv">Enregistré</div>
+<div class="app" id="app"><p style="padding:24px 0">Chargement du programme…</p></div>
+<div class="tm" id="tm" role="dialog" aria-modal="true" aria-label="Séance guidée"></div>
+<nav class="tabs" id="tabs">
+  <a href="#aujourdhui" data-v="aujourdhui"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Aujourd'hui</a>
+  <a href="#regime" data-v="regime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21c-5 0-8-4-8-9 4 0 8 2 8 9zM12 21c0-7 4-12 8-13 0 7-3 13-8 13z"/></svg>Régime</a>
+  <a href="#suivi" data-v="suivi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19h16M6 15l4-4 3 3 5-6"/></svg>Suivi</a>
+  <a href="#feuille" data-v="feuille"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg>Feuille de route</a>
+</nav>
+<script>
+{
+// ---------- Régime et feuille de route (dossier de référence) ----------
+const START = new Date(2026, 11, 7), WEEKS = 13; // régime : 3 mois à partir du lundi 7 déc. 2026
+const PCOL = ["#9cc9b2", "#f4a340", "#1f5a45"];
+const REGIME = [
+  ["pdj", "Petit-déjeuner", "Salade de fruits frais + pollen frais, thé vert"],
+  ["gae", "4 gélules GAE", "Au petit-déjeuner, avant le thé"],
+  ["mgel", "Avant le déjeuner", "4 Algue-Iode + 2 Tricatione, 15 min avant"],
+  ["midi", "Déjeuner végétarien", "Légumes vapeur, crudités, quinoa, oléagineux, graines"],
+  ["sgel", "Avant le dîner", "2 Xenosulf + 2 Hepaclem"],
+  ["soir", "Dîner protéiné", "Poisson, œufs ou viande + salade verte (½ colza, ½ olive, beaucoup de vinaigre de cidre), pas de soupe"],
+  ["eau", "Boisson", "Rien pendant les repas, eau peu minéralisée"],
+  ["sans", "Rien de la liste à supprimer", "Pas de laitiers, pain, céréales, charcuterie, sucres industriels, sel"]
+];
+const TODO = [
+  ["genou", "Prendre rendez-vous chez un kiné pour le genou gauche (conseil du chirurgien)"],
+  ["iode", "Avis médical sur l'iode (Xenosulf, Algue-Iode), surtout pour la thyroïde"],
+  ["lestum", "Commander Tricatione et Xenosulf chez Le Stum"],
+  ["hepa", "Acheter Hepaclem Phyto en pharmacie"],
+  ["mes", "Se peser et prendre ses mesures le lundi 7 décembre"]
+];
+const JOURS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+const MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+const SUPPS = [
+  {n: "Pollen frais de bruyère", m: "Petit-déjeuner, avec la salade de fruits", u: "https://www.pollenergie.fr/17-pollen-frais-de-bruyere-fleurs-sauvages.html", o: "Pollenergie (Aristée), barquette de 250 g, 25,40 €",
+   c: "Pollen frais de bruyère (Erica), avec un peu d'autres pollens de la flore. Sans colorant ni conservateur.",
+   b: "Aider le corps à éliminer, équilibre acido-basique, microcirculation (rutine), apport de fibres et de minéraux dont le zinc.",
+   d: "Fabricant : 1 cuillère à soupe (12 à 15 g) par jour, avec des fruits, jamais dans un aliment chaud. Commencer par 1 cuillère à café si l'intestin est sensible.",
+   w: "Garder au congélateur, ne pas laisser ouvert plus de 72 h. Peut ballonner au début. Prudence en cas d'allergie aux pollens."},
+  {n: "GAE (Phytaroma, Naturactive)", m: "Petit-déjeuner, avant le thé : 4 gélules", u: "https://www.atida.fr/naturactive-phytaroma-gae-45-capsules.html", o: "Atida, boîte de 45 capsules",
+   c: "Huiles essentielles de menthe poivrée (12,9 mg), girofle, thym, lavande et cannelle de Ceylan (4,3 mg chacune), dans de l'huile d'arachide.",
+   b: "Confort respiratoire.",
+   d: "Fabricant : 3 à 4 capsules par jour avant les repas, avec un grand verre d'eau.",
+   w: "Réservé aux adultes. Contient de l'huile d'arachide (allergie)."},
+  {n: "Iode Ascophyllum nodosum bio (Algue-Iode)", m: "Midi, 15 min avant le déjeuner : 4 gélules selon le régime", u: "https://www.labo-lestum.fr/products/iode-ascophyllum-nodosum", o: "Laboratoires Le Stum, pilulier de 120 gélules, 21 €",
+   c: "Poudre d'algue Ascophyllum nodosum (215 mg par gélule), soit 150 µg d'iode naturel par gélule (100 % de l'apport de référence).",
+   b: "L'iode contribue au fonctionnement normal de la thyroïde, du système nerveux et des fonctions cognitives.",
+   d: "Fabricant : 1 gélule par jour, le soir pendant un repas, en cure de 1 à 2 mois.",
+   w: "Le régime en prévoit 4 par jour, soit 600 µg d'iode, quatre fois la dose du fabricant. Avec le Xenosulf, on dépasse la limite haute de 600 µg par jour fixée par l'EFSA. Déconseillé en cas de traitement pour la thyroïde. À valider avec un médecin avant de commencer."},
+  {n: "Tricatione", m: "Midi, 15 min avant le déjeuner : 2 gélules", u: "https://www.labo-lestum.fr/products/tricatione", o: "Laboratoires Le Stum, 60 gélules 29 € ou 120 gélules 53 €",
+   c: "Pour 4 gélules : extrait de prêle (1 600 mg, dont 32 mg de silice), vitamine D3 végétale (5 µg), huile d'avocat bio, extrait minéral d'eau de mer.",
+   b: "Soutien des os, des articulations et des dents ; souplesse des articulations et reminéralisation (prêle) ; la vitamine D contribue à des os et des dents normaux.",
+   d: "Fabricant : 2 à 4 gélules par jour pendant les repas, en cure de 2 mois.",
+   w: "Pas de contre-indication particulière selon le fabricant, hors allergie à un composant."},
+  {n: "Xénosulf", m: "Soir, avant le dîner : 2 comprimés", u: "https://www.labo-lestum.fr/products/xenosulf", o: "Laboratoires Le Stum, pilulier de 80 comprimés, 30 €",
+   c: "Pour 2 comprimés : algue Himanthalia elongata (450 mg), pissenlit (450 mg), chlorelle bio (400 mg), romarin (160 mg), olivier (125 mg), spiruline (15 mg), iode (60 µg), sélénium (45 µg).",
+   b: "Soutien du foie et de la vésicule biliaire, détoxication ; le fabricant le présente aussi pour aider à éliminer les métaux comme le mercure.",
+   d: "Fabricant : 2 comprimés par jour, comme le régime, mais un à midi et un le soir, en fin de repas plutôt qu'avant. Cure de 40 à 80 jours.",
+   w: "Contient de l'iode et des sulfites. Déconseillé en cas d'ulcère, d'obstruction des voies biliaires, d'insuffisance cardiaque ou rénale, ou d'allergie aux astéracées."},
+  {n: "Hepaclem Phyto (Nutriclem)", m: "Soir, avant le dîner : 2 comprimés", u: "https://www.atida.fr/hepaclem-phyto-boite-de-30-comprimes.html", o: "Atida ou pharmacie, boîte de 30 comprimés, environ 11,70 €",
+   c: "Pour 6 comprimés : extraits d'artichaut (360 mg), de boldo (360 mg), de curcuma (240 mg) et de kinkéliba (240 mg).",
+   b: "Digestion et confort intestinal (artichaut), foie et voies biliaires (boldo, curcuma), élimination de la bile (kinkéliba).",
+   d: "Fabricant : 1 à 2 comprimés avant chacun des 3 repas, avec un grand verre d'eau.",
+   w: "Contient du lactose, alors que le régime exclut les laitiers. Demander conseil en cas de problème de foie ou de vésicule."}
+];
+const FIELDS = [["poids", "Poids (kg)"], ["taille", "Tour de taille (cm)"], ["poitrine", "Tour de poitrine (cm)"], ["hanches", "Tour de hanches (cm)"]];
+
+// ---------- Outils ----------
+const ymd = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const parse = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const addD = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const dayIdx = d => Math.round((parse(ymd(d)) - START) / 864e5);
+const weekOf = d => Math.floor(dayIdx(d) / 7) + 1;
+const fmt = d => JOURS[d.getDay()] + " " + d.getDate() + " " + MOIS[d.getMonth()];
+const cap = s => s.replace(/^./, c => c.toUpperCase());
+const num = v => { const n = Number(v); return v !== "" && v != null && isFinite(n) ? n : null; };
+const f1 = n => n.toLocaleString("fr-FR", {maximumFractionDigits: 1});
+const esc = v => String(v).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const mmss = s => s >= 60 ? Math.floor(s / 60) + " min" + (s % 60 ? " " + (s % 60) + " s" : "") : s + " s";
+
+// ---------- Programme d'exercices (programme.json) ----------
+let P = null, EX = {}, SE = {}, CAL = {};
+const phaseOfWeek = w => P.phases.findIndex(p => w >= p.semaines[0] && w <= p.semaines[1]);
+function seanceFor(d) {
+  const c = CAL[ymd(d)];
+  if (c) return {s: SE[c.seance], opt: c.optionnelle};
+  return null;
+}
+const items = se => [
+  ...se.echauffement.map(x => ({k: "e:" + x.exercice, id: x.exercice, g: "Échauffement", t: mmss(x.duree_s), s: x.duree_s})),
+  ...se.circuit.exercices.map(id => ({k: "c:" + id, id, g: `Circuit · ${se.circuit.tours} tours · ${se.circuit.travail_s} s d'effort, ${se.circuit.repos_s} s de repos`, t: se.circuit.tours + " × " + se.circuit.travail_s + " s"})),
+  ...se.retour_au_calme.map(x => ({k: "r:" + x.exercice, id: x.exercice, g: "Retour au calme", t: mmss(x.duree_s), s: x.duree_s}))
+];
+
+// ---------- Stockage : sur cet appareil (localStorage) ----------
+let days = {}, todo = {}, cur = new Date();
+const KEY = "prog-v1", BK = "prog-backup-at";
+try { const c = JSON.parse(localStorage.getItem(KEY) || "{}"); days = c.days || {}; todo = c.todo || {}; } catch (e) {}
+const sv = document.getElementById("sv"); let svT;
+const flash = t => { sv.textContent = t; sv.classList.add("on"); clearTimeout(svT); svT = setTimeout(() => sv.classList.remove("on"), 1400); };
+const cache = () => { try { localStorage.setItem(KEY, JSON.stringify({days, todo})); return true; } catch (e) { return false; } };
+const saved = () => flash(cache() ? "Enregistré" : "Impossible d'enregistrer sur cet appareil");
+const saveDay = k => saved();
+const saveTodo = () => saved();
+const day = k => days[k] || (days[k] = {});
+
+// ---------- Animations des exercices (bonhomme en SVG) ----------
+// Repère : sol à y=0, y vers le haut, x de 0 à 200. Angles en degrés (0 = vers la droite, 90 = vers le haut).
+// Vue de profil ("s", regard vers la droite) ou de face ("f"). Membre 0 = proche (ou droit), 1 = loin (ou gauche).
+const L = {t: 34, u: 20, f: 18, th: 24, sh: 24, ft: 8};
+const rad = a => a * Math.PI / 180, deg = a => a * 180 / Math.PI;
+const pt = (o, a, l) => [o[0] + l * Math.cos(rad(a)), o[1] + l * Math.sin(rad(a))];
+const ang = (a, b) => deg(Math.atan2(b[1] - a[1], b[0] - a[0]));
+function ik(o, t, l1, l2, s) {
+  const dx = t[0] - o[0], dy = t[1] - o[1], d = Math.max(Math.abs(l1 - l2) + .01, Math.min(l1 + l2 - .01, Math.hypot(dx, dy)));
+  const b = deg(Math.atan2(dy, dx)), a = deg(Math.acos((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d)));
+  const u = b + s * a, j = pt(o, u, l1); return [u, ang(j, t)];
+}
+const ST = {x: 100, y: 49, t: 90, ar: [[-90, -90], [-90, -90]], lg: [[-90, -90], [-90, -90]]};
+const FR = {x: 100, y: 49, t: 90, ar: [[-75, -75], [-105, -105]], lg: [[-86, -90], [-94, -90]]};
+const SUP = {x: 104, y: 6, t: 180, ar: [[-2, -2], [-2, -2]], lg: [{to: [130, 1], b: 1}, {to: [130, 1], b: 1}]}; // allongé sur le dos, tête à gauche
+const PRO = {x: 82, y: 7, t: 0, ht: 10, ft: [235, 235], ar: [[0, 0], [0, 0]], lg: [[180, 180], [180, 180]]}; // allongé sur le ventre, tête à droite
+const K = (b, o) => Object.assign({}, b, o);
+// corps gainé depuis les pieds (fx) avec un angle a, mains vers une cible
+const plank = (fx, a, hand, b = -1) => { const h = pt([fx, 0], a, L.th + L.sh); return {x: h[0], y: h[1], t: a, lg: [[a + 180, a + 180], [a + 180, a + 180]], ar: [{to: hand, b}, {to: [hand[0] - 1, hand[1]], b}]}; };
+const wall = x => `<line x1="${x}" y1="0" x2="${x}" y2="112" class="pr"/>`;
+const table = (x1, x2, h) => `<rect x="${x1}" y="${h - 4}" width="${x2 - x1}" height="4" rx="1" class="pf"/><line x1="${x1 + 4}" y1="${h - 4}" x2="${x1 + 4}" y2="0" class="pr"/><line x1="${x2 - 4}" y1="${h - 4}" x2="${x2 - 4}" y2="0" class="pr"/>`;
+const chairR = (x, seat, back) => `<line x1="${x}" y1="${seat}" x2="${x + 26}" y2="${seat}" class="pr"/><line x1="${x + 26}" y1="0" x2="${x + 26}" y2="${back}" class="pr"/><line x1="${x + 2}" y1="0" x2="${x + 2}" y2="${seat}" class="pr"/>`;
+const chairL = (x, seat, back) => `<line x1="${x}" y1="${seat}" x2="${x + 26}" y2="${seat}" class="pr"/><line x1="${x}" y1="0" x2="${x}" y2="${back}" class="pr"/><line x1="${x + 24}" y1="0" x2="${x + 24}" y2="${seat}" class="pr"/>`;
+const mat = `<rect x="40" y="0" width="140" height="2.5" rx="1" class="pf" opacity=".5"/>`;
+const bridgeUp = {x: 106, y: 21, t: 207, ht: -27};
+const SL = {x: 104, y: 7, t: 180, ht: 0, ar: [[-6, -6], [182, 100]]}; // couché sur le côté, tête à gauche
+const sup = o => K(SUP, o);
+const ANIM = {
+  marche_sur_place: {d: 1100, k: [K(ST, {lg: [[-15, -100], [-90, -90]], ar: [[-125, -105], [-55, -10]]}), K(ST, {lg: [[-90, -90], [-15, -100]], ar: [[-55, -10], [-125, -105]]})]},
+  cercles_bras: {v: "f", d: 1200, k: [K(FR, {ar: [[18, 30], [162, 150]]}), K(FR, {ar: [[0, 0], [180, 180]]}), K(FR, {ar: [[-18, -30], [198, 210]]}), K(FR, {ar: [[0, 0], [180, 180]]})]},
+  rotations_buste: {v: "f", d: 2600, k: [K(FR, {ar: [[0, 0], [-15, 0]]}), K(FR, {ar: [[195, 180], [180, 180]]})]},
+  pas_chasses: {v: "f", d: 2800, k: [K(FR, {x: 82, y: 47}), K(FR, {x: 92, y: 46, lg: [[-68, -88], [-112, -92]]}), K(FR, {x: 102, y: 47}), K(FR, {x: 112, y: 46, lg: [[-68, -88], [-112, -92]]}), K(FR, {x: 122, y: 47}), K(FR, {x: 112, y: 46, lg: [[-68, -88], [-112, -92]]}), K(FR, {x: 102, y: 47}), K(FR, {x: 92, y: 46, lg: [[-68, -88], [-112, -92]]})]},
+  boxe_dans_le_vide: {d: 900, k: [K(ST, {t: 86, y: 47, lg: [[-72, -95], [-108, -90]], ar: [[2, 2], [-60, 75]]}), K(ST, {t: 86, y: 47, lg: [[-72, -95], [-108, -90]], ar: [[-60, 75], [2, 2]]})]},
+  crunch_debout_oblique: {d: 2600, k: [K(ST, {ar: [[60, 194], [66, 192]]}), K(ST, {t: 78, ar: [[40, 170], [46, 172]], lg: [[-10, -95], [-90, -90]]}), K(ST, {ar: [[60, 194], [66, 192]]}), K(ST, {t: 78, ar: [[40, 170], [46, 172]], lg: [[-90, -90], [-10, -95]]})]},
+  pompe_mur: {d: 2600, p: wall(157), k: [plank(95, 73, [157, 80]), plank(95, 62, [157, 80], -1)]},
+  pompe_inclinee: {d: 2600, p: table(136, 190, 49), k: [plank(70, 58, [146, 49]), plank(70, 47, [146, 49])]},
+  pompe_basse: {d: 2600, p: `<rect x="116" y="0" width="64" height="24" rx="3" class="pf" opacity=".55"/><rect x="172" y="0" width="10" height="54" rx="3" class="pf" opacity=".55"/>`, k: [plank(40, 41, [127, 25]), plank(40, 31, [127, 25])]},
+  pression_paumes: {v: "f", d: 1600, k: [K(FR, {ar: [{to: [101, 72], b: 1}, {to: [99, 72], b: -1}]}), K(FR, {ar: [{to: [100.5, 78], b: 1}, {to: [99.5, 78], b: -1}]})]},
+  tirage_serviette: {v: "f", d: 1800, tw: 1, k: [K(FR, {ar: [{to: [128, 78], b: -1}, {to: [72, 78], b: 1}]}), K(FR, {ar: [{to: [143, 81], b: -1}, {to: [57, 81], b: 1}]})]},
+  anges_mur: {v: "f", d: 3000, p: `<rect x="40" y="0" width="120" height="112" class="pf" opacity=".18"/>`, k: [K(FR, {y: 48, ar: [[0, 90], [180, 90]]}), K(FR, {y: 48, ar: [[55, 80], [125, 100]]})]},
+  ytw_allonge: {d: 2400, p: mat + `<rect x="128" y="2" width="12" height="4" rx="2" class="pf"/>`, k: [K(PRO, {ar: [[6, 6], [6, 6]]}), K(PRO, {ar: [[22, 22], [22, 22]]})]},
+  superman_alterne: {d: 2600, p: mat, k: [K(PRO, {}), K(PRO, {t: 4, ar: [[14, 14], [0, 0]], lg: [[180, 180], [168, 168]]}), K(PRO, {}), K(PRO, {t: 4, ar: [[0, 0], [14, 14]], lg: [[168, 168], [180, 180]]})]},
+  superman: {d: 2400, p: mat, k: [K(PRO, {}), K(PRO, {t: 7, ht: 18, ar: [[14, 14], [14, 14]], lg: [[168, 168], [168, 168]]})]},
+  bascule_bassin: {d: 3000, p: mat, k: [sup({y: 8, t: 184}), sup({y: 5, t: 176})]},
+  dead_bug_facile: {d: 3200, p: mat, k: [sup({ar: [[90, 90], [92, 92]], lg: [[88, 0], [90, 0]]}), sup({ar: [[168, 172], [92, 92]], lg: [[88, 0], [90, 0]]}), sup({ar: [[90, 90], [92, 92]], lg: [[88, 0], [90, 0]]}), sup({ar: [[92, 92], [168, 172]], lg: [[88, 0], [90, 0]]})]},
+  dead_bug: {d: 3400, p: mat, k: [sup({ar: [[90, 90], [92, 92]], lg: [[88, 0], [90, 0]]}), sup({ar: [[168, 172], [92, 92]], lg: [[88, 0], [12, 6]]}), sup({ar: [[90, 90], [92, 92]], lg: [[88, 0], [90, 0]]}), sup({ar: [[92, 92], [168, 172]], lg: [[12, 6], [90, 0]]})]},
+  toucher_talons: {d: 1600, p: mat, k: [sup({t: 168, ar: [[-14, -8], [-6, -4]]}), sup({t: 168, ar: [[-6, -4], [-14, -8]]})]},
+  crunch: {d: 3000, p: mat, rel: 1, k: [sup({ar: [[60, 160], [64, 158]]}), sup({t: 152, ar: [[60, 160], [64, 158]]})]},
+  gainage_incline: {d: 3000, p: table(122, 176, 27), k: [K(plank(58, 35, [0, 0]), {ar: [[-90, 0], [-90, 0]]}), K(plank(58, 35.6, [0, 0]), {ar: [[-90, 0], [-90, 0]]})]},
+  gainage_lateral_mur: {v: "f", d: 3000, p: wall(125), k: [K(FR, {x: 96, y: 46, t: 76, ar: [[0, 90], [-100, -100]], lg: [[-104, -104], [-104, -104]]}), K(FR, {x: 97, y: 46, t: 76.5, ar: [[0, 90], [-100, -100]], lg: [[-103.5, -103.5], [-103.5, -103.5]]})]},
+  pont_fessier: {d: 3000, p: mat, k: [sup({}), sup(bridgeUp)]},
+  pont_marche: {d: 3200, p: mat, k: [sup(bridgeUp), sup(K(bridgeUp, {lg: [{to: [128, 9], b: 1}, {to: [130, 1], b: 1}]})), sup(bridgeUp), sup(K(bridgeUp, {lg: [{to: [130, 1], b: 1}, {to: [128, 9], b: 1}]}))]},
+  pont_une_jambe: {d: 3000, p: mat, k: [sup({lg: [[38, 38], {to: [130, 1], b: 1}]}), sup(K(bridgeUp, {lg: [[22, 22], {to: [130, 1], b: 1}]}))]},
+  releve_jambe_tendue: {d: 2800, p: mat, k: [sup({lg: [[0, 0], {to: [130, 1], b: 1}]}), sup({lg: [[33, 33], {to: [130, 1], b: 1}]})]},
+  abduction_couche: {d: 2600, p: mat, k: [K(SL, {lg: [[1, 1], [-6, -6]]}), K(SL, {lg: [[32, 32], [-6, -6]]})]},
+  coquillage: {d: 2600, p: mat, ls: .75, k: [K(SL, {lg: [{th: -14, to: [116, 2]}, {th: -26, to: [116, 1]}]}), K(SL, {lg: [{th: 40, to: [116, 2]}, {th: -26, to: [116, 1]}]})]},
+  extension_hanche_debout: {d: 2600, p: chairR(132, 26, 56), k: [K(ST, {x: 102, t: 82, ar: [{to: [158, 56], b: -1}, {to: [157, 56], b: -1}]}), K(ST, {x: 102, t: 78, ar: [{to: [158, 56], b: -1}, {to: [157, 56], b: -1}], lg: [[-122, -122], [-90, -90]]})]},
+  montee_pointes: {d: 2000, p: wall(138), k: [K(ST, {ar: [{to: [138, 72], b: -1}, {to: [137, 72], b: -1}]}), K(ST, {y: 54, ft: [-40, -40], ar: [{to: [138, 72], b: -1}, {to: [137, 72], b: -1}]})]},
+  etirement_pecs_porte: {d: 4000, p: `<rect x="75" y="0" width="5" height="112" class="pf"/>`, k: [K(ST, {x: 98, ar: [{pin: [[82, 83], [82, 101]]}, [-90, -90]]}), K(ST, {x: 102, t: 87, lg: [[-76, -92], [-102, -95]], ar: [{pin: [[82, 83], [82, 101]]}, [-88, -88]]})]},
+  dos_rond_dos_creux_debout: {d: 4000, k: [K(ST, {y: 46, t: 50, c: 9, ht: -15, lg: [[-70, -100], [-70, -100]], ar: [{to: [113, 32], b: 1}, {to: [114, 32], b: 1}]}), K(ST, {y: 46, t: 50, c: -6, ht: 35, lg: [[-70, -100], [-70, -100]], ar: [{to: [113, 32], b: 1}, {to: [114, 32], b: 1}]})]},
+  torsion_allonge: {d: 4000, p: mat, k: [sup({}), sup({lg: [[24, -14], [28, -12]]})]},
+  etirement_ischios_allonge: {d: 4000, p: mat, tw: 2, k: [sup({lg: [[62, 58], {to: [130, 1], b: 1}], ar: [{to: [122, 37], b: -1}, {to: [121, 36], b: -1}]}), sup({lg: [[76, 72], {to: [130, 1], b: 1}], ar: [{to: [111, 48], b: -1}, {to: [110, 47], b: -1}]})]},
+  respiration_ventrale: {d: 10000, p: mat, k: [sup({ar: [{to: [88, 12], b: 1}, [-2, -2]]}), sup({bel: 4, ar: [{to: [88, 16], b: 1}, [-2, -2]]})]},
+  assis_debout: {d: 3200, p: chairL(66, 24, 58), k: [K(ST, {x: 84, y: 26, t: 98, lg: [[0, -88], [0, -88]], ar: [[-30, -10], [-30, -10]]}), K(ST, {x: 104, ar: [[-30, -10], [-30, -10]]})]},
+  squat_partiel_mur: {d: 3200, p: wall(80), k: [K(ST, {x: 88, y: 49}), K(ST, {x: 88, y: 44, lg: [{to: [98, 0], b: 1}, {to: [99, 0], b: 1}]})]}
+};
+function solve(k, v, rel, ls = 1) {
+  const hip = [k.x, k.y], sh = pt(hip, k.t, L.t), w = v === "f" ? 1 : 0;
+  const side = (o, s, n) => [o[0] + s * n * Math.sin(rad(k.t)), o[1] - s * n * Math.cos(rad(k.t))];
+  let au = L.u;
+  const arm = (a, i) => { const o = side(sh, i ? -1 : 1, 9 * w); if (a.pin) { au = Math.hypot(a.pin[0][0] - o[0], a.pin[0][1] - o[1]); return [ang(o, a.pin[0]), ang(a.pin[0], a.pin[1])]; } if (a.to) return ik(o, a.to, L.u, L.f, a.b); return rel ? [a[0] + k.t - 90, a[1] + k.t - 90] : a; };
+  const leg = (a, i) => { const o = side(hip, i ? -1 : 1, 5 * w); if (a.th !== undefined) { const kn = pt(o, a.th, L.th * ls); return [a.th, ang(kn, a.to)]; } if (a.to) return ik(o, a.to, L.th * ls, L.sh * ls, a.b); return a; };
+  const ar = k.ar.map(arm);
+  return {au, x: k.x, y: k.y, t: k.t, c: k.c || 0, ht: k.ht || 0, bel: k.bel || 0, a: ar, l: k.lg.map(leg), ft: k.ft || [null, null]};
+}
+const lerp = (a, b, f) => a + (b - a) * f;
+function mix(A, B, f) {
+  const m = (p, q) => p.map((r, i) => r.map((v, j) => lerp(v, q[i][j], f)));
+  return {au: lerp(A.au, B.au, f), x: lerp(A.x, B.x, f), y: lerp(A.y, B.y, f), t: lerp(A.t, B.t, f), c: lerp(A.c, B.c, f), ht: lerp(A.ht, B.ht, f), bel: lerp(A.bel, B.bel, f), a: m(A.a, B.a), l: m(A.l, B.l),
+    ft: A.ft.map((v, i) => v === null && B.ft[i] === null ? null : lerp(v === null ? B.l[i][1] + 90 : v, B.ft[i] === null ? A.l[i][1] + 90 : B.ft[i], f))};
+}
+const Y = y => 118 - y;
+const seg = (p, q, cl) => `<line x1="${p[0].toFixed(1)}" y1="${Y(p[1]).toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${Y(q[1]).toFixed(1)}" class="${cl}"/>`;
+// Silhouette pleine : membres en fuseaux, torse modelé, muscles travaillés en rouge.
+const MUS = {"pectoraux": "pec", "triceps": "tri", "épaules": "sho", "arrière des épaules": "sho", "ventre": "abs", "grand droit": "abs", "ventre profond": "abs", "obliques": "obl",
+  "haut du dos": "ub", "posture": "ub", "dos": "bk", "bas du dos": "lb", "fessiers": "glu", "moyen fessier": "glu", "hanche": "hip", "ischio-jambiers": "ham", "quadriceps": "quad", "mollets": "calf"};
+const sp = p => [p[0], 118 - p[1]];
+const f1d = n => n.toFixed(1);
+function caps(p, q, w1, w2, cl) {
+  const a = sp(p), b = sp(q), dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || .01, nx = -dy / l, ny = dx / l;
+  return `<path class="${cl}" d="M${f1d(a[0] + nx * w1)} ${f1d(a[1] + ny * w1)}L${f1d(b[0] + nx * w2)} ${f1d(b[1] + ny * w2)}A${w2} ${w2} 0 0 0 ${f1d(b[0] - nx * w2)} ${f1d(b[1] - ny * w2)}L${f1d(a[0] - nx * w1)} ${f1d(a[1] - ny * w1)}A${w1} ${w1} 0 0 0 ${f1d(a[0] + nx * w1)} ${f1d(a[1] + ny * w1)}Z"/>`;
+}
+const ell = (c, u, rx, ry, cl) => { const s = sp(c); return `<ellipse class="${cl}" cx="${f1d(s[0])}" cy="${f1d(s[1])}" rx="${rx}" ry="${ry}" transform="rotate(${f1d(-u)} ${f1d(s[0])} ${f1d(s[1])})"/>`; };
+const circ = (c, r, cl) => { const s = sp(c); return `<circle class="${cl}" cx="${f1d(s[0])}" cy="${f1d(s[1])}" r="${r}"/>`; };
+function draw(P, v, tw, ls = 1, mus = [], ghost = false) {
+  const F = v === "f", hip = [P.x, P.y], sh = pt(hip, P.t, L.t), hd = pt(sh, P.t + P.ht, 12.5);
+  const u = P.t, ux = Math.cos(rad(u)), uy = Math.sin(rad(u)), nx = uy, ny = -ux; // n = devant (vue de profil) / droite (vue de face)
+  const at = (s, o) => [hip[0] + ux * L.t * s + nx * o, hip[1] + uy * L.t * s + ny * o];
+  const M = new Set(mus.map(m => MUS[m]).filter(Boolean)), on = k => !ghost && M.has(k);
+  const side = (o, s, n) => [o[0] + s * n * nx, o[1] + s * n * ny];
+  const B = ghost ? "gs" : "sk", Bf = ghost ? "gs" : "skf", R = "mu", Rf = "muf";
+  const limb = i => {
+    const far = !F && i === 1, so = side(sh, i ? -1 : 1, F ? 9 : 0), ho = side(hip, i ? -1 : 1, F ? 5.5 : 0);
+    const e = pt(so, P.a[i][0], i ? L.u : P.au), h = pt(e, P.a[i][1], L.f), kn = pt(ho, P.l[i][0], L.th * ls), an = pt(kn, P.l[i][1], L.sh * ls);
+    const fa = P.ft[i] !== null ? P.ft[i] : F ? P.l[i][1] + (i ? -90 : 90) : P.l[i][1] + 90;
+    const c = far ? Bf : B, m = far ? Rf : R;
+    const leg = caps(ho, kn, 7, 5, on("quad") || on("ham") ? m : c) + caps(kn, an, 5, 3.4, on("calf") ? m : c) + caps(an, pt(an, fa, F ? 5 : 8.5), 2.8, 2.2, c) + circ(kn, 4.6, on("quad") || on("ham") ? m : c);
+    const arm = caps(so, e, 4.4, 3.5, on("tri") ? m : c) + caps(e, h, 3.4, 2.6, c) + circ(h, 3.2, c) + circ(e, 3.3, on("tri") ? m : c) + (on("sho") ? circ(so, 5.2, m) : "");
+    return {leg, arm, h, an};
+  };
+  const n0 = limb(0), n1 = limb(1);
+  // torse
+  let torso;
+  if (F) {
+    const pts = [at(0, 8), at(.45, 7), at(.85, 10.5), at(1, 9), at(1, -9), at(.85, -10.5), at(.45, -7), at(0, -8)].map(sp);
+    torso = `<path class="${B}" d="M${pts.map(p => f1d(p[0]) + " " + f1d(p[1])).join("L")}Z" stroke-linejoin="round"/>`;
+  } else {
+    const fr = [[0, 6], [.45, 5.5], [.78, 8], [1, 5]], bk = [[1, -5.5], [.75, -7 - Math.max(0, P.c) * .6], [.45, -5 + Math.min(0, P.c) * .5], [.05, -8]];
+    const pts = [...fr, ...bk].map(q => sp(at(q[0], q[1])));
+    const d = `M${f1d(pts[0][0])} ${f1d(pts[0][1])}` + [1, 2, 3, 4, 5, 6, 7, 0].map((j, idx, arr) => { const a = pts[j], pr = pts[(j + 7) % 8], m = [(pr[0] + a[0]) / 2, (pr[1] + a[1]) / 2]; return `Q${f1d(pr[0])} ${f1d(pr[1])} ${f1d(m[0])} ${f1d(m[1])}`; }).join("") + "Z";
+    torso = `<path class="${B}" d="${d}"/>`;
+  }
+  let mz = "";
+  if (!ghost) {
+    const d = F ? 0 : 1;
+    if (on("pec")) mz += F ? ell(at(.78, 4.5), u + 90, 4.5, 3.6, R) + ell(at(.78, -4.5), u + 90, 4.5, 3.6, R) : ell(at(.76, 4.8 * d), u, 5.5, 3, R);
+    if (on("abs")) mz += F ? ell(at(.4, 0), u, 8, 4.2, R) : ell(at(.42, 3.4), u, 8, 2.6, R);
+    if (on("obl")) mz += F ? ell(at(.42, 5), u, 6, 2.2, R) + ell(at(.42, -5), u, 6, 2.2, R) : ell(at(.42, 0), u, 7.5, 3.2, R);
+    if (on("ub") || on("bk")) mz += F ? ell(at(.86, 0), u + 90, 7, 2.6, R) : ell(at(.76, -4.5), u, 6.5, 3, R);
+    if (on("lb") || on("bk")) mz += F ? ell(at(.25, 0), u, 5, 2.4, R) : ell(at(.32, -3.2), u, 6, 2.4, R);
+    if (on("glu")) mz += F ? ell(at(.06, 4), u, 3.6, 3.2, R) + ell(at(.06, -4), u, 3.6, 3.2, R) : ell(at(.08, -4.5), u, 5, 4, R);
+    if (on("hip")) mz += ell(at(.08, F ? 4 : 3.5), u, 4, 2.6, R);
+  }
+  const neck = caps(sh, pt(sh, P.t + P.ht, 6), 3.2, 3, B);
+  const th = P.t + P.ht, hs = (a0, a1, big) => { const p0 = sp(pt(hd, a0, 7.4)), p1 = sp(pt(hd, a1, 7.4)); return `<path class="hr" d="M${f1d(p0[0])} ${f1d(p0[1])}A7.4 7.4 0 ${big} 0 ${f1d(p1[0])} ${f1d(p1[1])}Z"/>`; };
+  const hair = ghost ? "" : F ? hs(th - 70, th + 70, 0) : hs(th - 25, th + 150, 0);
+  const head = circ(hd, 7.2, B) + (!F && !ghost ? circ(pt(hd, th - 90, 6.4), 1.7, B) : "");
+  const bel = P.bel && !ghost ? ell(at(.4, 4 + P.bel), u, 5 + P.bel, 2 + P.bel * .5, "bl") : "";
+  const towel = ghost ? "" : tw === 1 ? `<line class="tw" x1="${f1d(sp(n0.h)[0])}" y1="${f1d(sp(n0.h)[1])}" x2="${f1d(sp(n1.h)[0])}" y2="${f1d(sp(n1.h)[1])}"/>` : tw === 2 ? `<line class="tw" x1="${f1d(sp(n0.h)[0])}" y1="${f1d(sp(n0.h)[1])}" x2="${f1d(sp(n0.an)[0])}" y2="${f1d(sp(n0.an)[1])}"/>` : "";
+  const shadow = ghost ? "" : `<ellipse class="so" cx="${f1d(P.x)}" cy="118" rx="${F && P.t > 120 ? 40 : 26}" ry="2.6"/>`;
+  const lay = x => ghost ? x : `<g class="ol">${x}</g><g class="fi">${x}</g>`;
+  // ordre : ombre, membres éloignés, torse et tête, muscles du torse, membres proches
+  return shadow + lay(n1.leg + n1.arm) + lay(torso + neck + head) + mz + hair + bel + lay(n0.leg + n0.arm) + towel;
+}
+const ease = f => .5 - .5 * Math.cos(Math.PI * f);
+const SOLVED = {};
+function frames(id) {
+  if (SOLVED[id]) return SOLVED[id];
+  const A = ANIM[id] || {d: 4000, k: [K(ST, {}), K(ST, {y: 49.5})]};
+  return SOLVED[id] = {A, K: A.k.map(k => solve(k, A.v, A.rel, A.ls))};
+}
+function figAt(id, ms) {
+  const {A, K: F} = frames(id), n = F.length, ph = (ms % A.d) / A.d * n, i = Math.floor(ph) % n;
+  return draw(mix(F[i], F[(i + 1) % n], ease(ph - Math.floor(ph))), A.v, A.tw, A.ls, (EX[id] || {}).muscles || []);
+}
+const lying = id => { const A = ANIM[id]; return !!A && A.k.every(k => k.y < 25); };
+const ghosts = id => { const {A, K: F} = frames(id); return draw(F[0], A.v, A.tw, A.ls, [], true); };
+const musTxt = id => { const m = ((EX[id] || {}).muscles || []).filter(x => MUS[x]); return m.length ? `<p class="mus"><i></i>${esc(m.join(", "))}</p>` : ""; };
+const figSvg = (id, cl = "") => `<svg class="fx ${cl}" viewBox="${lying(id) ? "10 52 180 70" : "0 0 200 122"}" data-fx="${esc(id)}" role="img" aria-label="Animation de l'exercice"><line x1="0" y1="118" x2="200" y2="118" class="gr"/><g transform="translate(0,118) scale(1,-1)">${(ANIM[id] && ANIM[id].p) || ""}</g><g class="gh">${ghosts(id)}</g><g class="bd">${figAt(id, 0)}</g></svg>`;
+// L'animation est le contenu demandé : elle tourne même si l'iPhone réduit les animations.
+const t0 = Date.now();
+function tick() {
+  const ms = Date.now() - t0;
+  document.querySelectorAll("svg.fx").forEach(s => { if (!s.getClientRects().length) return; s.lastElementChild.innerHTML = figAt(s.dataset.fx, ms); });
+}
+setInterval(tick, 40); tick();
+
+// ---------- Vues ----------
+const app = document.getElementById("app");
+const ring = p => { const r = 50, c = 2 * Math.PI * r; return `<svg class="ring" viewBox="0 0 118 118" aria-hidden="true"><circle cx="59" cy="59" r="${r}" fill="none" stroke="var(--gs)" stroke-width="12"/><circle class="p" cx="59" cy="59" r="${r}" fill="none" stroke="var(--m)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - p)}" transform="rotate(-90 59 59)"/><text x="59" y="67" text-anchor="middle" font-size="24" font-weight="800" fill="currentColor">${Math.round(p * 100)}%</text></svg>`; };
+const box = (grp, id, on, n, d, right = "") => `<label class="chk ${on ? "done" : ""}"><input type="checkbox" data-g="${grp}" data-id="${esc(id)}" ${on ? "checked" : ""}><div><div class="n">${n}</div>${d ? `<div class="d">${d}</div>` : ""}</div>${right ? `<span class="reps">${right}</span>` : ""}</label>`;
+const regimeItems = d => REGIME;
+const progress = d => { const S = seanceFor(d), D = days[ymd(d)] || {}, list = S ? items(S.s) : [], reg = regimeItems(d);
+  return {total: list.length + reg.length, done: list.filter(i => D.ex && D.ex[i.k]).length + reg.filter(r => D.re && D.re[r[0]]).length}; };
+function strip(c) {
+  const mon = addD(c, -((c.getDay() + 6) % 7)), tk = ymd(new Date()), ck = ymd(c);
+  return `<div class="strip"><button class="sa" id="prev" aria-label="Semaine précédente">‹</button><div class="days">${Array.from({length: 7}, (_, i) => { const d = addD(mon, i), k = ymd(d), S = seanceFor(d), pr = progress(d);
+    const dot = pr.total && pr.done === pr.total ? "ok" : S ? "se" : "";
+    return `<button class="d7${k === ck ? " on" : ""}${k === tk ? " td" : ""}" data-d="${k}" aria-label="${fmt(d)}${S ? ", séance" : ""}"><span>${"LMMJVSD"[i]}</span><b>${d.getDate()}</b><i class="${dot}"></i></button>`; }).join("")}</div><button class="sa" id="next" aria-label="Semaine suivante">›</button></div>`;
+}
+
+const kneeTxt = e => `<b>Genou :</b> ${esc((P.valeurs_genou || {})[e.genou] || "")}. Douleur au-dessus de 3/10 : arrêter.`;
+function exBlock(it, on) {
+  const e = EX[it.id] || {nom: it.id, consignes: []};
+  const v = [e.plus_facile && EX[e.plus_facile] ? `Trop dur : ${esc(EX[e.plus_facile].nom)}` : "", e.plus_difficile && EX[e.plus_difficile] ? `Trop facile : ${esc(EX[e.plus_difficile].nom)}` : ""].filter(Boolean);
+  const sub = [e.unilateral ? "changer de côté à mi-temps" : "", e.objet_maison ? "avec : " + esc(e.objet_maison) : "", e.genou === "prudence" ? `<span class="knee">genou : arrêter si gêne</span>` : ""].filter(Boolean).join(" · ");
+  return `<div class="ex">${box("ex", it.k, on, esc(e.nom), sub, esc(it.t))}<details><summary>Voir l'animation et comment faire</summary>${figSvg(it.id)}${musTxt(it.id)}<p class="kn">${kneeTxt(e)}</p><ul>${e.consignes.map(c => `<li>${esc(c)}</li>`).join("")}</ul>${v.length ? `<div>${v.join("<br>")}</div>` : ""}</details></div>`;
+}
+
+function vToday() {
+  const k = ymd(cur), D = day(k), idx = dayIdx(cur), w = weekOf(cur);
+  const S = seanceFor(cur), se = S && S.s, list = se ? items(se) : [], reg = regimeItems(cur);
+  const {total, done} = progress(cur);
+  const pi = w >= 1 && w <= WEEKS ? phaseOfWeek(w) : -1;
+  const sub = idx < 0 ? `Démarrage dans ${-idx} jour${idx < -1 ? "s" : ""} · aperçu` : w > WEEKS ? "Les 3 mois sont terminés" : `Semaine ${w} sur ${WEEKS}` + (pi >= 0 ? ` · ${esc(P.phases[pi].nom)}` : "");
+  const mon = addD(cur, -((cur.getDay() + 6) % 7)); let oe = 0, vi = 0;
+  for (let i = 0; i < 7; i++) { const x = days[ymd(addD(mon, i))]; if (x && x.soir === "oeufs") oe++; if (x && x.soir === "viande") vi++; }
+  const isTest = se && P.tests.semaines.includes(w) && cur.getDay() === 1;
+  let lastG = "";
+  app.innerHTML = `
+  <header class="top"><div class="hrow"><div><div class="over">${sub}</div><h1>${cap(fmt(cur))}</h1></div>${k !== ymd(new Date()) ? '<button class="pill" id="tod">Aujourd\'hui</button>' : ""}</div></header>
+  ${strip(cur)}
+  <div class="hero">${ring(total ? done / total : 0)}<div><b>${done === total ? "Journée complète, bravo !" : `${done} sur ${total} cases cochées`}</b><span>${se ? `Séance de ${Math.round(se.duree_totale_s / 60)} min + régime` : "Jour sans séance : régime seulement"}</span></div></div>
+  <h2>Séance du soir</h2>
+  ${se ? `<div class="card"><span class="tag">${esc(se.nom)}${S.opt ? " · optionnelle" : ""}</span><p class="note" style="margin:8px 0 4px">${esc(se.objectif)}</p>
+    ${se.type === "C" ? `<p class="note" style="margin:0 0 4px"><b style="color:var(--c)">Genou gauche :</b> séance douce en attendant les séances de kiné. Douleur au-dessus de 3/10 : arrêter.</p>` : ""}
+    <button class="btn go" id="go">Lancer la séance guidée</button>
+    ${list.map(i => { const h = i.g !== lastG ? `<div class="grp">${esc(i.g)}</div>` : ""; lastG = i.g; return h + exBlock(i, D.ex && D.ex[i.k]); }).join("")}</div>
+    ${isTest ? `<h2>Test du jour</h2><div class="card"><p class="note" style="margin:0 0 8px">Semaine ${w} : à faire à la place de l'échauffement et du 1er exercice. Les résultats vont dans Suivi.</p>${P.tests.liste.map(t => `<label class="f" for="t-${esc(t.id)}">${esc(t.consigne)}</label><input type="number" inputmode="numeric" min="0" id="t-${esc(t.id)}" data-t="${esc(t.id)}" value="${D.tests && num(D.tests[t.id]) !== null ? num(D.tests[t.id]) : ""}" placeholder="${t.mesure === "secondes" ? "secondes" : "répétitions"}" style="margin:4px 0 12px">`).join("")}</div>` : ""}`
+    : `<div class="card"><b>${cur.getDay() === 3 ? "Repos actif" : "Repos"}</b><p class="note" style="margin:4px 0 0">${idx < 0 ? "Le programme commence lundi 7 décembre. Utilise les flèches pour voir les premières séances." : w > WEEKS ? "Le programme de 3 mois est terminé." : cur.getDay() === 3 ? "15 à 20 min de marche à allure confortable, si l'envie est là." : "Récupération. Le corps se muscle aussi pendant le repos."}</p></div>`}
+  <h2>Régime du jour</h2>
+  <div class="card">${reg.map(r => box("re", r[0], D.re && D.re[r[0]], r[1], r[2])).join("")}
+    <div style="padding-top:10px;border-top:1px solid var(--line)"><label class="f" for="soir">Ce soir, protéine principale</label>
+    <select id="soir"><option value="">Choisir…</option>${[["poisson", "Poisson"], ["oeufs", "Œufs à la coque"], ["viande", "Viande"]].map(o => `<option value="${o[0]}" ${D.soir === o[0] ? "selected" : ""}>${o[1]}</option>`).join("")}</select>
+    <p class="note" style="margin:6px 0 0">Cette semaine : œufs ${oe}/2, viande ${vi}/2, poisson les autres soirs.</p></div></div>
+  <div class="card warn" style="font-size:14px"><b>Sécurité :</b> ${P.regles_securite.map(esc).join(" ")}</div>`;
+  document.getElementById("prev").onclick = () => { cur = addD(cur, -7); render(); };
+  document.getElementById("next").onclick = () => { cur = addD(cur, 7); render(); };
+  app.querySelectorAll(".d7").forEach(b => b.onclick = () => { cur = parse(b.dataset.d); render(); });
+  const t = document.getElementById("tod"); if (t) t.onclick = () => { cur = new Date(); render(); };
+  const go = document.getElementById("go"); if (go) go.onclick = () => startTimer(se, k);
+  app.querySelectorAll("input[data-g]").forEach(i => i.onchange = () => { const g = i.dataset.g; D[g] = D[g] || {}; if (i.checked) D[g][i.dataset.id] = true; else delete D[g][i.dataset.id]; saveDay(k); render(); });
+  app.querySelectorAll("input[data-t]").forEach(i => i.onchange = () => { D.tests = D.tests || {}; const v = num(i.value); if (v === null) delete D.tests[i.dataset.t]; else D.tests[i.dataset.t] = v; saveDay(k); });
+  document.getElementById("soir").onchange = e => { if (e.target.value) D.soir = e.target.value; else delete D.soir; saveDay(k); render(); };
+}
+
+// ---------- Séance guidée (minuteur) ----------
+const tm = document.getElementById("tm"); let T = null;
+function startTimer(se, k) {
+  const steps = [], n = id => (EX[id] || {nom: id}).nom, c1 = id => ((EX[id] || {}).consignes || [])[0] || "";
+  se.echauffement.forEach(x => steps.push({id: x.exercice, nm: n(x.exercice), cs: c1(x.exercice), s: x.duree_s, ph: "Échauffement"}));
+  for (let r = 1; r <= se.circuit.tours; r++) se.circuit.exercices.forEach((id, j, a) => {
+    steps.push({id, nm: n(id), cs: c1(id) + ((EX[id] || {}).unilateral ? " Changer de côté à mi-temps." : ""), s: se.circuit.travail_s, ph: `Circuit · tour ${r} sur ${se.circuit.tours}`});
+    if (!(r === se.circuit.tours && j === a.length - 1)) steps.push({nm: "Repos", cs: "Respirer, boire une gorgée si besoin.", s: se.circuit.repos_s, ph: "Récupération", rest: true});
+  });
+  se.retour_au_calme.forEach(x => steps.push({id: x.exercice, nm: n(x.exercice), cs: c1(x.exercice), s: x.duree_s, ph: "Retour au calme"}));
+  let ac = null; try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
+  const beep = f => { if (!ac) return; try { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f; g.gain.value = .15; o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + .18); } catch (e) {} };
+  T = {steps, i: 0, left: steps[0].s, run: true, k, se, beep, iv: null, total: steps.reduce((a, s) => a + s.s, 0)};
+  try { navigator.wakeLock && navigator.wakeLock.request("screen").then(l => T && (T.lock = l)).catch(() => {}); } catch (e) {}
+  tm.classList.add("on"); document.body.style.overflow = "hidden"; drawT(); beep(880);
+  T.iv = setInterval(() => { if (!T.run) return; T.left--; if (T.left <= 3 && T.left > 0) T.beep(660); if (T.left <= 0) nextT(); else drawT(); }, 1000);
+}
+function nextT() { T.i++; if (T.i >= T.steps.length) return endT(true); T.left = T.steps[T.i].s; T.beep(880); drawT(); }
+function endT(full) {
+  clearInterval(T.iv); try { T.lock && T.lock.release(); } catch (e) {}
+  if (full) { const D = day(T.k); D.ex = D.ex || {}; items(T.se).forEach(i => D.ex[i.k] = true); saveDay(T.k); }
+  T = null; tm.classList.remove("on"); document.body.style.overflow = ""; render();
+}
+function drawT() {
+  const s = T.steps[T.i], nx = T.steps[T.i + 1], spent = T.steps.slice(0, T.i).reduce((a, x) => a + x.s, 0) + (s.s - T.left);
+  tm.classList.toggle("rest", !!s.rest);
+  tm.innerHTML = `<div class="bar"><i style="width:${100 * spent / T.total}%"></i></div><div class="ph2">${esc(s.ph)}</div><div class="nm">${esc(s.nm)}</div>${(s.id || (nx && nx.id)) ? `<div class="tfig">${s.rest ? `<div class="ph2">À suivre : ${esc(nx.nm)}</div>` : ""}${figSvg(s.id || nx.id, "big")}${musTxt(s.id || nx.id)}</div>` : ""}<div class="cs">${esc(s.cs)}</div>${s.id && EX[s.id] && EX[s.id].genou !== "sans_risque" ? `<div class="cs" style="margin-top:4px"><b>Genou :</b> ${esc((P.valeurs_genou || {})[EX[s.id].genou] || "")}</div>` : ""}
+    <div class="big" aria-live="polite">${T.left}</div><div class="nx">${nx ? "Ensuite : " + esc(nx.nm) : "Dernier exercice"}</div>
+    <div class="bt"><button id="tq">Arrêter</button><button class="main" id="tp">${T.run ? "Pause" : "Reprendre"}</button><button id="tn">Passer</button></div>`;
+  document.getElementById("tp").onclick = () => { T.run = !T.run; drawT(); };
+  document.getElementById("tn").onclick = () => nextT();
+  document.getElementById("tq").onclick = () => endT(false);
+}
+
+function vRegime() {
+  app.innerHTML = `<header class="top"><h1>Le régime</h1><p>Le programme tel que je l'ai suivi en 2019 · 3 mois</p></header>
+  <div class="card warn"><b>À lire :</b> ce sont les consignes d'un naturopathe, pas des recommandations médicales. Certaines sont discutées (boire très peu, supprimer les laitiers). Xenosulf et Algue-Iode contiennent de l'iode : demander l'avis d'un médecin, surtout en cas de souci de thyroïde.</div>
+  <h2>Petit-déjeuner</h2><div class="card"><ul class="l"><li>Salade de fruits frais : banane, papaye, kiwi, mangue, pomme, poire</li><li>Pollen frais</li><li>4 gélules GAE avant le thé</li><li>Thé vert, miel si besoin</li><li>Pas de fruits secs</li></ul></div>
+  <h2>Midi, végétarien</h2><div class="card"><ul class="l"><li>15 min avant : 4 gélules Algue-Iode + 2 gélules Tricatione</li><li>Légumes vapeur et crudités, oignons cuits</li><li>Quinoa, oléagineux, graines</li><li>Pas de céréales</li></ul></div>
+  <h2>Soir, protéiné</h2><div class="card"><ul class="l"><li>Avant : 2 Xenosulf + 2 Hepaclem</li><li>Poisson en base ; œufs à la coque 2 fois par semaine ; viande 2 fois par semaine</li><li>De préférence cru ou à la vapeur</li><li>Salade verte, avec l'assaisonnement ci-dessous</li><li>Pas de soupe</li></ul></div>
+  <h2>Assaisonnement</h2><div class="card">Pour les crudités et la salade : moitié huile de colza, moitié huile d'olive, et beaucoup de vinaigre de cidre. Pas de sel.</div>
+  <h2>À supprimer</h2><div class="card">Produits laitiers, pain et céréales, charcuterie, confiture et boissons industrielles, sel.</div>
+  <h2>Boisson</h2><div class="card">Boire peu, jamais pendant les repas. Eau peu minéralisée (pas d'Evian, Vittel ni Contrex), eau osmosée de préférence.</div>
+  <h2>Compléments et où les acheter</h2>
+  <p class="note" style="margin:0 0 8px">Bienfaits et composants tels que les annoncent les fabricants (pages produit consultées le 5 décembre 2026). Ce ne sont pas des avis médicaux.</p>
+  ${SUPPS.map(x => `<details class="card sup"><summary><span class="ic">${esc(x.n.charAt(0))}</span><div><b>${esc(x.n)}</b><div class="note">${esc(x.m)}</div></div></summary><div class="bd2">
+    <p style="margin:12px 0 4px"><b>Composants :</b> ${esc(x.c)}</p><p style="margin:4px 0"><b>Bienfaits annoncés :</b> ${esc(x.b)}</p>
+    <p class="note" style="margin:4px 0">${esc(x.d)}</p><p style="margin:4px 0;font-size:14px"><b style="color:var(--c)">Attention :</b> ${esc(x.w)}</p>
+    <a class="buy" href="${x.u}" target="_blank" rel="noopener">Acheter : ${esc(x.o)} ↗</a></div></details>`).join("")}`;
+}
+
+function vSuivi() {
+  const has = x => FIELDS.some(f => num(x[f[0]]) !== null);
+  const rows = Object.keys(days).filter(k => has(days[k])).sort();
+  const pts = rows.filter(k => num(days[k].poids) !== null).map(k => [k, num(days[k].poids)]);
+  const first = pts[0], last = pts[pts.length - 1], lost = first ? first[1] - last[1] : null;
+  const t = new Date(), mon = addD(t, -((t.getDay() + 6) % 7)); let ses = 0, plan = 0;
+  for (let i = 0; i < 7; i++) { const d = addD(mon, i), S = seanceFor(d), x = days[ymd(d)]; if (S && !S.opt) plan++; if (S && x && x.ex && items(S.s).every(it => x.ex[it.k])) ses++; }
+  const tests = Object.keys(days).filter(k => days[k].tests && Object.keys(days[k].tests).length).sort();
+  const k = ymd(new Date()), D = days[k] || {};
+  app.innerHTML = `<header class="top"><h1>Suivi</h1><p>Poids et mesures · objectif : −10 kg</p></header>
+  <div class="kpis"><div class="kpi"><b>${last ? f1(last[1]) + " kg" : "–"}</b><span>Poids actuel</span></div><div class="kpi"><b>${lost !== null ? (lost >= 0 ? "−" : "+") + f1(Math.abs(lost)) + " kg" : "–"}</b><span>Depuis le départ</span></div><div class="kpi"><b>${ses} / ${plan || 4}</b><span>Séances cette semaine</span></div></div>
+  ${lost !== null && pts.length > 1 ? `<div class="card" style="padding:10px 14px"><div class="note">Vers l'objectif de 10 kg</div><div style="height:12px;background:var(--gs);border-radius:99px;margin-top:6px;overflow:hidden"><div style="height:100%;width:${Math.max(0, Math.min(100, lost * 10))}%;background:var(--m)"></div></div></div>` : ""}
+  <div class="card"><b>Évolution du poids</b>${pts.length > 1 ? `<div class="fig"><svg id="sg" role="img" aria-label="Courbe du poids"></svg></div>` : `<p class="note" style="margin:4px 0 0">La courbe apparaît après deux pesées. Conseil : se peser le lundi matin, à jeun.</p>`}</div>
+  <h2>Nouvelle mesure</h2>
+  <form class="card" id="fm"><label class="f" for="md">Date</label><input type="date" id="md" value="${k}">
+    <div class="grid2" style="margin-top:10px">${FIELDS.map(f => `<div><label class="f" for="m-${f[0]}">${f[1]}</label><input type="number" inputmode="decimal" step="0.1" min="0" id="m-${f[0]}" value="${num(D[f[0]]) ?? ""}"></div>`).join("")}</div>
+    <button class="btn" style="margin-top:12px;width:100%">Enregistrer</button></form>
+  <h2>Historique</h2>
+  ${rows.length ? `<div class="card scroll"><table><thead><tr><th>Date</th><th>Poids</th><th>Taille</th><th>Poitrine</th><th>Hanches</th><th></th></tr></thead><tbody>${rows.slice().reverse().map(r => { const x = days[r], d = parse(r); return `<tr><td>${d.getDate()} ${MOIS[d.getMonth()]}</td>${FIELDS.map(f => `<td>${num(x[f[0]]) !== null ? f1(num(x[f[0]])) : "–"}</td>`).join("")}<td><button class="del" data-k="${r}" aria-label="Effacer les mesures du ${r}">×</button></td></tr>`; }).join("")}</tbody></table></div>` : `<p class="note">Aucune mesure pour l'instant.</p>`}
+  <h2>Tests de forme</h2>
+  ${tests.length ? `<div class="card scroll"><table><thead><tr><th>Date</th><th>Pompes</th><th>Gainage</th><th>Pont</th></tr></thead><tbody>${tests.map(r => { const d = parse(r), x = days[r].tests; return `<tr><td>${d.getDate()} ${MOIS[d.getMonth()]}</td>${["test_pompes", "test_gainage", "test_pont"].map(id => `<td>${num(x[id]) !== null ? num(x[id]) + (id === "test_pompes" ? "" : " s") : "–"}</td>`).join("")}</tr>`; }).join("")}</tbody></table></div>` : `<p class="note">Les tests ont lieu le lundi des semaines ${P.tests.semaines.join(", ")}. Leurs résultats s'affichent ici.</p>`}
+  <h2>Sauvegarde</h2>
+  <div class="card"><p style="margin:0">Tes cases, mesures et tests restent sur ce téléphone, nulle part ailleurs. Fais une sauvegarde de temps en temps et garde le fichier dans Fichiers ou iCloud Drive.</p>
+    <p class="note" style="margin:6px 0 0">${bkTxt()}</p>
+    <div class="row2"><button class="btn" id="bx">Exporter</button><button class="btn ghost" id="bi">Importer</button></div>
+    <input type="file" id="bf" accept=".json,application/json" hidden></div>`;
+  document.getElementById("bx").onclick = exportData;
+  document.getElementById("bi").onclick = () => document.getElementById("bf").click();
+  document.getElementById("bf").onchange = e => { const f = e.target.files[0]; if (f) importData(f); e.target.value = ""; };
+  const md = document.getElementById("md");
+  md.onchange = () => { const x = days[md.value] || {}; FIELDS.forEach(f => document.getElementById("m-" + f[0]).value = num(x[f[0]]) ?? ""); };
+  document.getElementById("fm").onsubmit = e => { e.preventDefault(); if (!md.value) return; const x = day(md.value);
+    FIELDS.forEach(f => { const v = num(document.getElementById("m-" + f[0]).value); if (v === null) delete x[f[0]]; else x[f[0]] = v; });
+    saveDay(md.value); render(); };
+  app.querySelectorAll(".del").forEach(b => b.onclick = () => { const x = days[b.dataset.k]; FIELDS.forEach(f => delete x[f[0]]); saveDay(b.dataset.k); render(); });
+  const s = document.getElementById("sg");
+  if (s) { const draw = () => { const W = s.clientWidth, H = s.clientHeight, p = 30; if (!W) return;
+      const vs = pts.map(q => q[1]), goal = first[1] - 10, lo = Math.floor(Math.min(...vs, goal) - 1), hi = Math.ceil(Math.max(...vs) + 1);
+      const t0 = +parse(pts[0][0]), t1 = Math.max(+parse(last[0]), t0 + 864e5);
+      const X = t => p + (W - p - 10) * (parse(t) - t0) / (t1 - t0), Y = v => 10 + (H - 34) * (hi - v) / (hi - lo);
+      const dl = r => parse(r).getDate() + " " + MOIS[parse(r).getMonth()];
+      s.innerHTML = `<line x1="${p}" x2="${W - 10}" y1="${Y(goal)}" y2="${Y(goal)}" stroke="var(--g)" stroke-dasharray="4 4"/><text x="${W - 10}" y="${Y(goal) - 6}" text-anchor="end" font-size="12" fill="var(--g)">Objectif ${f1(goal)} kg</text>
+        <polyline fill="none" stroke="var(--m)" stroke-width="3" stroke-linejoin="round" points="${pts.map(q => X(q[0]) + "," + Y(q[1])).join(" ")}"/>
+        ${pts.map(q => `<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="4" fill="var(--m)"/>`).join("")}
+        <text x="0" y="${Y(hi) + 4}" font-size="12" fill="var(--mute)">${hi}</text><text x="0" y="${Y(lo)}" font-size="12" fill="var(--mute)">${lo}</text>
+        <text x="${p}" y="${H - 4}" font-size="12" fill="var(--mute)">${dl(pts[0][0])}</text><text x="${W - 10}" y="${H - 4}" text-anchor="end" font-size="12" fill="var(--mute)">${dl(last[0])}</text>`; };
+    if (window.__ro) window.__ro.disconnect(); window.__ro = new ResizeObserver(draw); window.__ro.observe(s); draw(); }
+}
+
+function vFeuille() {
+  const w = weekOf(new Date());
+  const ph = n => Math.max(0, phaseOfWeek(n));
+  app.innerHTML = `<header class="top"><h1>Feuille de route</h1><p>Du lundi 7 décembre 2026 au dimanche 7 mars 2027</p></header>
+  <h2>Avant de commencer</h2>
+  <div class="card">${TODO.map(t => box("todo", t[0], todo[t[0]], t[1], "")).join("")}</div>
+  <h2>Les 13 semaines</h2>
+  <p class="note">${P.phases.map((p, i) => `<span class="ph" style="background:${PCOL[i]}"></span>${esc(p.nom)} (${p.travail_s} s / ${p.repos_s} s)`).join(" &nbsp; ")}</p>
+  <div class="weeks">${Array.from({length: WEEKS}, (_, i) => { const n = i + 1, a = addD(START, i * 7), b = addD(a, 6);
+    const ev = [n === 1 ? "pesée et mesures de départ" : "", P.tests.semaines.includes(n) ? "tests de forme lundi" : "", P.phases.some(p => p.semaines[0] === n && n > 1) ? "nouvelle phase" : "", n === 13 ? "fin du régime, bilan des 3 mois" : ""].filter(Boolean).join(" · ");
+    return `<div class="wk ${n === w ? "now" : n < w ? "past" : ""}"><b><span class="ph" style="background:${PCOL[ph(n)]}"></span>Sem. ${n}</b><span>${a.getDate()} ${MOIS[a.getMonth()]} – ${b.getDate()} ${MOIS[b.getMonth()]}${n === w ? " · <b style='color:var(--ink)'>cette semaine</b>" : ""}${ev ? " · " + ev : ""}</span></div>`; }).join("")}</div>
+  <h2>La semaine type</h2>
+  <div class="card"><table><tbody>${P.semaine_type.map(d => `<tr><td>${cap(esc(d.jour))}</td><td style="white-space:normal">${d.type ? esc(P.types_seance[d.type].nom) + (d.optionnelle ? " (optionnelle)" : "") : d.jour === "mercredi" ? "Repos actif (marche)" : "Repos"}</td></tr>`).join("")}</tbody></table>
+  <p class="note" style="margin:8px 0 0">${P.regles_progression.map(esc).join(" ")}</p></div>
+  <h2>Documents</h2>
+  <div class="card"><ul class="l"><li><a href="https://claude.ai/artifact/Ro8qFv3qiXnbHWARTnH16C" target="_blank" rel="noopener">Feuille de route A4 à imprimer</a></li><li><a href="https://claude.ai/artifact/TJSauzciygAPeHteWmwEex" target="_blank" rel="noopener">Feuille de route détaillée et tous les conseils</a></li></ul></div>`;
+  app.querySelectorAll("input[data-g=todo]").forEach(i => i.onchange = () => { if (i.checked) todo[i.dataset.id] = true; else delete todo[i.dataset.id]; saveTodo(); render(); });
+}
+
+// ---------- Sauvegarde : export et import d'un fichier ----------
+function bkTxt() {
+  const t = localStorage.getItem(BK), n = Object.keys(days).length + Object.keys(todo).length;
+  if (!t) return n ? "Aucune sauvegarde pour l'instant." : "Rien à sauvegarder pour l'instant.";
+  const d = new Date(t), ago = Math.floor((Date.now() - d) / 864e5);
+  return `Dernière sauvegarde : ${fmt(d)}${ago >= 7 ? ", il y a plus d'une semaine" : ""}.`;
+}
+async function exportData() {
+  const name = "mon-programme-sauvegarde-" + ymd(new Date()) + ".json";
+  const blob = new Blob([JSON.stringify({app: "mon-programme", version: 1, exporte_le: new Date().toISOString(), days, todo}, null, 1)], {type: "application/json"});
+  const file = new File([blob], name, {type: "application/json"});
+  try {
+    if (navigator.canShare && navigator.canShare({files: [file]})) await navigator.share({files: [file], title: name});
+    else { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
+  } catch (e) { if (e && e.name === "AbortError") return; }
+  localStorage.setItem(BK, new Date().toISOString()); flash("Sauvegarde créée"); render();
+}
+function importData(f) {
+  const r = new FileReader();
+  r.onload = () => {
+    let j; try { j = JSON.parse(r.result); } catch (e) { j = null; }
+    if (!j || typeof j.days !== "object" || j.days === null) { flash("Ce fichier n'est pas une sauvegarde de l'appli"); return; }
+    const n = Object.keys(j.days).length;
+    if (!confirm(`Remplacer les données de ce téléphone par cette sauvegarde (${n} jour${n > 1 ? "s" : ""}${j.exporte_le ? ", du " + fmt(new Date(j.exporte_le)) : ""}) ?`)) return;
+    days = j.days; todo = j.todo || {}; saved(); flash("Sauvegarde importée"); render();
+  };
+  r.readAsText(f);
+}
+
+const VIEWS = {aujourdhui: vToday, regime: vRegime, suivi: vSuivi, feuille: vFeuille};
+function render() {
+  if (!P) return;
+  const v = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : "aujourdhui";
+  document.querySelectorAll("#tabs a").forEach(a => a.classList.toggle("on", a.dataset.v === v));
+  VIEWS[v]();
+  app.insertAdjacentHTML("beforeend", '<p class="credit">Développée par Dilahk</p>');
+}
+window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
+
+fetch("programme.json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => {
+  P = j; j.exercices.forEach(e => EX[e.id] = e); j.seances.forEach(s => SE[s.id] = s); j.calendrier.forEach(c => CAL[c.date] = c);
+  render();
+}).catch(() => { app.innerHTML = '<p style="padding:24px 0">Le programme d\'exercices n\'a pas pu être chargé. Recharge la page.</p>'; });
+
+// ---------- Appli installable et hors ligne ----------
+try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+</script>
+</body>
+</html>

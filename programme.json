@@ -1,0 +1,1868 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "titre": "Programme d'exercices à la maison",
+    "langue": "fr",
+    "date_debut": "2026-12-07",
+    "duree_semaines": 13,
+    "seances_par_semaine": "4 obligatoires + 1 optionnelle",
+    "duree_seance_min": "12 à 14",
+    "materiel": "Aucun (objets de la maison : serviette, chaise, table, mur, cadre de porte)",
+    "niveau": "Débutant après une longue pause",
+    "moment": "soir",
+    "cibles": [
+      "pectoraux",
+      "ventre",
+      "dos",
+      "jambes (doux pour le genou gauche)"
+    ]
+  },
+  "regles_securite": [
+    "Aucun saut, aucune course, aucune fente, aucun squat profond.",
+    "Jamais de genou posé au sol : les gainages se font sur une table ou contre un mur.",
+    "Douleur au genou au-dessus de 3/10, ou qui dure le lendemain : arrêter l'exercice et prendre la variante plus facile ou le passer.",
+    "Les exercices marqués « avis_medical » restent hors programme jusqu'au feu vert d'un kiné ou d'un médecin pour les jambes. Le chirurgien avait conseillé des séances de kiné : le kiné peut valider ou adapter la séance C.",
+    "Séance le soir, de préférence avant le dîner ou au moins 1 h 30 après, et pas juste avant le coucher ; en cas de vertige, s'arrêter et s'asseoir.",
+    "Pouvoir parler pendant l'effort : si on ne peut plus, ralentir."
+  ],
+  "regles_progression": [
+    "Si une séance paraît trop facile deux fois de suite, passer à la variante « plus_difficile » de l'exercice.",
+    "Si elle paraît trop dure, prendre la variante « plus_facile » ou passer le 2e tour.",
+    "Séance manquée : ne pas rattraper, reprendre au jour suivant prévu."
+  ],
+  "valeurs_genou": {
+    "sans_risque": "Aucune contrainte particulière pour le genou",
+    "prudence": "Amplitude libre, arrêter si gêne",
+    "avis_medical": "Seulement après le feu vert du kiné ou du médecin"
+  },
+  "phases": [
+    {
+      "id": "p1",
+      "nom": "Reprise en douceur",
+      "semaines": [
+        1,
+        4
+      ],
+      "travail_s": 30,
+      "repos_s": 30,
+      "tours": 2,
+      "description": "Apprendre les mouvements, sans essoufflement fort. Variantes les plus faciles."
+    },
+    {
+      "id": "p2",
+      "nom": "Progression",
+      "semaines": [
+        5,
+        8
+      ],
+      "travail_s": 40,
+      "repos_s": 20,
+      "tours": 2,
+      "description": "Plus de temps d'effort, variantes un cran au-dessus."
+    },
+    {
+      "id": "p3",
+      "nom": "Consolidation",
+      "semaines": [
+        9,
+        13
+      ],
+      "travail_s": 40,
+      "repos_s": 20,
+      "tours": 2,
+      "description": "Cinq exercices par séance, variantes les plus difficiles du programme."
+    }
+  ],
+  "types_seance": {
+    "A": {
+      "nom": "Haut du corps : pectoraux et dos",
+      "objectif": "Raffermir les pectoraux, redresser la posture, tonifier le dos."
+    },
+    "B": {
+      "nom": "Ventre et bas du dos",
+      "objectif": "Gainage du ventre et renfort du bas du dos, sans appui sur les genoux."
+    },
+    "C": {
+      "nom": "Jambes en douceur",
+      "objectif": "Fessiers, hanches et cuisses sans flexion profonde ni impact pour le genou gauche."
+    },
+    "D": {
+      "nom": "Corps entier et cardio doux",
+      "objectif": "Un peu de tout et faire monter le cœur, sans sauts."
+    }
+  },
+  "semaine_type": [
+    {
+      "jour": "lundi",
+      "type": "A",
+      "optionnelle": false
+    },
+    {
+      "jour": "mardi",
+      "type": "B",
+      "optionnelle": false
+    },
+    {
+      "jour": "mercredi",
+      "type": null,
+      "optionnelle": false
+    },
+    {
+      "jour": "jeudi",
+      "type": "C",
+      "optionnelle": false
+    },
+    {
+      "jour": "vendredi",
+      "type": "A",
+      "optionnelle": false
+    },
+    {
+      "jour": "samedi",
+      "type": "D",
+      "optionnelle": true
+    },
+    {
+      "jour": "dimanche",
+      "type": null,
+      "optionnelle": false
+    }
+  ],
+  "exercices": [
+    {
+      "id": "marche_sur_place",
+      "nom": "Marche sur place, bras actifs",
+      "categorie": "echauffement",
+      "muscles": [
+        "cardio"
+      ],
+      "consignes": [
+        "Marcher sur place sans sauter, en levant les genoux à hauteur confortable.",
+        "Balancer les bras comme pour une marche rapide.",
+        "Respirer par le nez si possible."
+      ],
+      "genou": "sans_risque",
+      "mode": "duree",
+      "unilateral": false,
+      "plus_facile": null,
+      "plus_difficile": null,
+      "objet_maison": null
+    },
+    {
+      "id": "cercles_bras",
+      "nom": "Cercles de bras",
+      "categorie": "echauffement",
+      "muscles": [
+        "épaules"
+      ],
+      "consignes": [
+        "Bras tendus sur les côtés, faire de petits cercles.",
+        "Agrandir peu à peu, puis changer de sens à mi-temps."
+      ],
+      "genou": "sans_risque",
+      "mode": "duree",
+      "unilateral": false,
+      "plus_facile": null,
+      "plus_difficile": null,
+      "objet_maison": null
+    },
+    {
+      "id": "rotations_buste",
+      "nom": "Rotations du buste",
+      "categorie": "echauffement",
+      "muscles": [
+        "dos",
+        "obliques"
+      ],
+      "consignes": [
+        "Debout, pieds largeur de hanches, genoux souples.",
+        "Tourner doucement le buste à droite puis à gauche, bassin fixe."
+      ],
+      "genou": "sans_risque",
+      "mode": "duree",
+      "unilateral": false,
+      "plus_facile": null,
+      "plus_difficile": null,
+      "objet_maison": null
+    },
+    {
+      "id": "pas_chasses",
+      "nom": "Pas chassés latéraux",
+      "categorie": "cardio",
+      "muscles": [
+        "cardio",
+        "fessiers"
+      ],
+      "consignes": [
+        "Faire deux pas sur le côté, puis revenir, sans sauter.",
+        "Garder les genoux légèrement fléchis, jamais verrouillés."
+      ],
+      "genou": "sans_risque",
+      "mode": "duree",
+      "unilateral": false,
+      "plus_facile": "marche_sur_place",
+      "plus_difficile": null,
+      "objet_maison": null
+    },
+    {
+      "id": "boxe_dans_le_vide",
+      "nom": "Boxe dans le vide",
+      "categorie": "cardio",
+      "muscles": [
+        "cardio",
+        "épaules",
+        "ventre"
+      ],
+      "consignes": [
+        "Pieds écartés, genoux souples.",
+        "Envoyer des coups de poing alternés devant soi, en serrant le ventre.",
+        "Tourner légèrement le buste à chaque coup ; les pieds restent au sol."
+      ],
+      "genou": "sans_risque",
+      "mode": "duree",
+      "unilateral": false,
+      "plus_facile": "marche_sur_place",
+      "plus_difficile": null,
+      "objet_maison": null
+    },
+    {
+      "id": "crunch_debout_oblique",
+      "nom": "Genou vers coude, debout",
+      "categorie": "cardio",
+      "muscles": [
+        "obliques",
+        "ventre"
+      ],
+      "consignes": [
+        "Mains derrière la tête.",
+        "Monter un genou vers le coude opposé en tournant le buste, puis changer de côté.",
+        "Monter le genou gauche seulement jusqu'où c'est confortable."
+      ],
+      "genou": "prudence",
+      "mode": "duree",
+      "unilateral": false,
+      "plus_facile": null,
+      "plus_difficile": null,
+      "note_genou": "Amplitude libre côté gauche ; arrêter si douleur.",
+      "objet_maison": null
+    },
+    {
+      "id": "pompe_mur",
+      "nom": "Pompes contre le mur",
+      "categorie": "pectoraux",
+      "muscles": [
+        "pectoraux",
+        "triceps",
+        "épaules"
+      ],
+      "consignes": [
+        "Mains sur le mur à hauteur d'épaules, un peu plus écartées que les épaules.",
+        "Reculer les pieds d'un grand pas ; corps bien droit.",
+        "Plier les bras pour approcher la poitrine du mur, puis pousser."
+      ],
+      "genou": "sans_risque",
+      "mode": "repetitions",
+      "unilateral": false,
+      "plus_facile": null,
+      "plus_difficile": "pompe_inclinee",
+      "objet_maison": null
+    },
+    {
+      "id": "pompe_inclinee",
+      "nom": "Pompes inclinées (plan de travail)",
+      "categorie": "pectoraux",
+      "muscles": [
+        "pectoraux",
+        "triceps",
+        "épaules",
+        "ventre"
+      ],
+      "consignes": [
+        "Mains sur le bord d'un plan de travail ou d'une table solide.",
+        "Corps gainé de la tête aux talons, fesses ni en l'air ni creusées.",
+        "Descendre la poitrine vers le bord, coudes à 45°, puis pousser."
+      ],
+      "genou": "sans_risque",
+      "mode": "repetitions",
+      "unilateral": false,
+      "plus_facile": "pompe_mur",
+      "plus_difficile": "pompe_basse",
+      "objet_maison": "plan de travail ou table stable"
+    },
+    {
+      "id": "pompe_basse",
+      "nom": "Pompes basses (assise de canapé ou chaise calée)",
+      "categorie": "pectoraux",
+      "muscles": [
+        "pectoraux",
+        "triceps",
+        "épaules",
+        "ventre"
+      ],
+      "consignes": [
+        "Mains sur l'assise d'un canapé ou d'une chaise calée contre un mur.",
+        "Même consigne que les pompes inclinées : corps droit, coudes à 45°.",
+        "Si c'est trop dur, revenir au plan de travail pour la fin de la série."
+      ],
+      "genou": "sans_risque",
+      "mode": "repetitions",
+      "unilateral": false,
+      "plus_facile": "pompe_inclinee",
+      "plus_difficile": null,
+      "objet_maison": "canapé ou chaise calée contre un mur"
+    },
+    {
+      "id": "pression_paumes",
+      "nom": "Pression des paumes",
+      "categorie": "pectoraux",
+      "muscles": [
+        "pectoraux"
+      ],
+      "consignes": [
+        "Debout ou assis, paumes l'une contre l'autre devant la poitrine, coudes écartés.",
+        "Presser fort les mains l'une contre l'autre 5 secondes, relâcher 2 secondes, recommencer.",
+        "Ne pas bloquer la respiration."
+      ],
+      "genou": "sans_risque",
+      "mode": "duree",
+      "unilateral": false,
+      "plus_facile": null,
+      "plus_difficile": null,
+      "objet_maison": null
+    },
+    {
+      "id": "tirage_serviette",
+      "nom": "Tirage serviette",
+      "categorie": "dos",
+      "muscles": [
+        "haut du dos",
+        "arrière des épaules"
+      ],
+      "consignes": [
+        "Tenir une serviette tendue devant soi, bras à hauteur d'épaules.",
+        "Tirer les mains vers l'extérieur comme pour déchirer la serviette, en serrant les omoplates.",
+        "Tenir 3 secondes, relâcher, recommencer."
+      ],
+      "genou": "sans_risque",
+      "mode": "duree",
+      "unilateral": false,
+      "plus_facile": null,
+      "plus_difficile": null,
+      "objet_maison": "serviette"
+    },
+    {
+      "id": "anges_mur",
+      "nom": "Anges au mur",
+      "categorie": "dos",
+      "muscles": [
+        "haut du dos",
+        "posture"
+      ],
+      "consignes": [
+        "Dos, fesses et tête contre le mur, pieds un peu avancés, genoux souples.",
+        "Bras en « chandelier » contre le mur.",
+        "Glisser les bras vers le haut puis redescendre, sans décoller le bas du dos."
+      ],
+      "genou": "sans_risque",
+      "mode": "duree",
+      "unilateral": false,
+      "plus_facile": null,
+      "plus_difficile": "ytw_allonge",
+      "objet_maison": null
+    },
+    {
+      "id": "ytw_allonge",
+      "nom": "Y-T allongé sur le ventre",
+      "categorie": "dos",
+      "muscles": [
+        "haut du dos",
+        "bas du dos",
+        "posture"
+      ],
+      "consignes": [
+        "Allongé sur le ventre, front sur une serviette roulée.",
+        "Lever les bras tendus en Y (pouces vers le haut) 3 secondes, redescendre.",
+        "Puis bras en T, même chose. Alterner Y et T."
+      ],
+      "genou": "sans_risque",
+      "mode": "duree",
+      "unilateral": false,
+      "plus_facile": "anges_mur",
+      "plus_difficile": null,
+      "objet_maison": "serviette (sous le front)"
+    },
+    {
+      "id": "superman_alterne",
+      "nom": "Superman alterné",
+      "categorie": "dos",
+      "muscles": [
+        "bas du dos",
+        "fessiers"
+      ],
+      "consignes": [
+        "Allongé sur le ventre, bras tendus devant.",
+        "Lever un bras et la jambe opposée de quelques centimètres, tenir 2 secondes.",
+        "Changer de côté. Regard vers le sol."
+      ],
+      "genou": "sans_risque",
+      "mode": "duree",
+      "unilateral": false,
+      "plus_facile": null,
+      "plus_difficile": "superman",
+      "objet_maison": null
+    },
+    {
+      "id": "superman",
+      "nom": "Superman",
+      "categorie": "dos",
+      "muscles": [
+        "bas du dos",
+        "haut du dos",
+        "fessiers"
+      ],
+      "consignes": [
+        "Allongé sur le ventre, bras tendus devant.",
+        "Lever en même temps bras et jambes de quelques centimètres, tenir 3 secondes, relâcher."
+      ],
+      "genou": "sans_risque",
+      "mode": "duree",
+      "unilateral": false,
+      "plus_facile": "superman_alterne",
+      "plus_difficile": null,
+      "objet_maison": null
+    },
+    {
+      "id": "bascule_bassin",
+      "nom": "Bascule du bassin",
+      "categorie": "ventre",
+      "muscles": [
+        "ventre profond"
+      ],
+      "consignes": [
+        "Allongé sur le dos, genoux pliés, pieds au sol.",
+        "Rentrer le nombril et plaquer le bas du dos au sol en expirant.",
+        "Relâcher en inspirant."
+      ],
+      "genou": "sans_risque",
+      "mode": "duree",
+      "unilateral": false,
+      "plus_facile": null,
+      "plus_difficile": "dead_bug_facile",
+      "objet_maison": null
+    },
+    {
+      "id": "dead_bug_facile",
+      "nom": "Dead bug facile (bras seulement)",
+      "categorie": "ventre",
+      "muscles": [
+        "ventre profond"
+      ],
+      "consignes": [
+        "Allongé sur le dos, genoux pliés à 90° en l'air, bras tendus vers le plafond.",
+        "Bas du dos plaqué au sol.",
+        "Descendre lentement un bras derrière la tête, revenir, changer de bras."
+      ],
+      "genou": "sans_risque",
+      "mode": "duree",
+      "unilateral": false,
+      "plus_facile": "bascule_bassin",
+      "plus_difficile": "dead_bug",
+      "objet_maison": null
+    },
+    {
+      "id": "dead_bug",
+      "nom": "Dead bug",
+      "categorie": "ventre",
+      "muscles": [
+        "ventre profond",
+        "obliques"
+      ],
+      "consignes": [
+        "Même position que le dead bug facile.",
+        "Descendre en même temps un bras et la jambe opposée (talon qui frôle le sol), revenir, changer.",
+        "Le bas du dos ne doit jamais se décoller."
+      ],
+      "genou": "prudence",
+      "mode": "duree",
+      "unilateral": false,
+      "plus_facile": "dead_bug_facile",
+      "plus_difficile": null,
+      "note_genou": "Garder le genou plié ; ne pas tendre la jambe gauche si gêne.",
+      "objet_maison": null
+    },
+    {
+      "id": "toucher_talons",
+      "nom": "Toucher de talons",
+      "categorie": "ventre",
+      "muscles": [
+        "obliques"
+      ],
+      "consignes": [
+        "Allongé sur le dos, genoux pliés, épaules légèrement décollées.",
+        "Aller toucher le talon droit avec la main droite, puis le gauche avec la main gauche."
+      ],
+      "genou": "sans_risque",
+      "mode": "duree",
+      "unilateral": false,
+      "plus_facile": null,
+      "plus_difficile": null,
+      "objet_maison": null
+    },
+    {
+      "id": "crunch",
+      "nom": "Crunch",
+      "categorie": "ventre",
+      "muscles": [
+        "grand droit"
+      ],
+      "consignes": [
+        "Allongé sur le dos, genoux pliés, mains sur les tempes (ne pas tirer la nuque).",
+        "Enrouler le haut du dos en expirant, juste jusqu'aux omoplates, puis redescendre lentement."
+      ],
+      "genou": "sans_risque",
+      "mode": "repetitions",
+      "unilateral": false,
+      "plus_facile": "toucher_talons",
+      "plus_difficile": null,
+      "objet_maison": null
+    },
+    {
+      "id": "gainage_incline",
+      "nom": "Gainage incliné",
+      "categorie": "ventre",
+      "muscles": [
+        "ventre",
+        "épaules"
+      ],
+      "consignes": [
+        "Avant-bras sur une table ou le plan de travail, pieds reculés.",
+        "Corps droit de la tête aux talons, ventre et fesses serrés.",
+        "Tenir en respirant calmement."
+      ],
+      "genou": "sans_risque",
+      "mode": "duree",
+      "unilateral": false,
+      "plus_facile": null,
+      "plus_difficile": null,
+      "note_genou": "Remplace le gainage au sol, qui appuie sur les genoux.",
+      "objet_maison": "table ou plan de travail"
+    },
+    {
+      "id": "gainage_lateral_mur",
+      "nom": "Gainage latéral contre le mur",
+      "categorie": "ventre",
+      "muscles": [
+        "obliques"
+      ],
+      "consignes": [
+        "De profil, avant-bras contre le mur, pieds éloignés du mur.",
+        "Corps bien aligné ; pousser la hanche vers le mur sans la laisser tomber.",
+        "Changer de côté à mi-temps."
+      ],
+      "genou": "sans_risque",
+      "mode": "duree",
+      "unilateral": true,
+      "plus_facile": null,
+      "plus_difficile": null,
+      "objet_maison": null
+    },
+    {
+      "id": "pont_fessier",
+      "nom": "Pont fessier",
+      "categorie": "jambes",
+      "muscles": [
+        "fessiers",
+        "ischio-jambiers",
+        "bas du dos"
+      ],
+      "consignes": [
+        "Allongé sur le dos, genoux pliés, pieds à plat largeur de hanches.",
+        "Pousser dans les talons pour lever les fesses jusqu'à aligner épaules, hanches et genoux.",
+        "Tenir 2 secondes, redescendre lentement."
+      ],
+      "genou": "sans_risque",
+      "mode": "duree",
+      "unilateral": false,
+      "plus_facile": null,
+      "plus_difficile": "pont_marche",
+      "objet_maison": null
+    },
+    {
+      "id": "pont_marche",
+      "nom": "Pont fessier avec marche",
+      "categorie": "jambes",
+      "muscles": [
+        "fessiers",
+        "ischio-jambiers",
+        "ventre"
+      ],
+      "consignes": [
+        "Monter en pont fessier.",
+        "En gardant le bassin à niveau, décoller un pied de quelques centimètres, le reposer, puis l'autre."
+      ],
+      "genou": "sans_risque",
+      "mode": "duree",
+      "unilateral": false,
+      "plus_facile": "pont_fessier",
+      "plus_difficile": "pont_une_jambe",
+      "objet_maison": null
+    },
+    {
+      "id": "pont_une_jambe",
+      "nom": "Pont fessier sur une jambe",
+      "categorie": "jambes",
+      "muscles": [
+        "fessiers",
+        "ischio-jambiers"
+      ],
+      "consignes": [
+        "Comme le pont fessier, une jambe tendue en l'air ou pliée au-dessus de la hanche.",
+        "Monter et descendre lentement. Changer de jambe à mi-temps."
+      ],
+      "genou": "prudence",
+      "mode": "duree",
+      "unilateral": true,
+      "plus_facile": "pont_marche",
+      "plus_difficile": null,
+      "note_genou": "Si la jambe gauche au sol fait mal, revenir au pont à deux jambes.",
+      "objet_maison": null
+    },
+    {
+      "id": "releve_jambe_tendue",
+      "nom": "Relevé de jambe tendue, allongé",
+      "categorie": "jambes",
+      "muscles": [
+        "quadriceps",
+        "hanche"
+      ],
+      "consignes": [
+        "Allongé sur le dos, une jambe pliée pied au sol, l'autre tendue.",
+        "Serrer la cuisse de la jambe tendue, la lever jusqu'à hauteur du genou plié, redescendre lentement.",
+        "Changer de jambe à mi-temps."
+      ],
+      "genou": "sans_risque",
+      "mode": "duree",
+      "unilateral": true,
+      "plus_facile": null,
+      "plus_difficile": null,
+      "note_genou": "Exercice classique de renforcement du genou sans flexion.",
+      "objet_maison": null
+    },
+    {
+      "id": "abduction_couche",
+      "nom": "Écarté de jambe couché sur le côté",
+      "categorie": "jambes",
+      "muscles": [
+        "moyen fessier",
+        "hanche"
+      ],
+      "consignes": [
+        "Allongé sur le côté, jambe du dessous pliée, jambe du dessus tendue.",
+        "Lever la jambe du dessus, pointe de pied vers l'avant, puis redescendre lentement.",
+        "Changer de côté à mi-temps."
+      ],
+      "genou": "sans_risque",
+      "mode": "duree",
+      "unilateral": true,
+      "plus_facile": null,
+      "plus_difficile": null,
+      "objet_maison": null
+    },
+    {
+      "id": "coquillage",
+      "nom": "Coquillage (clamshell)",
+      "categorie": "jambes",
+      "muscles": [
+        "moyen fessier"
+      ],
+      "consignes": [
+        "Allongé sur le côté, genoux pliés à 45°, pieds collés.",
+        "Ouvrir le genou du dessus sans bouger le bassin, refermer.",
+        "Changer de côté à mi-temps."
+      ],
+      "genou": "sans_risque",
+      "mode": "duree",
+      "unilateral": true,
+      "plus_facile": null,
+      "plus_difficile": null,
+      "objet_maison": null
+    },
+    {
+      "id": "extension_hanche_debout",
+      "nom": "Jambe en arrière, debout",
+      "categorie": "jambes",
+      "muscles": [
+        "fessiers"
+      ],
+      "consignes": [
+        "Debout, mains sur le dossier d'une chaise.",
+        "Tendre une jambe vers l'arrière en serrant la fesse, sans creuser le dos.",
+        "Changer de jambe à mi-temps."
+      ],
+      "genou": "sans_risque",
+      "mode": "duree",
+      "unilateral": true,
+      "plus_facile": null,
+      "plus_difficile": null,
+      "objet_maison": "dossier de chaise"
+    },
+    {
+      "id": "montee_pointes",
+      "nom": "Montées sur la pointe des pieds",
+      "categorie": "jambes",
+      "muscles": [
+        "mollets"
+      ],
+      "consignes": [
+        "Debout, mains sur un mur ou un dossier de chaise.",
+        "Monter sur la pointe des pieds, tenir 1 seconde, redescendre lentement."
+      ],
+      "genou": "sans_risque",
+      "mode": "duree",
+      "unilateral": false,
+      "plus_facile": null,
+      "plus_difficile": null,
+      "objet_maison": "mur ou chaise pour l'équilibre"
+    },
+    {
+      "id": "etirement_pecs_porte",
+      "nom": "Étirement des pectoraux dans l'encadrement de porte",
+      "categorie": "etirement",
+      "muscles": [
+        "pectoraux",
+        "épaules"
+      ],
+      "consignes": [
+        "Avant-bras contre le cadre de la porte, coude à hauteur d'épaule.",
+        "Avancer doucement le buste jusqu'à sentir l'étirement. Changer de côté à mi-temps."
+      ],
+      "genou": "sans_risque",
+      "mode": "duree",
+      "unilateral": true,
+      "plus_facile": null,
+      "plus_difficile": null,
+      "objet_maison": null
+    },
+    {
+      "id": "dos_rond_dos_creux_debout",
+      "nom": "Dos rond, dos creux debout",
+      "categorie": "etirement",
+      "muscles": [
+        "dos"
+      ],
+      "consignes": [
+        "Debout, genoux légèrement fléchis, mains sur les cuisses.",
+        "Arrondir le dos en expirant, puis le creuser doucement en inspirant."
+      ],
+      "genou": "sans_risque",
+      "mode": "duree",
+      "unilateral": false,
+      "plus_facile": null,
+      "plus_difficile": null,
+      "objet_maison": null
+    },
+    {
+      "id": "torsion_allonge",
+      "nom": "Torsion allongé",
+      "categorie": "etirement",
+      "muscles": [
+        "bas du dos",
+        "obliques"
+      ],
+      "consignes": [
+        "Allongé sur le dos, genoux pliés, bras en croix.",
+        "Laisser tomber les genoux d'un côté, tête de l'autre. Changer à mi-temps."
+      ],
+      "genou": "sans_risque",
+      "mode": "duree",
+      "unilateral": false,
+      "plus_facile": null,
+      "plus_difficile": null,
+      "objet_maison": null
+    },
+    {
+      "id": "etirement_ischios_allonge",
+      "nom": "Étirement arrière de cuisse, allongé",
+      "categorie": "etirement",
+      "muscles": [
+        "ischio-jambiers"
+      ],
+      "consignes": [
+        "Allongé sur le dos, une serviette autour du pied.",
+        "Lever la jambe presque tendue jusqu'à sentir l'étirement, sans douleur. Changer à mi-temps."
+      ],
+      "genou": "sans_risque",
+      "mode": "duree",
+      "unilateral": true,
+      "plus_facile": null,
+      "plus_difficile": null,
+      "objet_maison": "serviette"
+    },
+    {
+      "id": "respiration_ventrale",
+      "nom": "Respiration ventrale",
+      "categorie": "etirement",
+      "muscles": [
+        "détente"
+      ],
+      "consignes": [
+        "Allongé ou assis, une main sur le ventre.",
+        "Inspirer 4 secondes en gonflant le ventre, expirer 6 secondes."
+      ],
+      "genou": "sans_risque",
+      "mode": "duree",
+      "unilateral": false,
+      "plus_facile": null,
+      "plus_difficile": null,
+      "objet_maison": null
+    },
+    {
+      "id": "assis_debout",
+      "nom": "Assis-debout sur chaise haute",
+      "categorie": "jambes",
+      "muscles": [
+        "quadriceps",
+        "fessiers"
+      ],
+      "consignes": [
+        "Assis au bord d'une chaise haute, pieds largeur de hanches.",
+        "Se lever sans les mains, se rasseoir lentement.",
+        "Genoux dans l'axe des pieds."
+      ],
+      "genou": "avis_medical",
+      "mode": "repetitions",
+      "unilateral": false,
+      "plus_facile": null,
+      "plus_difficile": null,
+      "note_genou": "À ajouter seulement après le feu vert du kiné ou du médecin, à la place du relevé de jambe tendue.",
+      "objet_maison": "chaise haute"
+    },
+    {
+      "id": "squat_partiel_mur",
+      "nom": "Chaise partielle contre le mur",
+      "categorie": "jambes",
+      "muscles": [
+        "quadriceps"
+      ],
+      "consignes": [
+        "Dos au mur, glisser de quelques centimètres seulement (genoux pliés à 30° maximum).",
+        "Tenir, puis remonter."
+      ],
+      "genou": "avis_medical",
+      "mode": "duree",
+      "unilateral": false,
+      "plus_facile": null,
+      "plus_difficile": null,
+      "note_genou": "Seulement après le feu vert du kiné ou du médecin.",
+      "objet_maison": null
+    }
+  ],
+  "seances": [
+    {
+      "id": "p1-A",
+      "type": "A",
+      "phase": "p1",
+      "nom": "Haut du corps : pectoraux et dos",
+      "objectif": "Raffermir les pectoraux, redresser la posture, tonifier le dos.",
+      "echauffement": [
+        {
+          "exercice": "marche_sur_place",
+          "duree_s": 60
+        },
+        {
+          "exercice": "cercles_bras",
+          "duree_s": 30
+        },
+        {
+          "exercice": "rotations_buste",
+          "duree_s": 30
+        }
+      ],
+      "circuit": {
+        "exercices": [
+          "pompe_mur",
+          "tirage_serviette",
+          "pression_paumes",
+          "anges_mur"
+        ],
+        "tours": 2,
+        "travail_s": 30,
+        "repos_s": 30
+      },
+      "retour_au_calme": [
+        {
+          "exercice": "etirement_pecs_porte",
+          "duree_s": 60
+        },
+        {
+          "exercice": "dos_rond_dos_creux_debout",
+          "duree_s": 60
+        }
+      ],
+      "duree_totale_s": 690
+    },
+    {
+      "id": "p1-B",
+      "type": "B",
+      "phase": "p1",
+      "nom": "Ventre et bas du dos",
+      "objectif": "Gainage du ventre et renfort du bas du dos, sans appui sur les genoux.",
+      "echauffement": [
+        {
+          "exercice": "marche_sur_place",
+          "duree_s": 60
+        },
+        {
+          "exercice": "cercles_bras",
+          "duree_s": 30
+        },
+        {
+          "exercice": "rotations_buste",
+          "duree_s": 30
+        }
+      ],
+      "circuit": {
+        "exercices": [
+          "bascule_bassin",
+          "dead_bug_facile",
+          "toucher_talons",
+          "superman_alterne"
+        ],
+        "tours": 2,
+        "travail_s": 30,
+        "repos_s": 30
+      },
+      "retour_au_calme": [
+        {
+          "exercice": "torsion_allonge",
+          "duree_s": 60
+        },
+        {
+          "exercice": "respiration_ventrale",
+          "duree_s": 60
+        }
+      ],
+      "duree_totale_s": 690
+    },
+    {
+      "id": "p1-C",
+      "type": "C",
+      "phase": "p1",
+      "nom": "Jambes en douceur",
+      "objectif": "Fessiers, hanches et cuisses sans flexion profonde ni impact pour le genou gauche.",
+      "echauffement": [
+        {
+          "exercice": "marche_sur_place",
+          "duree_s": 60
+        },
+        {
+          "exercice": "cercles_bras",
+          "duree_s": 30
+        },
+        {
+          "exercice": "rotations_buste",
+          "duree_s": 30
+        }
+      ],
+      "circuit": {
+        "exercices": [
+          "pont_fessier",
+          "releve_jambe_tendue",
+          "abduction_couche",
+          "montee_pointes"
+        ],
+        "tours": 2,
+        "travail_s": 30,
+        "repos_s": 30
+      },
+      "retour_au_calme": [
+        {
+          "exercice": "etirement_ischios_allonge",
+          "duree_s": 60
+        },
+        {
+          "exercice": "respiration_ventrale",
+          "duree_s": 60
+        }
+      ],
+      "duree_totale_s": 690
+    },
+    {
+      "id": "p1-D",
+      "type": "D",
+      "phase": "p1",
+      "nom": "Corps entier et cardio doux",
+      "objectif": "Un peu de tout et faire monter le cœur, sans sauts.",
+      "echauffement": [
+        {
+          "exercice": "marche_sur_place",
+          "duree_s": 60
+        },
+        {
+          "exercice": "cercles_bras",
+          "duree_s": 30
+        },
+        {
+          "exercice": "rotations_buste",
+          "duree_s": 30
+        }
+      ],
+      "circuit": {
+        "exercices": [
+          "marche_sur_place",
+          "pompe_mur",
+          "boxe_dans_le_vide",
+          "pont_fessier"
+        ],
+        "tours": 2,
+        "travail_s": 30,
+        "repos_s": 30
+      },
+      "retour_au_calme": [
+        {
+          "exercice": "etirement_pecs_porte",
+          "duree_s": 60
+        },
+        {
+          "exercice": "respiration_ventrale",
+          "duree_s": 60
+        }
+      ],
+      "duree_totale_s": 690
+    },
+    {
+      "id": "p2-A",
+      "type": "A",
+      "phase": "p2",
+      "nom": "Haut du corps : pectoraux et dos",
+      "objectif": "Raffermir les pectoraux, redresser la posture, tonifier le dos.",
+      "echauffement": [
+        {
+          "exercice": "marche_sur_place",
+          "duree_s": 60
+        },
+        {
+          "exercice": "cercles_bras",
+          "duree_s": 30
+        },
+        {
+          "exercice": "rotations_buste",
+          "duree_s": 30
+        }
+      ],
+      "circuit": {
+        "exercices": [
+          "pompe_inclinee",
+          "tirage_serviette",
+          "ytw_allonge",
+          "pression_paumes"
+        ],
+        "tours": 2,
+        "travail_s": 40,
+        "repos_s": 20
+      },
+      "retour_au_calme": [
+        {
+          "exercice": "etirement_pecs_porte",
+          "duree_s": 60
+        },
+        {
+          "exercice": "dos_rond_dos_creux_debout",
+          "duree_s": 60
+        }
+      ],
+      "duree_totale_s": 700
+    },
+    {
+      "id": "p2-B",
+      "type": "B",
+      "phase": "p2",
+      "nom": "Ventre et bas du dos",
+      "objectif": "Gainage du ventre et renfort du bas du dos, sans appui sur les genoux.",
+      "echauffement": [
+        {
+          "exercice": "marche_sur_place",
+          "duree_s": 60
+        },
+        {
+          "exercice": "cercles_bras",
+          "duree_s": 30
+        },
+        {
+          "exercice": "rotations_buste",
+          "duree_s": 30
+        }
+      ],
+      "circuit": {
+        "exercices": [
+          "dead_bug",
+          "crunch",
+          "gainage_incline",
+          "superman"
+        ],
+        "tours": 2,
+        "travail_s": 40,
+        "repos_s": 20
+      },
+      "retour_au_calme": [
+        {
+          "exercice": "torsion_allonge",
+          "duree_s": 60
+        },
+        {
+          "exercice": "respiration_ventrale",
+          "duree_s": 60
+        }
+      ],
+      "duree_totale_s": 700
+    },
+    {
+      "id": "p2-C",
+      "type": "C",
+      "phase": "p2",
+      "nom": "Jambes en douceur",
+      "objectif": "Fessiers, hanches et cuisses sans flexion profonde ni impact pour le genou gauche.",
+      "echauffement": [
+        {
+          "exercice": "marche_sur_place",
+          "duree_s": 60
+        },
+        {
+          "exercice": "cercles_bras",
+          "duree_s": 30
+        },
+        {
+          "exercice": "rotations_buste",
+          "duree_s": 30
+        }
+      ],
+      "circuit": {
+        "exercices": [
+          "pont_marche",
+          "releve_jambe_tendue",
+          "coquillage",
+          "extension_hanche_debout"
+        ],
+        "tours": 2,
+        "travail_s": 40,
+        "repos_s": 20
+      },
+      "retour_au_calme": [
+        {
+          "exercice": "etirement_ischios_allonge",
+          "duree_s": 60
+        },
+        {
+          "exercice": "respiration_ventrale",
+          "duree_s": 60
+        }
+      ],
+      "duree_totale_s": 700
+    },
+    {
+      "id": "p2-D",
+      "type": "D",
+      "phase": "p2",
+      "nom": "Corps entier et cardio doux",
+      "objectif": "Un peu de tout et faire monter le cœur, sans sauts.",
+      "echauffement": [
+        {
+          "exercice": "marche_sur_place",
+          "duree_s": 60
+        },
+        {
+          "exercice": "cercles_bras",
+          "duree_s": 30
+        },
+        {
+          "exercice": "rotations_buste",
+          "duree_s": 30
+        }
+      ],
+      "circuit": {
+        "exercices": [
+          "pompe_inclinee",
+          "boxe_dans_le_vide",
+          "crunch_debout_oblique",
+          "pont_fessier"
+        ],
+        "tours": 2,
+        "travail_s": 40,
+        "repos_s": 20
+      },
+      "retour_au_calme": [
+        {
+          "exercice": "etirement_pecs_porte",
+          "duree_s": 60
+        },
+        {
+          "exercice": "respiration_ventrale",
+          "duree_s": 60
+        }
+      ],
+      "duree_totale_s": 700
+    },
+    {
+      "id": "p3-A",
+      "type": "A",
+      "phase": "p3",
+      "nom": "Haut du corps : pectoraux et dos",
+      "objectif": "Raffermir les pectoraux, redresser la posture, tonifier le dos.",
+      "echauffement": [
+        {
+          "exercice": "marche_sur_place",
+          "duree_s": 60
+        },
+        {
+          "exercice": "cercles_bras",
+          "duree_s": 30
+        },
+        {
+          "exercice": "rotations_buste",
+          "duree_s": 30
+        }
+      ],
+      "circuit": {
+        "exercices": [
+          "pompe_basse",
+          "tirage_serviette",
+          "ytw_allonge",
+          "anges_mur",
+          "pression_paumes"
+        ],
+        "tours": 2,
+        "travail_s": 40,
+        "repos_s": 20
+      },
+      "retour_au_calme": [
+        {
+          "exercice": "etirement_pecs_porte",
+          "duree_s": 60
+        },
+        {
+          "exercice": "dos_rond_dos_creux_debout",
+          "duree_s": 60
+        }
+      ],
+      "duree_totale_s": 820
+    },
+    {
+      "id": "p3-B",
+      "type": "B",
+      "phase": "p3",
+      "nom": "Ventre et bas du dos",
+      "objectif": "Gainage du ventre et renfort du bas du dos, sans appui sur les genoux.",
+      "echauffement": [
+        {
+          "exercice": "marche_sur_place",
+          "duree_s": 60
+        },
+        {
+          "exercice": "cercles_bras",
+          "duree_s": 30
+        },
+        {
+          "exercice": "rotations_buste",
+          "duree_s": 30
+        }
+      ],
+      "circuit": {
+        "exercices": [
+          "dead_bug",
+          "crunch",
+          "gainage_incline",
+          "gainage_lateral_mur",
+          "superman"
+        ],
+        "tours": 2,
+        "travail_s": 40,
+        "repos_s": 20
+      },
+      "retour_au_calme": [
+        {
+          "exercice": "torsion_allonge",
+          "duree_s": 60
+        },
+        {
+          "exercice": "respiration_ventrale",
+          "duree_s": 60
+        }
+      ],
+      "duree_totale_s": 820
+    },
+    {
+      "id": "p3-C",
+      "type": "C",
+      "phase": "p3",
+      "nom": "Jambes en douceur",
+      "objectif": "Fessiers, hanches et cuisses sans flexion profonde ni impact pour le genou gauche.",
+      "echauffement": [
+        {
+          "exercice": "marche_sur_place",
+          "duree_s": 60
+        },
+        {
+          "exercice": "cercles_bras",
+          "duree_s": 30
+        },
+        {
+          "exercice": "rotations_buste",
+          "duree_s": 30
+        }
+      ],
+      "circuit": {
+        "exercices": [
+          "pont_une_jambe",
+          "releve_jambe_tendue",
+          "coquillage",
+          "abduction_couche",
+          "montee_pointes"
+        ],
+        "tours": 2,
+        "travail_s": 40,
+        "repos_s": 20
+      },
+      "retour_au_calme": [
+        {
+          "exercice": "etirement_ischios_allonge",
+          "duree_s": 60
+        },
+        {
+          "exercice": "respiration_ventrale",
+          "duree_s": 60
+        }
+      ],
+      "duree_totale_s": 820
+    },
+    {
+      "id": "p3-D",
+      "type": "D",
+      "phase": "p3",
+      "nom": "Corps entier et cardio doux",
+      "objectif": "Un peu de tout et faire monter le cœur, sans sauts.",
+      "echauffement": [
+        {
+          "exercice": "marche_sur_place",
+          "duree_s": 60
+        },
+        {
+          "exercice": "cercles_bras",
+          "duree_s": 30
+        },
+        {
+          "exercice": "rotations_buste",
+          "duree_s": 30
+        }
+      ],
+      "circuit": {
+        "exercices": [
+          "pompe_basse",
+          "boxe_dans_le_vide",
+          "crunch_debout_oblique",
+          "pas_chasses",
+          "pont_marche"
+        ],
+        "tours": 2,
+        "travail_s": 40,
+        "repos_s": 20
+      },
+      "retour_au_calme": [
+        {
+          "exercice": "etirement_pecs_porte",
+          "duree_s": 60
+        },
+        {
+          "exercice": "respiration_ventrale",
+          "duree_s": 60
+        }
+      ],
+      "duree_totale_s": 820
+    }
+  ],
+  "calendrier": [
+    {
+      "date": "2026-12-07",
+      "jour": "lundi",
+      "semaine": 1,
+      "seance": "p1-A",
+      "optionnelle": false
+    },
+    {
+      "date": "2026-12-08",
+      "jour": "mardi",
+      "semaine": 1,
+      "seance": "p1-B",
+      "optionnelle": false
+    },
+    {
+      "date": "2026-12-10",
+      "jour": "jeudi",
+      "semaine": 1,
+      "seance": "p1-C",
+      "optionnelle": false
+    },
+    {
+      "date": "2026-12-11",
+      "jour": "vendredi",
+      "semaine": 1,
+      "seance": "p1-A",
+      "optionnelle": false
+    },
+    {
+      "date": "2026-12-12",
+      "jour": "samedi",
+      "semaine": 1,
+      "seance": "p1-D",
+      "optionnelle": true
+    },
+    {
+      "date": "2026-12-14",
+      "jour": "lundi",
+      "semaine": 2,
+      "seance": "p1-A",
+      "optionnelle": false
+    },
+    {
+      "date": "2026-12-15",
+      "jour": "mardi",
+      "semaine": 2,
+      "seance": "p1-B",
+      "optionnelle": false
+    },
+    {
+      "date": "2026-12-17",
+      "jour": "jeudi",
+      "semaine": 2,
+      "seance": "p1-C",
+      "optionnelle": false
+    },
+    {
+      "date": "2026-12-18",
+      "jour": "vendredi",
+      "semaine": 2,
+      "seance": "p1-A",
+      "optionnelle": false
+    },
+    {
+      "date": "2026-12-19",
+      "jour": "samedi",
+      "semaine": 2,
+      "seance": "p1-D",
+      "optionnelle": true
+    },
+    {
+      "date": "2026-12-21",
+      "jour": "lundi",
+      "semaine": 3,
+      "seance": "p1-A",
+      "optionnelle": false
+    },
+    {
+      "date": "2026-12-22",
+      "jour": "mardi",
+      "semaine": 3,
+      "seance": "p1-B",
+      "optionnelle": false
+    },
+    {
+      "date": "2026-12-24",
+      "jour": "jeudi",
+      "semaine": 3,
+      "seance": "p1-C",
+      "optionnelle": false
+    },
+    {
+      "date": "2026-12-25",
+      "jour": "vendredi",
+      "semaine": 3,
+      "seance": "p1-A",
+      "optionnelle": false
+    },
+    {
+      "date": "2026-12-26",
+      "jour": "samedi",
+      "semaine": 3,
+      "seance": "p1-D",
+      "optionnelle": true
+    },
+    {
+      "date": "2026-12-28",
+      "jour": "lundi",
+      "semaine": 4,
+      "seance": "p1-A",
+      "optionnelle": false
+    },
+    {
+      "date": "2026-12-29",
+      "jour": "mardi",
+      "semaine": 4,
+      "seance": "p1-B",
+      "optionnelle": false
+    },
+    {
+      "date": "2026-12-31",
+      "jour": "jeudi",
+      "semaine": 4,
+      "seance": "p1-C",
+      "optionnelle": false
+    },
+    {
+      "date": "2027-01-01",
+      "jour": "vendredi",
+      "semaine": 4,
+      "seance": "p1-A",
+      "optionnelle": false
+    },
+    {
+      "date": "2027-01-02",
+      "jour": "samedi",
+      "semaine": 4,
+      "seance": "p1-D",
+      "optionnelle": true
+    },
+    {
+      "date": "2027-01-04",
+      "jour": "lundi",
+      "semaine": 5,
+      "seance": "p2-A",
+      "optionnelle": false
+    },
+    {
+      "date": "2027-01-05",
+      "jour": "mardi",
+      "semaine": 5,
+      "seance": "p2-B",
+      "optionnelle": false
+    },
+    {
+      "date": "2027-01-07",
+      "jour": "jeudi",
+      "semaine": 5,
+      "seance": "p2-C",
+      "optionnelle": false
+    },
+    {
+      "date": "2027-01-08",
+      "jour": "vendredi",
+      "semaine": 5,
+      "seance": "p2-A",
+      "optionnelle": false
+    },
+    {
+      "date": "2027-01-09",
+      "jour": "samedi",
+      "semaine": 5,
+      "seance": "p2-D",
+      "optionnelle": true
+    },
+    {
+      "date": "2027-01-11",
+      "jour": "lundi",
+      "semaine": 6,
+      "seance": "p2-A",
+      "optionnelle": false
+    },
+    {
+      "date": "2027-01-12",
+      "jour": "mardi",
+      "semaine": 6,
+      "seance": "p2-B",
+      "optionnelle": false
+    },
+    {
+      "date": "2027-01-14",
+      "jour": "jeudi",
+      "semaine": 6,
+      "seance": "p2-C",
+      "optionnelle": false
+    },
+    {
+      "date": "2027-01-15",
+      "jour": "vendredi",
+      "semaine": 6,
+      "seance": "p2-A",
+      "optionnelle": false
+    },
+    {
+      "date": "2027-01-16",
+      "jour": "samedi",
+      "semaine": 6,
+      "seance": "p2-D",
+      "optionnelle": true
+    },
+    {
+      "date": "2027-01-18",
+      "jour": "lundi",
+      "semaine": 7,
+      "seance": "p2-A",
+      "optionnelle": false
+    },
+    {
+      "date": "2027-01-19",
+      "jour": "mardi",
+      "semaine": 7,
+      "seance": "p2-B",
+      "optionnelle": false
+    },
+    {
+      "date": "2027-01-21",
+      "jour": "jeudi",
+      "semaine": 7,
+      "seance": "p2-C",
+      "optionnelle": false
+    },
+    {
+      "date": "2027-01-22",
+      "jour": "vendredi",
+      "semaine": 7,
+      "seance": "p2-A",
+      "optionnelle": false
+    },
+    {
+      "date": "2027-01-23",
+      "jour": "samedi",
+      "semaine": 7,
+      "seance": "p2-D",
+      "optionnelle": true
+    },
+    {
+      "date": "2027-01-25",
+      "jour": "lundi",
+      "semaine": 8,
+      "seance": "p2-A",
+      "optionnelle": false
+    },
+    {
+      "date": "2027-01-26",
+      "jour": "mardi",
+      "semaine": 8,
+      "seance": "p2-B",
+      "optionnelle": false
+    },
+    {
+      "date": "2027-01-28",
+      "jour": "jeudi",
+      "semaine": 8,
+      "seance": "p2-C",
+      "optionnelle": false
+    },
+    {
+      "date": "2027-01-29",
+      "jour": "vendredi",
+      "semaine": 8,
+      "seance": "p2-A",
+      "optionnelle": false
+    },
+    {
+      "date": "2027-01-30",
+      "jour": "samedi",
+      "semaine": 8,
+      "seance": "p2-D",
+      "optionnelle": true
+    },
+    {
+      "date": "2027-02-01",
+      "jour": "lundi",
+      "semaine": 9,
+      "seance": "p3-A",
+      "optionnelle": false
+    },
+    {
+      "date": "2027-02-02",
+      "jour": "mardi",
+      "semaine": 9,
+      "seance": "p3-B",
+      "optionnelle": false
+    },
+    {
+      "date": "2027-02-04",
+      "jour": "jeudi",
+      "semaine": 9,
+      "seance": "p3-C",
+      "optionnelle": false
+    },
+    {
+      "date": "2027-02-05",
+      "jour": "vendredi",
+      "semaine": 9,
+      "seance": "p3-A",
+      "optionnelle": false
+    },
+    {
+      "date": "2027-02-06",
+      "jour": "samedi",
+      "semaine": 9,
+      "seance": "p3-D",
+      "optionnelle": true
+    },
+    {
+      "date": "2027-02-08",
+      "jour": "lundi",
+      "semaine": 10,
+      "seance": "p3-A",
+      "optionnelle": false
+    },
+    {
+      "date": "2027-02-09",
+      "jour": "mardi",
+      "semaine": 10,
+      "seance": "p3-B",
+      "optionnelle": false
+    },
+    {
+      "date": "2027-02-11",
+      "jour": "jeudi",
+      "semaine": 10,
+      "seance": "p3-C",
+      "optionnelle": false
+    },
+    {
+      "date": "2027-02-12",
+      "jour": "vendredi",
+      "semaine": 10,
+      "seance": "p3-A",
+      "optionnelle": false
+    },
+    {
+      "date": "2027-02-13",
+      "jour": "samedi",
+      "semaine": 10,
+      "seance": "p3-D",
+      "optionnelle": true
+    },
+    {
+      "date": "2027-02-15",
+      "jour": "lundi",
+      "semaine": 11,
+      "seance": "p3-A",
+      "optionnelle": false
+    },
+    {
+      "date": "2027-02-16",
+      "jour": "mardi",
+      "semaine": 11,
+      "seance": "p3-B",
+      "optionnelle": false
+    },
+    {
+      "date": "2027-02-18",
+      "jour": "jeudi",
+      "semaine": 11,
+      "seance": "p3-C",
+      "optionnelle": false
+    },
+    {
+      "date": "2027-02-19",
+      "jour": "vendredi",
+      "semaine": 11,
+      "seance": "p3-A",
+      "optionnelle": false
+    },
+    {
+      "date": "2027-02-20",
+      "jour": "samedi",
+      "semaine": 11,
+      "seance": "p3-D",
+      "optionnelle": true
+    },
+    {
+      "date": "2027-02-22",
+      "jour": "lundi",
+      "semaine": 12,
+      "seance": "p3-A",
+      "optionnelle": false
+    },
+    {
+      "date": "2027-02-23",
+      "jour": "mardi",
+      "semaine": 12,
+      "seance": "p3-B",
+      "optionnelle": false
+    },
+    {
+      "date": "2027-02-25",
+      "jour": "jeudi",
+      "semaine": 12,
+      "seance": "p3-C",
+      "optionnelle": false
+    },
+    {
+      "date": "2027-02-26",
+      "jour": "vendredi",
+      "semaine": 12,
+      "seance": "p3-A",
+      "optionnelle": false
+    },
+    {
+      "date": "2027-02-27",
+      "jour": "samedi",
+      "semaine": 12,
+      "seance": "p3-D",
+      "optionnelle": true
+    },
+    {
+      "date": "2027-03-01",
+      "jour": "lundi",
+      "semaine": 13,
+      "seance": "p3-A",
+      "optionnelle": false
+    },
+    {
+      "date": "2027-03-02",
+      "jour": "mardi",
+      "semaine": 13,
+      "seance": "p3-B",
+      "optionnelle": false
+    },
+    {
+      "date": "2027-03-04",
+      "jour": "jeudi",
+      "semaine": 13,
+      "seance": "p3-C",
+      "optionnelle": false
+    },
+    {
+      "date": "2027-03-05",
+      "jour": "vendredi",
+      "semaine": 13,
+      "seance": "p3-A",
+      "optionnelle": false
+    },
+    {
+      "date": "2027-03-06",
+      "jour": "samedi",
+      "semaine": 13,
+      "seance": "p3-D",
+      "optionnelle": true
+    }
+  ],
+  "tests": {
+    "semaines": [
+      1,
+      4,
+      8,
+      13
+    ],
+    "jour": "lundi, à la place de l'échauffement + 1er exercice",
+    "liste": [
+      {
+        "id": "test_pompes",
+        "exercice": "pompe_inclinee",
+        "mesure": "repetitions",
+        "consigne": "Nombre de pompes inclinées propres en 40 secondes (pompes contre le mur si trop dur, le noter)."
+      },
+      {
+        "id": "test_gainage",
+        "exercice": "gainage_incline",
+        "mesure": "secondes",
+        "consigne": "Temps tenu en gainage incliné, corps bien droit (arrêt à 2 minutes)."
+      },
+      {
+        "id": "test_pont",
+        "exercice": "pont_fessier",
+        "mesure": "secondes",
+        "consigne": "Temps tenu en haut du pont fessier (arrêt à 2 minutes)."
+      }
+    ]
+  }
+}

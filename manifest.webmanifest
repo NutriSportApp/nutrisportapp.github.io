@@ -1,0 +1,17 @@
+{
+  "name": "Mon programme",
+  "short_name": "Mon programme",
+  "description": "Séances du soir, régime et suivi du poids sur 13 semaines.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f2f3ef",
+  "theme_color": "#17604a",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
