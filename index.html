@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mon programme</title>
+<title>NutriSport</title>
 <meta name="theme-color" content="#f2f3ef" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a100e" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Mon programme">
+<meta name="apple-mobile-web-app-title" content="NutriSport">
 <meta name="author" content="Dilahk">
 <meta name="description" content="Séances du soir, régime et suivi du poids sur 13 semaines.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -141,9 +141,29 @@ a{color:var(--g);font-weight:600}
 .tm .bt button.main{background:#fff;color:#17604a}
 @media(prefers-reduced-motion:no-preference){.ring circle.p{transition:stroke-dashoffset .5s ease}}
 .credit{text-align:center;color:var(--mute);font-size:12px;font-weight:600;letter-spacing:.02em;margin:32px 0 0}
+#splash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 35%,#1d7a5e 0%,#0f4535 55%,#082a20 100%);color:#fff;transition:opacity .5s ease,visibility .5s;cursor:pointer}
+#splash.out{opacity:0;visibility:hidden}
+.sp-in{text-align:center;transform:translateY(-4vh)}
+.sp-logo{width:116px;height:116px;display:block;margin:0 auto 22px;animation:sp-pop .7s cubic-bezier(.2,1.4,.4,1) both}
+.sp-arc{stroke-dasharray:276.5;stroke-dashoffset:276.5;animation:sp-draw 1s .25s cubic-bezier(.6,0,.2,1) forwards}
+.sp-chk{stroke-dasharray:60;stroke-dashoffset:60;animation:sp-draw .45s .95s ease-out forwards}
+.sp-name{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1;opacity:0;animation:sp-up .6s 1.05s cubic-bezier(.2,.8,.2,1) forwards}
+.sp-name span{color:#fff}.sp-name b{color:#f39c38}
+.sp-tag{margin-top:14px;font-size:13px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.7);opacity:0;animation:sp-up .6s 1.4s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes sp-pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes sp-draw{to{stroke-dashoffset:0}}
+@keyframes sp-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true">
+  <div class="sp-in">
+    <svg class="sp-logo" viewBox="0 0 120 120"><circle cx="60" cy="60" r="44" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="11"/><circle class="sp-arc" cx="60" cy="60" r="44" fill="none" stroke="#f39c38" stroke-width="11" stroke-linecap="round" transform="rotate(-90 60 60)"/><path class="sp-chk" d="M41 61l13 13 26-27" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="sp-name"><span>Nutri</span><b>Sport</b></div>
+    <div class="sp-tag">Developed by Dilahk</div>
+  </div>
+</div>
+<script>(function(){var s=document.getElementById("splash"),d=false;function h(){if(d)return;d=true;s.classList.add("out");setTimeout(function(){s.remove()},600)}s.addEventListener("click",h);setTimeout(h,2600)})();</script>
 <div class="sv" id="sv">Enregistré</div>
 <div class="app" id="app"><p style="padding:24px 0">Chargement du programme…</p></div>
 <div class="tm" id="tm" role="dialog" aria-modal="true" aria-label="Séance guidée"></div>
@@ -169,8 +189,6 @@ const REGIME = [
   ["sans", "Rien de la liste à supprimer", "Pas de laitiers, pain, céréales, charcuterie, sucres industriels, sel"]
 ];
 const TODO = [
-  ["lestum", "Commander Tricatione et Xenosulf chez Le Stum"],
-  ["hepa", "Acheter Hepaclem Phyto en pharmacie"],
   ["mes", "Se peser et prendre ses mesures le lundi 7 décembre"]
 ];
 const JOURS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
@@ -579,7 +597,7 @@ function vFeuille() {
   const ph = n => Math.max(0, phaseOfWeek(n));
   app.innerHTML = `<header class="top"><h1>Feuille de route</h1><p>Du lundi 7 décembre 2026 au dimanche 7 mars 2027</p></header>
   <h2>Avant de commencer</h2>
-  <div class="card">${TODO.map(t => box("todo", t[0], todo[t[0]], t[1], "")).join("")}</div>
+  <div class="card">${[...SUPPS.map((x, i) => ["achat-" + ["pollen", "gae", "iode", "tricatione", "xenosulf", "hepaclem"][i], "Acheter : " + esc(x.n), `<a href="${x.u}" target="_blank" rel="noopener">${esc(x.o)} ↗</a>`]), ...TODO].map(t => box("todo", t[0], todo[t[0]], t[1], t[2] || "")).join("")}</div>
   <h2>Les 13 semaines</h2>
   <p class="note">${P.phases.map((p, i) => `<span class="ph" style="background:${PCOL[i]}"></span>${esc(p.nom)} (${p.travail_s} s / ${p.repos_s} s)`).join(" &nbsp; ")}</p>
   <div class="weeks">${Array.from({length: WEEKS}, (_, i) => { const n = i + 1, a = addD(START, i * 7), b = addD(a, 6);

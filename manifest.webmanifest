@@ -1,6 +1,6 @@
 {
-  "name": "Mon programme",
-  "short_name": "Mon programme",
+  "name": "NutriSport",
+  "short_name": "NutriSport",
   "description": "Séances du soir, régime et suivi du poids sur 13 semaines.",
   "lang": "fr",
   "start_url": "./",
