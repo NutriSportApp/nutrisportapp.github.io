@@ -169,8 +169,6 @@ const REGIME = [
   ["sans", "Rien de la liste à supprimer", "Pas de laitiers, pain, céréales, charcuterie, sucres industriels, sel"]
 ];
 const TODO = [
-  ["genou", "Prendre rendez-vous chez un kiné pour le genou gauche (conseil du chirurgien)"],
-  ["iode", "Avis médical sur l'iode (Xenosulf, Algue-Iode), surtout pour la thyroïde"],
   ["lestum", "Commander Tricatione et Xenosulf chez Le Stum"],
   ["hepa", "Acheter Hepaclem Phyto en pharmacie"],
   ["mes", "Se peser et prendre ses mesures le lundi 7 décembre"]
@@ -455,7 +453,7 @@ function vToday() {
   <div class="hero">${ring(total ? done / total : 0)}<div><b>${done === total ? "Journée complète, bravo !" : `${done} sur ${total} cases cochées`}</b><span>${se ? `Séance de ${Math.round(se.duree_totale_s / 60)} min + régime` : "Jour sans séance : régime seulement"}</span></div></div>
   <h2>Séance du soir</h2>
   ${se ? `<div class="card"><span class="tag">${esc(se.nom)}${S.opt ? " · optionnelle" : ""}</span><p class="note" style="margin:8px 0 4px">${esc(se.objectif)}</p>
-    ${se.type === "C" ? `<p class="note" style="margin:0 0 4px"><b style="color:var(--c)">Genou gauche :</b> séance douce en attendant les séances de kiné. Douleur au-dessus de 3/10 : arrêter.</p>` : ""}
+    ${se.type === "C" ? `<p class="note" style="margin:0 0 4px"><b style="color:var(--c)">Genoux :</b> séance douce, sans flexion profonde. Douleur au-dessus de 3/10 : arrêter.</p>` : ""}
     <button class="btn go" id="go">Lancer la séance guidée</button>
     ${list.map(i => { const h = i.g !== lastG ? `<div class="grp">${esc(i.g)}</div>` : ""; lastG = i.g; return h + exBlock(i, D.ex && D.ex[i.k]); }).join("")}</div>
     ${isTest ? `<h2>Test du jour</h2><div class="card"><p class="note" style="margin:0 0 8px">Semaine ${w} : à faire à la place de l'échauffement et du 1er exercice. Les résultats vont dans Suivi.</p>${P.tests.liste.map(t => `<label class="f" for="t-${esc(t.id)}">${esc(t.consigne)}</label><input type="number" inputmode="numeric" min="0" id="t-${esc(t.id)}" data-t="${esc(t.id)}" value="${D.tests && num(D.tests[t.id]) !== null ? num(D.tests[t.id]) : ""}" placeholder="${t.mesure === "secondes" ? "secondes" : "répétitions"}" style="margin:4px 0 12px">`).join("")}</div>` : ""}`
@@ -511,7 +509,7 @@ function drawT() {
 }
 
 function vRegime() {
-  app.innerHTML = `<header class="top"><h1>Le régime</h1><p>Le programme tel que je l'ai suivi en 2019 · 3 mois</p></header>
+  app.innerHTML = `<header class="top"><h1>Le régime</h1><p>Programme alimentaire sur 3 mois</p></header>
   <div class="card warn"><b>À lire :</b> ce sont les consignes d'un naturopathe, pas des recommandations médicales. Certaines sont discutées (boire très peu, supprimer les laitiers). Xenosulf et Algue-Iode contiennent de l'iode : demander l'avis d'un médecin, surtout en cas de souci de thyroïde.</div>
   <h2>Petit-déjeuner</h2><div class="card"><ul class="l"><li>Salade de fruits frais : banane, papaye, kiwi, mangue, pomme, poire</li><li>Pollen frais</li><li>4 gélules GAE avant le thé</li><li>Thé vert, miel si besoin</li><li>Pas de fruits secs</li></ul></div>
   <h2>Midi, végétarien</h2><div class="card"><ul class="l"><li>15 min avant : 4 gélules Algue-Iode + 2 gélules Tricatione</li><li>Légumes vapeur et crudités, oignons cuits</li><li>Quinoa, oléagineux, graines</li><li>Pas de céréales</li></ul></div>
@@ -589,9 +587,7 @@ function vFeuille() {
     return `<div class="wk ${n === w ? "now" : n < w ? "past" : ""}"><b><span class="ph" style="background:${PCOL[ph(n)]}"></span>Sem. ${n}</b><span>${a.getDate()} ${MOIS[a.getMonth()]} – ${b.getDate()} ${MOIS[b.getMonth()]}${n === w ? " · <b style='color:var(--ink)'>cette semaine</b>" : ""}${ev ? " · " + ev : ""}</span></div>`; }).join("")}</div>
   <h2>La semaine type</h2>
   <div class="card"><table><tbody>${P.semaine_type.map(d => `<tr><td>${cap(esc(d.jour))}</td><td style="white-space:normal">${d.type ? esc(P.types_seance[d.type].nom) + (d.optionnelle ? " (optionnelle)" : "") : d.jour === "mercredi" ? "Repos actif (marche)" : "Repos"}</td></tr>`).join("")}</tbody></table>
-  <p class="note" style="margin:8px 0 0">${P.regles_progression.map(esc).join(" ")}</p></div>
-  <h2>Documents</h2>
-  <div class="card"><ul class="l"><li><a href="https://claude.ai/artifact/Ro8qFv3qiXnbHWARTnH16C" target="_blank" rel="noopener">Feuille de route A4 à imprimer</a></li><li><a href="https://claude.ai/artifact/TJSauzciygAPeHteWmwEex" target="_blank" rel="noopener">Feuille de route détaillée et tous les conseils</a></li></ul></div>`;
+  <p class="note" style="margin:8px 0 0">${P.regles_progression.map(esc).join(" ")}</p></div>`;
   app.querySelectorAll("input[data-g=todo]").forEach(i => i.onchange = () => { if (i.checked) todo[i.dataset.id] = true; else delete todo[i.dataset.id]; saveTodo(); render(); });
 }
 

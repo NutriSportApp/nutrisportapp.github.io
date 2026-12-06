@@ -14,14 +14,14 @@
       "pectoraux",
       "ventre",
       "dos",
-      "jambes (doux pour le genou gauche)"
+      "jambes (doux pour les genoux)"
     ]
   },
   "regles_securite": [
     "Aucun saut, aucune course, aucune fente, aucun squat profond.",
     "Jamais de genou posé au sol : les gainages se font sur une table ou contre un mur.",
     "Douleur au genou au-dessus de 3/10, ou qui dure le lendemain : arrêter l'exercice et prendre la variante plus facile ou le passer.",
-    "Les exercices marqués « avis_medical » restent hors programme jusqu'au feu vert d'un kiné ou d'un médecin pour les jambes. Le chirurgien avait conseillé des séances de kiné : le kiné peut valider ou adapter la séance C.",
+    "Les exercices marqués « avis médical » restent hors programme sans l'accord d'un professionnel de santé.",
     "Séance le soir, de préférence avant le dîner ou au moins 1 h 30 après, et pas juste avant le coucher ; en cas de vertige, s'arrêter et s'asseoir.",
     "Pouvoir parler pendant l'effort : si on ne peut plus, ralentir."
   ],
@@ -33,7 +33,7 @@
   "valeurs_genou": {
     "sans_risque": "Aucune contrainte particulière pour le genou",
     "prudence": "Amplitude libre, arrêter si gêne",
-    "avis_medical": "Seulement après le feu vert du kiné ou du médecin"
+    "avis_medical": "Seulement après l'accord d'un professionnel de santé"
   },
   "phases": [
     {
@@ -84,7 +84,7 @@
     },
     "C": {
       "nom": "Jambes en douceur",
-      "objectif": "Fessiers, hanches et cuisses sans flexion profonde ni impact pour le genou gauche."
+      "objectif": "Fessiers, hanches et cuisses sans flexion profonde ni impact pour les genoux."
     },
     "D": {
       "nom": "Corps entier et cardio doux",
@@ -236,14 +236,14 @@
       "consignes": [
         "Mains derrière la tête.",
         "Monter un genou vers le coude opposé en tournant le buste, puis changer de côté.",
-        "Monter le genou gauche seulement jusqu'où c'est confortable."
+        "Monter le genou seulement jusqu'où c'est confortable."
       ],
       "genou": "prudence",
       "mode": "duree",
       "unilateral": false,
       "plus_facile": null,
       "plus_difficile": null,
-      "note_genou": "Amplitude libre côté gauche ; arrêter si douleur.",
+      "note_genou": "Amplitude libre ; arrêter si douleur.",
       "objet_maison": null
     },
     {
@@ -487,7 +487,7 @@
       "unilateral": false,
       "plus_facile": "dead_bug_facile",
       "plus_difficile": null,
-      "note_genou": "Garder le genou plié ; ne pas tendre la jambe gauche si gêne.",
+      "note_genou": "Garder le genou plié ; ne pas tendre la jambe si gêne.",
       "objet_maison": null
     },
     {
@@ -624,7 +624,7 @@
       "unilateral": true,
       "plus_facile": "pont_marche",
       "plus_difficile": null,
-      "note_genou": "Si la jambe gauche au sol fait mal, revenir au pont à deux jambes.",
+      "note_genou": "Si la jambe au sol fait mal, revenir au pont à deux jambes.",
       "objet_maison": null
     },
     {
@@ -834,7 +834,7 @@
       "unilateral": false,
       "plus_facile": null,
       "plus_difficile": null,
-      "note_genou": "À ajouter seulement après le feu vert du kiné ou du médecin, à la place du relevé de jambe tendue.",
+      "note_genou": "À ajouter seulement après l'accord d'un professionnel de santé, à la place du relevé de jambe tendue.",
       "objet_maison": "chaise haute"
     },
     {
@@ -853,7 +853,7 @@
       "unilateral": false,
       "plus_facile": null,
       "plus_difficile": null,
-      "note_genou": "Seulement après le feu vert du kiné ou du médecin.",
+      "note_genou": "Seulement après l'accord d'un professionnel de santé.",
       "objet_maison": null
     }
   ],
@@ -949,7 +949,7 @@
       "type": "C",
       "phase": "p1",
       "nom": "Jambes en douceur",
-      "objectif": "Fessiers, hanches et cuisses sans flexion profonde ni impact pour le genou gauche.",
+      "objectif": "Fessiers, hanches et cuisses sans flexion profonde ni impact pour les genoux.",
       "echauffement": [
         {
           "exercice": "marche_sur_place",
@@ -1121,7 +1121,7 @@
       "type": "C",
       "phase": "p2",
       "nom": "Jambes en douceur",
-      "objectif": "Fessiers, hanches et cuisses sans flexion profonde ni impact pour le genou gauche.",
+      "objectif": "Fessiers, hanches et cuisses sans flexion profonde ni impact pour les genoux.",
       "echauffement": [
         {
           "exercice": "marche_sur_place",
@@ -1295,7 +1295,7 @@
       "type": "C",
       "phase": "p3",
       "nom": "Jambes en douceur",
-      "objectif": "Fessiers, hanches et cuisses sans flexion profonde ni impact pour le genou gauche.",
+      "objectif": "Fessiers, hanches et cuisses sans flexion profonde ni impact pour les genoux.",
       "echauffement": [
         {
           "exercice": "marche_sur_place",
