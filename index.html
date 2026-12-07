@@ -153,6 +153,14 @@ a{color:var(--g);font-weight:600}
 @keyframes sp-pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes sp-draw{to{stroke-dashoffset:0}}
 @keyframes sp-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.sec{margin:22px 0 0}
+.sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:18px;background:var(--card);box-shadow:0 1px 2px var(--shc),0 6px 20px var(--shc);font-weight:700;font-size:17px}
+.sec>summary::-webkit-details-marker{display:none}
+.sec>summary em{font-style:normal;margin-left:auto;font-size:13px;font-weight:700;color:var(--g);background:var(--gs);border-radius:99px;padding:3px 10px;font-variant-numeric:tabular-nums}
+.sec>summary::after{content:"›";font-size:22px;color:var(--mute);transition:transform .2s;line-height:1}
+.sec[open]>summary::after{transform:rotate(90deg)}
+.sec[open]>summary{border-radius:18px 18px 18px 18px;margin-bottom:4px}
+.sec>h2:first-of-type{margin-top:16px}
 </style>
 </head>
 <body>
@@ -455,6 +463,7 @@ function exBlock(it, on) {
   return `<div class="ex">${box("ex", it.k, on, esc(e.nom), sub, esc(it.t))}<details><summary>Voir l'animation et comment faire</summary>${figSvg(it.id)}${musTxt(it.id)}<p class="kn">${kneeTxt(e)}</p><ul>${e.consignes.map(c => `<li>${esc(c)}</li>`).join("")}</ul>${v.length ? `<div>${v.join("<br>")}</div>` : ""}</details></div>`;
 }
 
+let OPEN = {}; try { OPEN = JSON.parse(localStorage.getItem("prog-open") || "{}"); } catch (e) {}
 function vToday() {
   const k = ymd(cur), D = day(k), idx = dayIdx(cur), w = weekOf(cur);
   const S = seanceFor(cur), se = S && S.s, list = se ? items(se) : [], reg = regimeItems(cur);
@@ -469,23 +478,26 @@ function vToday() {
   <header class="top"><div class="hrow"><div><div class="over">${sub}</div><h1>${cap(fmt(cur))}</h1></div>${k !== ymd(new Date()) ? '<button class="pill" id="tod">Aujourd\'hui</button>' : ""}</div></header>
   ${strip(cur)}
   <div class="hero">${ring(total ? done / total : 0)}<div><b>${done === total ? "Journée complète, bravo !" : `${done} sur ${total} cases cochées`}</b><span>${se ? `Séance de ${Math.round(se.duree_totale_s / 60)} min + régime` : "Jour sans séance : régime seulement"}</span></div></div>
-  <h2>Séance du soir</h2>
+  <details class="sec" data-sec="regime"${OPEN.regime ? " open" : ""}><summary><span>Régime du jour</span><em>${reg.filter(r => D.re && D.re[r[0]]).length} / ${reg.length}</em></summary>
+  <div class="card">${reg.map(r => box("re", r[0], D.re && D.re[r[0]], r[1], r[2])).join("")}
+    <div style="padding-top:10px;border-top:1px solid var(--line)"><label class="f" for="soir">Ce soir, protéine principale</label>
+    <select id="soir"><option value="">Choisir…</option>${[["poisson", "Poisson"], ["oeufs", "Œufs à la coque"], ["viande", "Viande"]].map(o => `<option value="${o[0]}" ${D.soir === o[0] ? "selected" : ""}>${o[1]}</option>`).join("")}</select>
+    <p class="note" style="margin:6px 0 0">Cette semaine : œufs ${oe}/2, viande ${vi}/2, poisson les autres soirs.</p></div></div>
+  </details>
+  <details class="sec" data-sec="seance"${OPEN.seance ? " open" : ""}><summary><span>Séance du soir</span><em>${se ? list.filter(i => D.ex && D.ex[i.k]).length + " / " + list.length : "Repos"}</em></summary>
   ${se ? `<div class="card"><span class="tag">${esc(se.nom)}${S.opt ? " · optionnelle" : ""}</span><p class="note" style="margin:8px 0 4px">${esc(se.objectif)}</p>
     ${se.type === "C" ? `<p class="note" style="margin:0 0 4px"><b style="color:var(--c)">Genoux :</b> séance douce, sans flexion profonde. Douleur au-dessus de 3/10 : arrêter.</p>` : ""}
     <button class="btn go" id="go">Lancer la séance guidée</button>
     ${list.map(i => { const h = i.g !== lastG ? `<div class="grp">${esc(i.g)}</div>` : ""; lastG = i.g; return h + exBlock(i, D.ex && D.ex[i.k]); }).join("")}</div>
     ${isTest ? `<h2>Test du jour</h2><div class="card"><p class="note" style="margin:0 0 8px">Semaine ${w} : à faire à la place de l'échauffement et du 1er exercice. Les résultats vont dans Suivi.</p>${P.tests.liste.map(t => `<label class="f" for="t-${esc(t.id)}">${esc(t.consigne)}</label><input type="number" inputmode="numeric" min="0" id="t-${esc(t.id)}" data-t="${esc(t.id)}" value="${D.tests && num(D.tests[t.id]) !== null ? num(D.tests[t.id]) : ""}" placeholder="${t.mesure === "secondes" ? "secondes" : "répétitions"}" style="margin:4px 0 12px">`).join("")}</div>` : ""}`
     : `<div class="card"><b>${cur.getDay() === 3 ? "Repos actif" : "Repos"}</b><p class="note" style="margin:4px 0 0">${idx < 0 ? "Le programme commence lundi 7 décembre. Utilise les flèches pour voir les premières séances." : w > WEEKS ? "Le programme de 3 mois est terminé." : cur.getDay() === 3 ? "15 à 20 min de marche à allure confortable, si l'envie est là." : "Récupération. Le corps se muscle aussi pendant le repos."}</p></div>`}
-  <h2>Régime du jour</h2>
-  <div class="card">${reg.map(r => box("re", r[0], D.re && D.re[r[0]], r[1], r[2])).join("")}
-    <div style="padding-top:10px;border-top:1px solid var(--line)"><label class="f" for="soir">Ce soir, protéine principale</label>
-    <select id="soir"><option value="">Choisir…</option>${[["poisson", "Poisson"], ["oeufs", "Œufs à la coque"], ["viande", "Viande"]].map(o => `<option value="${o[0]}" ${D.soir === o[0] ? "selected" : ""}>${o[1]}</option>`).join("")}</select>
-    <p class="note" style="margin:6px 0 0">Cette semaine : œufs ${oe}/2, viande ${vi}/2, poisson les autres soirs.</p></div></div>
+  </details>
   <div class="card warn" style="font-size:14px"><b>Sécurité :</b> ${P.regles_securite.map(esc).join(" ")}</div>`;
   document.getElementById("prev").onclick = () => { cur = addD(cur, -7); render(); };
   document.getElementById("next").onclick = () => { cur = addD(cur, 7); render(); };
   app.querySelectorAll(".d7").forEach(b => b.onclick = () => { cur = parse(b.dataset.d); render(); });
   const t = document.getElementById("tod"); if (t) t.onclick = () => { cur = new Date(); render(); };
+  app.querySelectorAll("details.sec").forEach(d => d.ontoggle = () => { OPEN[d.dataset.sec] = d.open; try { localStorage.setItem("prog-open", JSON.stringify(OPEN)); } catch (e) {} });
   const go = document.getElementById("go"); if (go) go.onclick = () => startTimer(se, k);
   app.querySelectorAll("input[data-g]").forEach(i => i.onchange = () => { const g = i.dataset.g; D[g] = D[g] || {}; if (i.checked) D[g][i.dataset.id] = true; else delete D[g][i.dataset.id]; saveDay(k); render(); });
   app.querySelectorAll("input[data-t]").forEach(i => i.onchange = () => { D.tests = D.tests || {}; const v = num(i.value); if (v === null) delete D.tests[i.dataset.t]; else D.tests[i.dataset.t] = v; saveDay(k); });
