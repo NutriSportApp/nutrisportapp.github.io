@@ -170,6 +170,13 @@ a{color:var(--g);font-weight:600}
 .vs-h{display:flex;align-items:center;gap:10px}.vs-h b{font-size:19px;flex:1}
 .vs-x{border:0;background:var(--gs);color:var(--g);width:36px;height:36px;border-radius:50%;font-size:22px;cursor:pointer}
 .vs-in ul{padding-left:18px;margin:6px 0}
+.tsc{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;margin:4px -6px 0;padding:0 6px}
+.tm .tsc .fx{max-width:300px;margin:8px auto}
+.tcl{text-align:left;max-width:420px;margin:6px auto 4px;padding-left:20px;font-size:15px;line-height:1.45;opacity:.95}.tcl li{margin:3px 0}
+.tm .nxt{font-weight:700;opacity:1;color:#f9c27e}
+.tm div.big{font-size:clamp(60px,17vw,104px)!important;margin:8px 0 4px!important}
+.tests details{margin:-6px 0 12px;font-size:14px;color:var(--mute)}.tests summary{cursor:pointer;color:var(--g);font-weight:600;min-height:32px;display:flex;align-items:center}
+.tests details ul{margin:4px 0;padding-left:18px}
 </style>
 </head>
 <body>
@@ -180,7 +187,7 @@ a{color:var(--g);font-weight:600}
     <div class="sp-tag">Developed by Dilahk</div>
   </div>
 </div>
-<script>(function(){var s=document.getElementById("splash"),d=false;function h(){if(d)return;d=true;s.classList.add("out");setTimeout(function(){s.remove()},600)}s.addEventListener("click",h);setTimeout(h,2600)})();</script>
+<script>(function(){var s=document.getElementById("splash"),d=false;function h(){if(d)return;d=true;s.classList.add("out");setTimeout(function(){s.remove()},600)}s.addEventListener("click",h);setTimeout(h,3600)})();</script>
 <div class="sv" id="sv">Enregistré</div>
 <div class="app" id="app"><p style="padding:24px 0">Chargement du programme…</p></div>
 <div class="vs" id="vs" role="dialog" aria-modal="true" aria-label="Variante de l'exercice"></div>
@@ -499,7 +506,7 @@ function vToday() {
     ${se.type === "C" ? `<p class="note" style="margin:0 0 4px"><b style="color:var(--c)">Genoux :</b> séance douce, sans flexion profonde. Douleur au-dessus de 3/10 : arrêter.</p>` : ""}
     <button class="btn go" id="go">Lancer la séance guidée</button>
     ${list.map(i => { const h = i.g !== lastG ? `<div class="grp">${esc(i.g)}</div>` : ""; lastG = i.g; return h + exBlock(i, D.ex && D.ex[i.k]); }).join("")}</div>
-    ${isTest ? `<h2>Test du jour</h2><div class="card"><p class="note" style="margin:0 0 8px">Semaine ${w} : à faire à la place de l'échauffement et du 1er exercice. Les résultats vont dans Suivi.</p>${P.tests.liste.map(t => `<label class="f" for="t-${esc(t.id)}">${esc(t.consigne)}</label><input type="number" inputmode="numeric" min="0" id="t-${esc(t.id)}" data-t="${esc(t.id)}" value="${D.tests && num(D.tests[t.id]) !== null ? num(D.tests[t.id]) : ""}" placeholder="${t.mesure === "secondes" ? "secondes" : "répétitions"}" style="margin:4px 0 12px">`).join("")}</div>` : ""}`
+    ${isTest ? `<h2>Test du jour</h2><div class="card tests"><p class="note" style="margin:0 0 8px">Semaine ${w} : à faire à la place de l'échauffement et du 1er exercice. Les résultats vont dans Suivi.</p>${P.tests.liste.map(t => `<label class="f" for="t-${esc(t.id)}">${esc(t.consigne)}</label>${EX[t.exercice] ? `<details><summary>Voir comment faire : ${esc(EX[t.exercice].nom)}</summary>${figSvg(t.exercice)}<ul>${EX[t.exercice].consignes.map(c => `<li>${esc(c)}</li>`).join("")}</ul></details>` : ""}<input type="number" inputmode="numeric" min="0" id="t-${esc(t.id)}" data-t="${esc(t.id)}" value="${D.tests && num(D.tests[t.id]) !== null ? num(D.tests[t.id]) : ""}" placeholder="${t.mesure === "secondes" ? "secondes" : "répétitions"}" style="margin:4px 0 12px">`).join("")}</div>` : ""}`
     : `<div class="card"><b>${cur.getDay() === 3 ? "Repos actif" : "Repos"}</b><p class="note" style="margin:4px 0 0">${idx < 0 ? "Le programme commence lundi 7 décembre. Utilise les flèches pour voir les premières séances." : w > WEEKS ? "Le programme de 3 mois est terminé." : cur.getDay() === 3 ? "15 à 20 min de marche à allure confortable, si l'envie est là." : "Récupération. Le corps se muscle aussi pendant le repos."}</p></div>`}
   </details>
   <div class="card warn" style="font-size:14px"><b>Sécurité :</b> ${P.regles_securite.map(esc).join(" ")}</div>`;
@@ -540,9 +547,11 @@ function endT(full) {
 function drawT() {
   const s = T.steps[T.i], nx = T.steps[T.i + 1], spent = T.steps.slice(0, T.i).reduce((a, x) => a + x.s, 0) + (s.s - T.left);
   tm.classList.toggle("rest", !!s.rest);
-  tm.innerHTML = `<div class="bar"><i style="width:${100 * spent / T.total}%"></i></div><div class="ph2">${esc(s.ph)}</div><div class="nm">${esc(s.nm)}</div>${(s.id || (nx && nx.id)) ? `<div class="tfig">${s.rest ? `<div class="ph2">À suivre : ${esc(nx.nm)}</div>` : ""}${figSvg(s.id || nx.id, "big")}${musTxt(s.id || nx.id)}</div>` : ""}<div class="cs">${esc(s.cs)}</div>${s.id && EX[s.id] && EX[s.id].genou !== "sans_risque" ? `<div class="cs" style="margin-top:4px"><b>Genou :</b> ${esc((P.valeurs_genou || {})[EX[s.id].genou] || "")}</div>` : ""}
+  const cid = [s.id, s.rest && nx && nx.id].find(x => x && EX[x]), old = tm.querySelector(".tsc"), keep = old ? old.scrollTop : 0, same = T.lastI === T.i; T.lastI = T.i;
+  tm.innerHTML = `<div class="bar"><i style="width:${100 * spent / T.total}%"></i></div><div class="ph2">${esc(s.ph)}</div><div class="nm">${esc(s.nm)}</div><div class="tsc">${s.rest ? `<div class="cs">${esc(s.cs)}</div>` : ""}${cid ? `<div class="tfig">${s.rest ? `<div class="ph2 nxt">À suivre : ${esc(nx.nm)}</div>` : ""}${figSvg(cid, "big")}${musTxt(cid)}</div><ul class="tcl">${(EX[cid].consignes || []).map(c => `<li>${esc(c)}</li>`).join("")}${EX[cid].unilateral ? "<li>Changer de côté à mi-temps.</li>" : ""}</ul>${EX[cid].genou !== "sans_risque" ? `<div class="cs"><b>Genou :</b> ${esc((P.valeurs_genou || {})[EX[cid].genou] || "")}</div>` : ""}` : `<div class="cs">${esc(s.cs)}</div>`}</div>
     <div class="big" aria-live="polite">${T.left}</div><div class="nx">${nx ? "Ensuite : " + esc(nx.nm) : "Dernier exercice"}</div>
     <div class="bt"><button id="tq">Arrêter</button><button class="main" id="tp">${T.run ? "Pause" : "Reprendre"}</button><button id="tn">Passer</button></div>`;
+  if (same) tm.querySelector(".tsc").scrollTop = keep;
   document.getElementById("tp").onclick = () => { T.run = !T.run; drawT(); };
   document.getElementById("tn").onclick = () => nextT();
   document.getElementById("tq").onclick = () => endT(false);
