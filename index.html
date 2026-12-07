@@ -177,6 +177,14 @@ a{color:var(--g);font-weight:600}
 .tm div.big{font-size:clamp(60px,17vw,104px)!important;margin:8px 0 4px!important}
 .tests details{margin:-6px 0 12px;font-size:14px;color:var(--mute)}.tests summary{cursor:pointer;color:var(--g);font-weight:600;min-height:32px;display:flex;align-items:center}
 .tests details ul{margin:4px 0;padding-left:18px}
+.ab-hero{text-align:center;padding:26px 16px 22px;border-radius:24px;color:#fff;background:radial-gradient(120% 90% at 50% 20%,#1d7a5e,#0d3f31);margin-top:14px}
+.ab-hero h1{margin:8px 0 2px;font-size:30px;letter-spacing:-.02em}.ab-hero p{margin:0;opacity:.85}
+.ab-q{margin:14px 0;padding:16px 18px;border-radius:20px;background:light-dark(#fff6ec,#2a2016);border-left:4px solid var(--m)}
+.ab-q p{margin:0 0 8px;font-style:italic;line-height:1.5}.ab-q b{color:var(--m)}
+.ab-meals{display:grid;gap:10px}.ab-meals div{display:grid;grid-template-columns:34px 1fr;column-gap:8px}.ab-meals i{grid-row:span 2;font-style:normal;font-size:22px;color:var(--m);text-align:center}.ab-meals span{color:var(--mute);font-size:14px}
+.abtn{white-space:nowrap;flex:none;margin-bottom:4px;font:inherit;font-size:14px;font-weight:700;border:0;background:var(--gs);color:var(--g);border-radius:99px;height:34px;padding:0 14px;cursor:pointer}
+.ob{position:fixed;inset:0;z-index:7;background:var(--bg);overflow:auto;padding:env(safe-area-inset-top) 16px calc(100px + env(safe-area-inset-bottom))}.ob .in{max-width:560px;margin:0 auto}
+.ob .cta{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(16px)}.ob .cta .btn{width:100%;max-width:528px;display:block;margin:0 auto}
 </style>
 </head>
 <body>
@@ -492,7 +500,7 @@ function vToday() {
   const isTest = se && P.tests.semaines.includes(w) && cur.getDay() === 1;
   let lastG = "";
   app.innerHTML = `
-  <header class="top"><div class="hrow"><div><div class="over">${sub}</div><h1>${cap(fmt(cur))}</h1></div>${k !== ymd(new Date()) ? '<button class="pill" id="tod">Aujourd\'hui</button>' : ""}</div></header>
+  <header class="top"><div class="hrow"><div><div class="over">${sub}</div><h1>${cap(fmt(cur))}</h1></div><button class="abtn" id="abt" type="button">ⓘ Le principe</button>${k !== ymd(new Date()) ? '<button class="pill" id="tod">Aujourd\'hui</button>' : ""}</div></header>
   ${strip(cur)}
   <div class="hero">${ring(total ? done / total : 0)}<div><b>${done === total ? "Journée complète, bravo !" : `${done} sur ${total} cases cochées`}</b><span>${se ? `Séance de ${Math.round(se.duree_totale_s / 60)} min + régime` : "Jour sans séance : régime seulement"}</span></div></div>
   <details class="sec" data-sec="regime"${OPEN.regime ? " open" : ""}><summary><span>Régime du jour</span><em>${reg.filter(r => D.re && D.re[r[0]]).length} / ${reg.length}</em></summary>
@@ -515,6 +523,7 @@ function vToday() {
   app.querySelectorAll(".d7").forEach(b => b.onclick = () => { cur = parse(b.dataset.d); render(); });
   const t = document.getElementById("tod"); if (t) t.onclick = () => { cur = new Date(); render(); };
   app.querySelectorAll("details.sec").forEach(d => d.ontoggle = () => { OPEN[d.dataset.sec] = d.open; try { localStorage.setItem("prog-open", JSON.stringify(OPEN)); } catch (e) {} });
+  document.getElementById("abt").onclick = showAbout;
   const go = document.getElementById("go"); if (go) go.onclick = () => startTimer(se, k);
   app.querySelectorAll("input[data-g]").forEach(i => i.onchange = () => { const g = i.dataset.g; D[g] = D[g] || {}; if (i.checked) D[g][i.dataset.id] = true; else delete D[g][i.dataset.id]; saveDay(k); render(); });
   app.querySelectorAll("input[data-t]").forEach(i => i.onchange = () => { D.tests = D.tests || {}; const v = num(i.value); if (v === null) delete D.tests[i.dataset.t]; else D.tests[i.dataset.t] = v; saveDay(k); });
@@ -680,6 +689,34 @@ function showVar(id) {
 }
 document.addEventListener("click", ev => { const b = ev.target.closest && ev.target.closest(".vb"); if (b) { ev.preventDefault(); showVar(b.dataset.v); } });
 
+const ABOUT = `<div class="ab">
+<div class="ab-hero"><svg viewBox="0 0 120 120" width="64" height="64"><circle cx="60" cy="60" r="44" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="11"/><circle cx="60" cy="60" r="44" fill="none" stroke="#f39c38" stroke-width="11" stroke-linecap="round" stroke-dasharray="207 277" transform="rotate(-90 60 60)"/><path d="M41 61l13 13 26-27" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h1>NutriSport</h1><p>3 mois pour s'alléger, se remettre en forme et se sentir mieux.</p></div>
+<div class="ab-q"><p>« J'ai suivi ce programme en 2019, sur les conseils d'un naturopathe. En 3 mois, j'ai perdu une dizaine de kilos et je me suis senti beaucoup mieux : plus de souplesse, un transit au top. Je le refais aujourd'hui, et j'ai créé cette appli pour m'accompagner, et pour que vous puissiez le faire aussi. »</p><b>Dilahk</b></div>
+<h2>Le principe</h2>
+<div class="card"><ul class="l"><li><b>13 semaines</b>, du lundi 7 décembre au 7 mars.</li><li><b>Une alimentation simple et légère</b> : fruits le matin, végétarien le midi, protéines le soir.</li><li><b>Des compléments naturels</b> avant les repas.</li><li><b>Du sport à la maison</b> : 4 séances de 12 à 14 minutes par semaine, sans matériel.</li><li><b>L'appli</b> te dit chaque jour quoi manger, quoi prendre et quelle séance faire, et suit ton poids et tes mensurations.</li></ul></div>
+<h2>Le régime en bref</h2>
+<div class="card ab-meals"><div><i>☀︎</i><b>Matin</b><span>Salade de fruits frais, pollen frais, thé vert</span></div><div><i>◐</i><b>Midi</b><span>Végétarien : légumes vapeur, crudités, quinoa, graines</span></div><div><i>☾</i><b>Soir</b><span>Protéiné : poisson surtout, œufs ou viande 2 fois par semaine, salade verte</span></div></div>
+<div class="card"><b>On supprime</b> les produits laitiers, le pain et les céréales, la charcuterie, les sucres industriels et le sel.<br><b>On boit</b> peu et jamais pendant les repas, de l'eau peu minéralisée.</div>
+<h2>Les compléments</h2>
+<div class="card"><ul class="l"><li><b>Pollen frais</b> : fibres et minéraux, avec les fruits du matin.</li><li><b>GAE</b> : huiles essentielles, au petit-déjeuner.</li><li><b>Algue-Iode et Tricatione</b> : iode et prêle (minéraux, articulations), avant le déjeuner.</li><li><b>Xénosulf et Hepaclem</b> : plantes pour le foie et la digestion, avant le dîner.</li></ul><p class="note">Bienfaits tels qu'annoncés par les fabricants. Détails, doses et liens d'achat dans l'onglet Régime.</p></div>
+<h2>Le sport</h2>
+<div class="card">Des séances courtes et progressives, sans saut ni matériel : haut du corps, ventre, jambes en douceur, et une séance « corps entier » optionnelle le samedi. Une séance guidée avec minuteur et animations montre chaque mouvement, et des tests de forme mesurent les progrès aux semaines 1, 4, 8 et 13.</div>
+<div class="card warn"><b>À savoir :</b> c'est mon expérience personnelle et les conseils d'un naturopathe, pas un avis médical. Certains compléments contiennent de l'iode : demande l'avis de ton médecin avant de commencer, surtout en cas de souci de thyroïde, de traitement en cours ou de grossesse.</div>
+<p class="note" style="text-align:center;margin-top:14px">Tes données restent sur ton téléphone. Rien n'est envoyé sur Internet.</p>
+</div>`;
+function showAbout() {
+  vs.innerHTML = `<div class="vs-bg"></div><div class="vs-in"><div class="vs-h"><b></b><button type="button" class="vs-x" aria-label="Fermer">×</button></div>${ABOUT}</div>`;
+  vs.classList.add("on"); document.body.style.overflow = "hidden";
+  const close = () => { vs.classList.remove("on"); vs.innerHTML = ""; document.body.style.overflow = ""; };
+  vs.querySelector(".vs-x").onclick = close; vs.querySelector(".vs-bg").onclick = close;
+}
+if (!localStorage.getItem("prog-intro")) {
+  const ob = document.createElement("div"); ob.className = "ob"; ob.setAttribute("role", "dialog"); ob.setAttribute("aria-label", "Présentation de NutriSport");
+  ob.innerHTML = `<div class="in">${ABOUT}</div><div class="cta"><button class="btn" type="button">Commencer</button></div>`;
+  document.body.appendChild(ob); document.body.style.overflow = "hidden";
+  ob.querySelector(".cta .btn").onclick = () => { try { localStorage.setItem("prog-intro", "1"); } catch (e) {} ob.remove(); document.body.style.overflow = ""; window.scrollTo(0, 0); };
+}
 const VIEWS = {aujourdhui: vToday, regime: vRegime, suivi: vSuivi, feuille: vFeuille};
 function render() {
   if (!P) return;
