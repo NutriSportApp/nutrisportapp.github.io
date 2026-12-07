@@ -161,6 +161,15 @@ a{color:var(--g);font-weight:600}
 .sec[open]>summary::after{transform:rotate(90deg)}
 .sec[open]>summary{border-radius:18px 18px 18px 18px;margin-bottom:4px}
 .sec>h2:first-of-type{margin-top:16px}
+.vars{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 6px 38px}
+.vb{font:inherit;font-size:13px;font-weight:600;border:0;border-radius:99px;padding:6px 12px;background:var(--card2);color:var(--ink);cursor:pointer;box-shadow:inset 0 0 0 1px var(--line);text-align:left}
+.vb i{font-style:normal;color:var(--m);font-weight:800;margin-right:5px}
+.vs{position:fixed;inset:0;z-index:8;display:none}.vs.on{display:block}
+.vs-bg{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.vs-in{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;max-height:88vh;overflow:auto;background:var(--card);border-radius:24px 24px 0 0;padding:16px 18px calc(20px + env(safe-area-inset-bottom));font-size:15px}
+.vs-h{display:flex;align-items:center;gap:10px}.vs-h b{font-size:19px;flex:1}
+.vs-x{border:0;background:var(--gs);color:var(--g);width:36px;height:36px;border-radius:50%;font-size:22px;cursor:pointer}
+.vs-in ul{padding-left:18px;margin:6px 0}
 </style>
 </head>
 <body>
@@ -174,6 +183,7 @@ a{color:var(--g);font-weight:600}
 <script>(function(){var s=document.getElementById("splash"),d=false;function h(){if(d)return;d=true;s.classList.add("out");setTimeout(function(){s.remove()},600)}s.addEventListener("click",h);setTimeout(h,2600)})();</script>
 <div class="sv" id="sv">Enregistré</div>
 <div class="app" id="app"><p style="padding:24px 0">Chargement du programme…</p></div>
+<div class="vs" id="vs" role="dialog" aria-modal="true" aria-label="Variante de l'exercice"></div>
 <div class="tm" id="tm" role="dialog" aria-modal="true" aria-label="Séance guidée"></div>
 <nav class="tabs" id="tabs">
   <a href="#aujourdhui" data-v="aujourdhui"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Aujourd'hui</a>
@@ -458,9 +468,9 @@ function strip(c) {
 const kneeTxt = e => `<b>Genou :</b> ${esc((P.valeurs_genou || {})[e.genou] || "")}. Douleur au-dessus de 3/10 : arrêter.`;
 function exBlock(it, on) {
   const e = EX[it.id] || {nom: it.id, consignes: []};
-  const v = [e.plus_facile && EX[e.plus_facile] ? `Trop dur : ${esc(EX[e.plus_facile].nom)}` : "", e.plus_difficile && EX[e.plus_difficile] ? `Trop facile : ${esc(EX[e.plus_difficile].nom)}` : ""].filter(Boolean);
+  const v = [[e.plus_facile, "Plus facile", "↓"], [e.plus_difficile, "Plus difficile", "↑"]].filter(x => x[0] && EX[x[0]]).map(x => `<button type="button" class="vb" data-v="${esc(x[0])}"><i>${x[2]}</i>${x[1]} : ${esc(EX[x[0]].nom)}</button>`);
   const sub = [e.unilateral ? "changer de côté à mi-temps" : "", e.objet_maison ? "avec : " + esc(e.objet_maison) : "", e.genou === "prudence" ? `<span class="knee">genou : arrêter si gêne</span>` : ""].filter(Boolean).join(" · ");
-  return `<div class="ex">${box("ex", it.k, on, esc(e.nom), sub, esc(it.t))}<details><summary>Voir l'animation et comment faire</summary>${figSvg(it.id)}${musTxt(it.id)}<p class="kn">${kneeTxt(e)}</p><ul>${e.consignes.map(c => `<li>${esc(c)}</li>`).join("")}</ul>${v.length ? `<div>${v.join("<br>")}</div>` : ""}</details></div>`;
+  return `<div class="ex">${box("ex", it.k, on, esc(e.nom), sub, esc(it.t))}${v.length ? `<div class="vars">${v.join("")}</div>` : ""}<details><summary>Voir l'animation et comment faire</summary>${figSvg(it.id)}${musTxt(it.id)}<p class="kn">${kneeTxt(e)}</p><ul>${e.consignes.map(c => `<li>${esc(c)}</li>`).join("")}</ul></details></div>`;
 }
 
 let OPEN = {}; try { OPEN = JSON.parse(localStorage.getItem("prog-open") || "{}"); } catch (e) {}
@@ -649,6 +659,17 @@ function importData(f) {
   };
   r.readAsText(f);
 }
+
+// ---------- Fiche d'une variante ----------
+const vs = document.getElementById("vs");
+function showVar(id) {
+  const e = EX[id]; if (!e) return;
+  vs.innerHTML = `<div class="vs-bg"></div><div class="vs-in"><div class="vs-h"><b>${esc(e.nom)}</b><button type="button" class="vs-x" aria-label="Fermer">×</button></div>${figSvg(id)}${musTxt(id)}<p class="kn">${kneeTxt(e)}</p><ul>${e.consignes.map(c => `<li>${esc(c)}</li>`).join("")}</ul><p class="note">Fais cette variante à la place de l'exercice prévu, pendant le même temps.</p></div>`;
+  vs.classList.add("on"); document.body.style.overflow = "hidden";
+  const close = () => { vs.classList.remove("on"); vs.innerHTML = ""; document.body.style.overflow = ""; };
+  vs.querySelector(".vs-x").onclick = close; vs.querySelector(".vs-bg").onclick = close;
+}
+document.addEventListener("click", ev => { const b = ev.target.closest && ev.target.closest(".vb"); if (b) { ev.preventDefault(); showVar(b.dataset.v); } });
 
 const VIEWS = {aujourdhui: vToday, regime: vRegime, suivi: vSuivi, feuille: vFeuille};
 function render() {
