@@ -185,6 +185,7 @@ a{color:var(--g);font-weight:600}
 .abtn{white-space:nowrap;flex:none;margin-bottom:4px;font:inherit;font-size:14px;font-weight:700;border:0;background:var(--gs);color:var(--g);border-radius:99px;height:34px;padding:0 14px;cursor:pointer}
 .ob{position:fixed;inset:0;z-index:7;background:var(--bg);overflow:auto;padding:env(safe-area-inset-top) 16px calc(100px + env(safe-area-inset-bottom))}.ob .in{max-width:560px;margin:0 auto}
 .ob .cta{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(16px)}.ob .cta .btn{width:100%;max-width:528px;display:block;margin:0 auto}
+.ob .cta{display:grid;gap:8px;max-width:560px;margin:0 auto}.ob .cta label.f{margin:0}.ob .cta select{max-width:528px}
 </style>
 </head>
 <body>
@@ -209,7 +210,17 @@ a{color:var(--g);font-weight:600}
 <script>
 {
 // ---------- Régime et feuille de route (dossier de référence) ----------
-const START = new Date(2026, 11, 7), WEEKS = 13; // régime : 3 mois à partir du lundi 7 déc. 2026
+const START0 = new Date(2026, 11, 7), WEEKS = 13; // calendrier du programme.json, décalé sur la date choisie
+const monOf = d => new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7));
+let START = (() => {
+  try {
+    const v = localStorage.getItem("prog-start");
+    if (v && /^\d{4}-\d{2}-\d{2}$/.test(v)) { const [y, m, d] = v.split("-").map(Number); return new Date(y, m - 1, d); }
+    const old = JSON.parse(localStorage.getItem("prog-v1") || "{}");
+    if (localStorage.getItem("prog-intro") || Object.keys(old.days || {}).length || Object.keys(old.todo || {}).length) { localStorage.setItem("prog-start", "2026-12-07"); return START0; }
+  } catch (e) {}
+  const t = new Date(), m = monOf(t); return t.getDay() === 1 ? m : new Date(m.getFullYear(), m.getMonth(), m.getDate() + 7);
+})();
 const PCOL = ["#9cc9b2", "#f4a340", "#1f5a45"];
 const REGIME = [
   ["pdj", "Petit-déjeuner", "Salade de fruits frais + pollen frais, thé vert"],
@@ -222,7 +233,7 @@ const REGIME = [
   ["sans", "Rien de la liste à supprimer", "Pas de laitiers, pain, céréales, charcuterie, sucres industriels, sel"]
 ];
 const TODO = [
-  ["mes", "Se peser et prendre ses mesures le lundi 7 décembre"]
+  ["mes", "Se peser et prendre ses mesures le jour du départ"]
 ];
 const JOURS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
 const MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
@@ -277,7 +288,7 @@ const mmss = s => s >= 60 ? Math.floor(s / 60) + " min" + (s % 60 ? " " + (s % 6
 let P = null, EX = {}, SE = {}, CAL = {};
 const phaseOfWeek = w => P.phases.findIndex(p => w >= p.semaines[0] && w <= p.semaines[1]);
 function seanceFor(d) {
-  const c = CAL[ymd(d)];
+  const c = CAL[ymd(addD(START0, dayIdx(d)))];
   if (c) return {s: SE[c.seance], opt: c.optionnelle};
   return null;
 }
@@ -515,7 +526,7 @@ function vToday() {
     <button class="btn go" id="go">Lancer la séance guidée</button>
     ${list.map(i => { const h = i.g !== lastG ? `<div class="grp">${esc(i.g)}</div>` : ""; lastG = i.g; return h + exBlock(i, D.ex && D.ex[i.k]); }).join("")}</div>
     ${isTest ? `<h2>Test du jour</h2><div class="card tests"><p class="note" style="margin:0 0 8px">Semaine ${w} : à faire à la place de l'échauffement et du 1er exercice. Les résultats vont dans Suivi.</p>${P.tests.liste.map(t => `<label class="f" for="t-${esc(t.id)}">${esc(t.consigne)}</label>${EX[t.exercice] ? `<details><summary>Voir comment faire : ${esc(EX[t.exercice].nom)}</summary>${figSvg(t.exercice)}<ul>${EX[t.exercice].consignes.map(c => `<li>${esc(c)}</li>`).join("")}</ul></details>` : ""}<input type="number" inputmode="numeric" min="0" id="t-${esc(t.id)}" data-t="${esc(t.id)}" value="${D.tests && num(D.tests[t.id]) !== null ? num(D.tests[t.id]) : ""}" placeholder="${t.mesure === "secondes" ? "secondes" : "répétitions"}" style="margin:4px 0 12px">`).join("")}</div>` : ""}`
-    : `<div class="card"><b>${cur.getDay() === 3 ? "Repos actif" : "Repos"}</b><p class="note" style="margin:4px 0 0">${idx < 0 ? "Le programme commence lundi 7 décembre. Utilise les flèches pour voir les premières séances." : w > WEEKS ? "Le programme de 3 mois est terminé." : cur.getDay() === 3 ? "15 à 20 min de marche à allure confortable, si l'envie est là." : "Récupération. Le corps se muscle aussi pendant le repos."}</p></div>`}
+    : `<div class="card"><b>${cur.getDay() === 3 ? "Repos actif" : "Repos"}</b><p class="note" style="margin:4px 0 0">${idx < 0 ? `Le programme commence ${fmt(START)}. Utilise les flèches pour voir les premières séances.` : w > WEEKS ? "Le programme de 3 mois est terminé." : cur.getDay() === 3 ? "15 à 20 min de marche à allure confortable, si l'envie est là." : "Récupération. Le corps se muscle aussi pendant le repos."}</p></div>`}
   </details>
   <div class="card warn" style="font-size:14px"><b>Sécurité :</b> ${P.regles_securite.map(esc).join(" ")}</div>`;
   document.getElementById("prev").onclick = () => { cur = addD(cur, -7); render(); };
@@ -632,10 +643,21 @@ function vSuivi() {
     if (window.__ro) window.__ro.disconnect(); window.__ro = new ResizeObserver(draw); window.__ro.observe(s); draw(); }
 }
 
+const setStart = v => { const [y, m, d] = v.split("-").map(Number); START = new Date(y, m - 1, d); try { localStorage.setItem("prog-start", v); } catch (e) {} };
+function startSel(id) {
+  const base = monOf(new Date()), opts = [];
+  for (let i = -8; i <= 12; i++) opts.push(addD(base, i * 7));
+  if (!opts.some(d => ymd(d) === ymd(START))) opts.push(START);
+  opts.sort((a, b) => a - b);
+  return `<select id="${id}">${opts.map(d => `<option value="${ymd(d)}"${ymd(d) === ymd(START) ? " selected" : ""}>${cap(fmt(d))} ${d.getFullYear()}${ymd(d) === ymd(base) ? " (cette semaine)" : ""}</option>`).join("")}</select>`;
+}
+document.addEventListener("change", e => { if (e.target.id === "stsel") { setStart(e.target.value); flash("Date de début enregistrée"); render(); } });
 function vFeuille() {
   const w = weekOf(new Date());
   const ph = n => Math.max(0, phaseOfWeek(n));
-  app.innerHTML = `<header class="top"><h1>Feuille de route</h1><p>Du lundi 7 décembre 2026 au dimanche 7 mars 2027</p></header>
+  app.innerHTML = `<header class="top"><h1>Feuille de route</h1><p>Du ${fmt(START)} ${START.getFullYear()} au ${fmt(addD(START, WEEKS * 7 - 1))} ${addD(START, WEEKS * 7 - 1).getFullYear()}</p></header>
+  <h2>Date de début</h2>
+  <div class="card"><label class="f" for="stsel">Le programme commence le</label>${startSel("stsel")}<p class="note" style="margin:8px 0 0">Tes cases cochées et tes mesures restent enregistrées à leur date : changer la date de début ne les efface pas.</p></div>
   <h2>Avant de commencer</h2>
   <div class="card">${[...SUPPS.map((x, i) => ["achat-" + ["pollen", "gae", "iode", "tricatione", "xenosulf", "hepaclem"][i], "Acheter : " + esc(x.n), `<a href="${x.u}" target="_blank" rel="noopener">${esc(x.o)} ↗</a>`]), ...TODO].map(t => box("todo", t[0], todo[t[0]], t[1], t[2] || "")).join("")}</div>
   <h2>Les 13 semaines</h2>
@@ -694,7 +716,7 @@ const ABOUT = `<div class="ab">
 <h1>NutriSport</h1><p>3 mois pour s'alléger, se remettre en forme et se sentir mieux.</p></div>
 <div class="ab-q"><p>« J'ai suivi ce programme en 2019, sur les conseils d'un naturopathe. En 3 mois, j'ai perdu une dizaine de kilos et je me suis senti beaucoup mieux : plus de souplesse, un transit au top. Je le refais aujourd'hui, et j'ai créé cette appli pour m'accompagner, et pour que vous puissiez le faire aussi. »</p><b>Dilahk</b></div>
 <h2>Le principe</h2>
-<div class="card"><ul class="l"><li><b>13 semaines</b>, du lundi 7 décembre au 7 mars.</li><li><b>Une alimentation simple et légère</b> : fruits le matin, végétarien le midi, protéines le soir.</li><li><b>Des compléments naturels</b> avant les repas.</li><li><b>Du sport à la maison</b> : 4 séances de 12 à 14 minutes par semaine, sans matériel.</li><li><b>L'appli</b> te dit chaque jour quoi manger, quoi prendre et quelle séance faire, et suit ton poids et tes mensurations.</li></ul></div>
+<div class="card"><ul class="l"><li><b>13 semaines</b> (3 mois), à partir du lundi de ton choix.</li><li><b>Une alimentation simple et légère</b> : fruits le matin, végétarien le midi, protéines le soir.</li><li><b>Des compléments naturels</b> avant les repas.</li><li><b>Du sport à la maison</b> : 4 séances de 12 à 14 minutes par semaine, sans matériel.</li><li><b>L'appli</b> te dit chaque jour quoi manger, quoi prendre et quelle séance faire, et suit ton poids et tes mensurations.</li></ul></div>
 <h2>Le régime en bref</h2>
 <div class="card ab-meals"><div><i>☀︎</i><b>Matin</b><span>Salade de fruits frais, pollen frais, thé vert</span></div><div><i>◐</i><b>Midi</b><span>Végétarien : légumes vapeur, crudités, quinoa, graines</span></div><div><i>☾</i><b>Soir</b><span>Protéiné : poisson surtout, œufs ou viande 2 fois par semaine, salade verte</span></div></div>
 <div class="card"><b>On supprime</b> les produits laitiers, le pain et les céréales, la charcuterie, les sucres industriels et le sel.<br><b>On boit</b> peu et jamais pendant les repas, de l'eau peu minéralisée.</div>
@@ -713,9 +735,9 @@ function showAbout() {
 }
 if (!localStorage.getItem("prog-intro")) {
   const ob = document.createElement("div"); ob.className = "ob"; ob.setAttribute("role", "dialog"); ob.setAttribute("aria-label", "Présentation de NutriSport");
-  ob.innerHTML = `<div class="in">${ABOUT}</div><div class="cta"><button class="btn" type="button">Commencer</button></div>`;
+  ob.innerHTML = `<div class="in">${ABOUT}</div><div class="cta"><label class="f" for="stsel0">Je commence le</label>${startSel("stsel0")}<button class="btn" type="button">Commencer</button></div>`;
   document.body.appendChild(ob); document.body.style.overflow = "hidden";
-  ob.querySelector(".cta .btn").onclick = () => { try { localStorage.setItem("prog-intro", "1"); } catch (e) {} ob.remove(); document.body.style.overflow = ""; window.scrollTo(0, 0); };
+  ob.querySelector(".cta .btn").onclick = () => { setStart(ob.querySelector("#stsel0").value); render(); try { localStorage.setItem("prog-intro", "1"); } catch (e) {} ob.remove(); document.body.style.overflow = ""; window.scrollTo(0, 0); };
 }
 const VIEWS = {aujourdhui: vToday, regime: vRegime, suivi: vSuivi, feuille: vFeuille};
 function render() {
