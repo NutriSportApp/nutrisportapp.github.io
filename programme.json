@@ -171,7 +171,6 @@
       "nom": "Rotations du buste",
       "categorie": "echauffement",
       "muscles": [
-        "dos",
         "obliques"
       ],
       "consignes": [
@@ -555,8 +554,8 @@
         "obliques"
       ],
       "consignes": [
-        "De profil, avant-bras contre le mur, pieds éloignés du mur.",
-        "Corps bien aligné ; pousser la hanche vers le mur sans la laisser tomber.",
+        "Debout, épaule côté mur, avant-bras contre le mur, pieds éloignés du mur.",
+        "Corps bien aligné de l'épaule à la cheville : ne pas laisser la hanche s'affaisser vers le mur.",
         "Changer de côté à mi-temps."
       ],
       "genou": "sans_risque",
@@ -676,7 +675,7 @@
         "moyen fessier"
       ],
       "consignes": [
-        "Allongé sur le côté, genoux pliés à 45°, pieds collés.",
+        "Allongé sur le côté, hanches pliées à 45°, genoux pliés à 90°, pieds collés.",
         "Ouvrir le genou du dessus sans bouger le bassin, refermer.",
         "Changer de côté à mi-temps."
       ],
