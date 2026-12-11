@@ -188,7 +188,7 @@ a{color:var(--g);font-weight:600}
 .ob .cta{display:grid;gap:8px;max-width:560px;margin:0 auto}.ob .cta label.f{margin:0}.ob .cta select{max-width:528px}
 svg.fx[data-fx=torsion_allonge] .so,svg.fx[data-fx=torsion_allonge] .gr{display:none}
 svg.fx[data-fx=coquillage] .so,svg.fx[data-fx=coquillage] .gr{display:none}
-svg.fx[data-fx=ytw_allonge] .so,svg.fx[data-fx=ytw_allonge] .gr,svg.fx[data-fx=toucher_talons] .so,svg.fx[data-fx=toucher_talons] .gr{display:none}
+svg.fx[data-fx=rotations_buste] .so,svg.fx[data-fx=rotations_buste] .gr,svg.fx[data-fx=ytw_allonge] .so,svg.fx[data-fx=ytw_allonge] .gr,svg.fx[data-fx=toucher_talons] .so,svg.fx[data-fx=toucher_talons] .gr{display:none}
 </style>
 </head>
 <body>
@@ -345,8 +345,22 @@ const topMat = `<rect x="34" y="8" width="148" height="104" rx="8" class="pf" op
 const ANIM = {
   marche_sur_place: {d: 2200, k: [K(ST, {lg: [[-15, -100], [-90, -90]], ar: [[-125, -105], [-55, -10]]}), K(ST, {ar: [[-95, -85], [-85, -80]]}), K(ST, {lg: [[-90, -90], [-15, -100]], ar: [[-55, -10], [-125, -105]]}), K(ST, {ar: [[-85, -80], [-95, -85]]})]},
   cercles_bras: {v: "f", d: 1400, k: [K(FR, {ar: [[7, 7], [173, 173]]}), K(FR, {ar: [[0, 2], [180, 178]]}), K(FR, {ar: [[-7, -7], [187, 187]]}), K(FR, {ar: [[0, -2], [180, 182]]})]},
-  rotations_buste: (() => { const C = K(FR, {ar: [{to: [106, 73], b: -1}, {to: [94, 73], b: 1}]});
-    return {v: "f", d: 3600, k: [C, K(FR, {ar: [[-4, -4], [-10, -6]]}), C, K(FR, {ar: [[-170, -174], [-176, -176]]})]}; })(),
+  // vue de dessus (demandé par Khalid le 11 déc.) : bassin et pieds fixes, épaules, bras croisés et tête qui pivotent
+  rotations_buste: {d: 4000, k: [ST], cu: f => {
+    const a = 42 * Math.sin(2 * Math.PI * f), cx = 100, cy = 58, R = (x, y, g = a) => { const c = Math.cos(rad(g)), s = Math.sin(rad(g)); return [cx + (x - cx) * c - (y - cy) * s, cy + (x - cx) * s + (y - cy) * c]; };
+    const E = (x, y, rx, ry, cl, g = a) => { const q = R(x, y, g); return `<ellipse class="${cl}" cx="${f1d(q[0])}" cy="${f1d(q[1])}" rx="${rx}" ry="${ry}" transform="rotate(${f1d(g)} ${f1d(q[0])} ${f1d(q[1])})"/>`; };
+    const C2 = (x1, y1, x2, y2, w, cl) => { const p = R(x1, y1), q = R(x2, y2), dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy), nx = -dy / l * w, ny = dx / l * w;
+      return `<path class="${cl}" d="M${f1d(p[0] + nx)} ${f1d(p[1] + ny)}L${f1d(q[0] + nx)} ${f1d(q[1] + ny)}A${w} ${w} 0 0 1 ${f1d(q[0] - nx)} ${f1d(q[1] - ny)}L${f1d(p[0] - nx)} ${f1d(p[1] - ny)}A${w} ${w} 0 0 1 ${f1d(p[0] + nx)} ${f1d(p[1] + ny)}Z"/>`; };
+    const lay = x => `<g class="ol">${x}</g><g class="fi">${x}</g>`;
+    const feet = lay(`<ellipse class="skf" cx="88" cy="86" rx="5" ry="9"/><ellipse class="skf" cx="112" cy="86" rx="5" ry="9"/>`);
+    const pelvis = lay(`<ellipse class="skf" cx="${cx}" cy="${cy + 2}" rx="17" ry="9.5"/>`);
+    const torso = lay(E(cx, cy, 26, 9.5, "sk"));
+    const upper = lay(C2(77, 59, 80, 70, 4.4, "sk") + C2(123, 59, 120, 70, 4.4, "sk"));
+    const fore = lay(C2(80, 70, 116, 63, 3.6, "sk") + E(116, 63, 3.3, 3.3, "sk")) + lay(C2(120, 70, 84, 65, 3.6, "sk") + E(84, 65, 3.3, 3.3, "sk"));
+    const obl = E(cx - 15, cy + 1, 4.5, 2.6, "mu") + E(cx + 15, cy + 1, 4.5, 2.6, "mu");
+    const nose = R(cx, cy + 10), head = lay(`<circle class="sk" cx="${f1d(nose[0])}" cy="${f1d(nose[1])}" r="2.2"/><circle class="hr" cx="${cx}" cy="${cy}" r="9"/>`);
+    const arc = `<path d="M72 36 A34 14 0 0 1 128 36" fill="none" stroke="#9aa4ad" stroke-width="1.6" stroke-dasharray="3 3"/><path d="M124 31 L128 36 L122 38" fill="none" stroke="#9aa4ad" stroke-width="1.6"/><path d="M76 31 L72 36 L78 38" fill="none" stroke="#9aa4ad" stroke-width="1.6"/>`;
+    return `<g transform="translate(100 60) scale(1.25) translate(-100 -60)"><rect x="54" y="18" width="92" height="84" rx="10" class="pf" opacity=".28"/>` + arc + feet + pelvis + torso + obl + upper + fore + head + `</g>`; }},
   pas_chasses: (() => { const P = (x, a, b) => { const y = 47.2, g = (o, f) => deg(Math.atan2(-y, f - x - o)); return K(FR, {x, y, lg: [[g(5, a), g(5, a)], [g(-5, b), g(-5, b)]]}); };
     return {v: "f", d: 3600, k: [P(85, 90, 80), P(91, 102, 80), P(97, 102, 92), P(103, 114, 92), P(109, 114, 104), P(103, 114, 92), P(97, 102, 92), P(91, 102, 80)]}; })(),
   boxe_dans_le_vide: {d: 900, k: [K(ST, {t: 86, y: 47, lg: [[-72, -95], [-108, -90]], ar: [[2, 2], {to: [113, 89], b: -1}]}), K(ST, {t: 86, y: 47, lg: [[-72, -95], [-108, -90]], ar: [{to: [113, 89], b: -1}, [2, 2]]})]},
@@ -487,12 +501,13 @@ function frames(id) {
 }
 function mid(id) { const m = ((EX[id] || {}).consignes || []).join(" ").match(/Changer (de [a-zéèê]+ )?à mi-temps/); return m ? (m[1] ? m[0] : "Changer de jambe à mi-temps") : "Changer de côté à mi-temps"; }
 function figAt(id, ms) {
+  if (ANIM[id] && ANIM[id].cu) return ANIM[id].cu((ms % ANIM[id].d) / ANIM[id].d);
   const {A, K: F} = frames(id), n = F.length, ph = (ms % A.d) / A.d * n, i = Math.floor(ph) % n;
   const P = mix(F[i], F[(i + 1) % n], ease(ph - Math.floor(ph)));
   return draw(P, A.v, A.tw, A.ls, A.nm ? [] : (EX[id] || {}).muscles || [], false, A.wl) + (A.mk ? A.mk(P) : "");
 }
 const lying = id => { const A = ANIM[id]; return !!A && A.k.every(k => k.y < 25); };
-const ghosts = id => { const {A, K: F} = frames(id); return draw(F[0], A.v, A.tw, A.ls, [], true); };
+const ghosts = id => { if (ANIM[id] && ANIM[id].cu) return ""; const {A, K: F} = frames(id); return draw(F[0], A.v, A.tw, A.ls, [], true); };
 const musTxt = id => { const m = ((EX[id] || {}).muscles || []).filter(x => MUS[x]); return m.length ? `<p class="mus"><i></i>${esc(m.join(", "))}</p>` : ""; };
 const figSvg = (id, cl = "") => `<svg class="fx ${cl}" viewBox="${lying(id) ? "10 52 180 70" : "0 0 200 122"}" data-fx="${esc(id)}" role="img" aria-label="Animation de l'exercice"><line x1="0" y1="118" x2="200" y2="118" class="gr"/><g transform="translate(0,118) scale(1,-1)">${(ANIM[id] && ANIM[id].p) || ""}</g><g class="gh">${ghosts(id)}</g><g class="bd">${figAt(id, 0)}</g></svg>`;
 // L'animation est le contenu demandé : elle tourne même si l'iPhone réduit les animations.
