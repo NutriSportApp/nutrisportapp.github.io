@@ -253,7 +253,7 @@ const REGIME = [
   ["pdj", "Petit-déjeuner", "Salade de fruits frais + pollen frais, thé vert"],
   ["gae", "4 gélules GAE", "Au petit-déjeuner, avant le thé"],
   ["mgel", "Avant le déjeuner", "4 Algue-Iode + 2 Tricatione, 15 min avant"],
-  ["midi", "Déjeuner végétarien", "Légumes vapeur, crudités, quinoa, oléagineux, graines"],
+  ["midi", "Déjeuner végétarien", "Légumes vapeur, crudités, quinoa ou légumineuses, oléagineux, graines"],
   ["sgel", "Avant le dîner", "2 Xenosulf + 2 Hepaclem"],
   ["soir", "Dîner protéiné", "Poisson, œufs ou viande + salade verte (½ colza, ½ olive, beaucoup de vinaigre de cidre), pas de soupe"],
   ["eau", "Boisson", "Rien pendant les repas, eau peu minéralisée"],
@@ -646,7 +646,7 @@ function vRegime() {
   app.innerHTML = `<header class="top"><h1>Le régime</h1><p>Programme alimentaire sur 3 mois</p></header>
   <div class="card warn"><b>À lire :</b> ce sont les consignes d'un naturopathe, pas des recommandations médicales. Certaines sont discutées (boire très peu, supprimer les laitiers). Xenosulf et Algue-Iode contiennent de l'iode : demander l'avis d'un médecin, surtout en cas de souci de thyroïde.</div>
   <h2>Petit-déjeuner</h2><div class="card"><ul class="l"><li>Salade de fruits frais : banane, papaye, kiwi, mangue, pomme, poire</li><li>Pollen frais</li><li>4 gélules GAE avant le thé</li><li>Thé vert, miel si besoin</li><li>Pas de fruits secs</li></ul></div>
-  <h2>Midi, végétarien</h2><div class="card"><ul class="l"><li>15 min avant : 4 gélules Algue-Iode + 2 gélules Tricatione</li><li>Légumes vapeur et crudités, oignons cuits</li><li>Quinoa, oléagineux, graines</li><li>Pas de céréales</li></ul></div>
+  <h2>Midi, végétarien</h2><div class="card"><ul class="l"><li>15 min avant : 4 gélules Algue-Iode + 2 gélules Tricatione</li><li>Légumes vapeur et crudités, oignons cuits</li><li>Quinoa, oléagineux, graines</li><li>Lentilles et pois chiches aussi, cuits sans sel</li><li>Pas de céréales</li></ul></div>
   <h2>Soir, protéiné</h2><div class="card"><ul class="l"><li>Avant : 2 Xenosulf + 2 Hepaclem</li><li>Poisson en base ; œufs à la coque 2 fois par semaine ; viande 2 fois par semaine</li><li>De préférence cru ou à la vapeur</li><li>Salade verte, avec l'assaisonnement ci-dessous</li><li>Pas de soupe</li></ul></div>
   <h2>Assaisonnement</h2><div class="card">Pour les crudités et la salade : moitié huile de colza, moitié huile d'olive, et beaucoup de vinaigre de cidre. Pas de sel.</div>
   <h2>À supprimer</h2><div class="card">Produits laitiers, pain et céréales, charcuterie, confiture et boissons industrielles, sel.</div>
@@ -863,7 +863,10 @@ const ING = {
   boeuf: ["Bœuf (à tartare ou carpaccio)", "V", {k: "viande", g: 150, cru: 1}],
   veau: ["Veau (escalopes)", "V", {k: "viande", v: [10, 12], g: 150}],
   oeufs: ["Œufs", "V", {k: "oeufs"}],
-  quinoa: ["Quinoa", "E", {k: "quinoa"}],
+  quinoa: ["Quinoa", "E", {k: "base", n: "quinoa", cu: "poids cru, 12 à 15 min de cuisson"}],
+  lentilles: ["Lentilles vertes", "E", {k: "base", n: "lentilles vertes", cu: "poids sec, rincées, 20 à 25 min dans l'eau sans sel"}],
+  corail: ["Lentilles corail", "E", {k: "base", n: "lentilles corail", cu: "poids sec, rincées, 12 à 15 min dans l'eau sans sel"}],
+  poischiches: ["Pois chiches", "E", {k: "base", n: "pois chiches", cu: "poids sec, trempés 12 h la veille puis 1 h à 1 h 30 de cuisson sans sel ; ou 2,5 fois plus en bocal au naturel sans sel ajouté, bien rincés"}],
   olive: ["Huile d'olive vierge extra", "E", {k: "huile", buy: "1 bouteille"}],
   colza: ["Huile de colza", "E", {k: "huile", buy: "1 bouteille"}],
   cidre: ["Vinaigre de cidre", "E", {k: "acide", buy: "1 bouteille"}],
@@ -909,12 +912,12 @@ const MIDIS = [
     ["Plat", "250 g de courgettes en rondelles (5 à 7 min vapeur), un oignon entier fondu à l'eau avec une gousse d'ail. Sur 80 g de quinoa."],
     ["Dessus", "20 g de graines de courge toastées, basilic ou persil, un filet d'huile d'olive."]],
     ing: [["concombre", 150, "g"], ["avocat", .5, "p"], ["menthe", 0, "x"], ["citron", .5, "p"], ["courgette", 250, "g"], ["oignon", 1, "p"], ["ail", 0, "x"], ["quinoa", 80, "g"], ["courge", 20, "g"], ["basilic", 0, "x"], ["olive", 0, "x"]]},
-  {t: "Chou-fleur et haricots verts, sauce tahini, noix", l: [
+  {t: "Chou-fleur, haricots verts et pois chiches, sauce tahini", l: [
     ["Crudités", "120 g de betterave crue râpée, persil haché, 1 c. à café de vinaigre de cidre, 1 c. à soupe d'huile de colza."],
-    ["Plat", "200 g de chou-fleur en bouquets (8 à 10 min vapeur) et 150 g de haricots verts (10 à 12 min). Sur 60 g de quinoa."],
+    ["Plat", "200 g de chou-fleur en bouquets (8 à 10 min vapeur) et 150 g de haricots verts (10 à 12 min). Avec 60 g de pois chiches secs, trempés 12 h la veille puis cuits 1 h à 1 h 30 dans l'eau sans sel (ou 150 g en bocal au naturel sans sel ajouté, bien rincés)."],
     ["Sauce", "1 c. à soupe de tahini, le jus d'un demi-citron, 2 c. à soupe d'eau, une pointe de curcuma, poivre. Mélanger jusqu'à ce que ce soit lisse."],
     ["Dessus", "25 g de noix et 1 c. à café de graines de sésame."]],
-    ing: [["betterave", 120, "g"], ["persil", 0, "x"], ["cidre", 0, "x"], ["colza", 0, "x"], ["choufleur", 200, "g"], ["haricots", 150, "g"], ["quinoa", 60, "g"], ["tahini", 0, "x"], ["citron", .5, "p"], ["curcuma", 0, "x"], ["noix", 25, "g"], ["sesame", 5, "g"]]},
+    ing: [["betterave", 120, "g"], ["persil", 0, "x"], ["cidre", 0, "x"], ["colza", 0, "x"], ["choufleur", 200, "g"], ["haricots", 150, "g"], ["poischiches", 60, "g"], ["tahini", 0, "x"], ["citron", .5, "p"], ["curcuma", 0, "x"], ["noix", 25, "g"], ["sesame", 5, "g"]]},
   {t: "Bowl tiède patate douce, avocat et quinoa", se: 1, l: [
     ["Crudités", "6 radis en rondelles et une poignée de salade verte (50 g), citron et huile d'olive."],
     ["Bowl tiède", "80 g de quinoa, 200 g de patate douce en dés (15 à 20 min vapeur), un demi-oignon fondu, un demi-avocat en tranches."],
@@ -931,11 +934,11 @@ const MIDIS = [
     ["Plat", "250 g de butternut en dés (15 à 20 min vapeur), écrasée à la fourchette avec 1 c. à soupe d'huile d'olive et une pincée de muscade. À côté, 150 g d'épinards (3 min vapeur). Avec 60 g de quinoa."],
     ["Dessus", "25 g de noix de cajou."]],
     ing: [["mache", 50, "g"], ["carotte", 80, "g"], ["lin", 10, "g"], ["citron", .5, "p"], ["butternut", 250, "g"], ["muscade", 0, "x"], ["epinards", 150, "g"], ["quinoa", 60, "g"], ["cajou", 25, "g"], ["olive", 0, "x"]]},
-  {t: "Chou vert et champignons au thym, quinoa, amandes", l: [
+  {t: "Chou vert et champignons au thym, lentilles vertes, amandes", l: [
     ["Crudités", "100 g de chou rouge en lanières, 4 radis, persil, vinaigre de cidre et huile de colza."],
-    ["Plat", "200 g de chou vert en lanières (12 à 15 min vapeur) et 150 g de champignons en quartiers (6 à 8 min). Un demi-oignon fondu avec une gousse d'ail et du thym. Sur 60 g de quinoa."],
+    ["Plat", "200 g de chou vert en lanières (12 à 15 min vapeur) et 150 g de champignons en quartiers (6 à 8 min). Un demi-oignon fondu avec une gousse d'ail et du thym. Avec 60 g de lentilles vertes (poids sec), rincées et cuites 20 à 25 min dans l'eau froide au départ, sans sel."],
     ["Dessus", "20 g d'amandes effilées toastées, un filet d'huile d'olive."]],
-    ing: [["chourouge", 100, "g"], ["radis", 0, "x"], ["persil", 0, "x"], ["cidre", 0, "x"], ["colza", 0, "x"], ["chouvert", 200, "g"], ["champignons", 150, "g"], ["oignon", .5, "p"], ["ail", 0, "x"], ["thym", 0, "x"], ["quinoa", 60, "g"], ["effilees", 20, "g"], ["olive", 0, "x"]]}
+    ing: [["chourouge", 100, "g"], ["radis", 0, "x"], ["persil", 0, "x"], ["cidre", 0, "x"], ["colza", 0, "x"], ["chouvert", 200, "g"], ["champignons", 150, "g"], ["oignon", .5, "p"], ["ail", 0, "x"], ["thym", 0, "x"], ["lentilles", 60, "g"], ["effilees", 20, "g"], ["olive", 0, "x"]]}
 ];
 const VINAIG = "1 c. à soupe d'huile d'olive, 1 c. à soupe d'huile de colza, 1 à 2 c. à soupe de vinaigre de cidre, poivre.";
 const VING = [["olive", 0, "x"], ["colza", 0, "x"], ["cidre", 0, "x"], ["poivre", 0, "x"]];
@@ -993,7 +996,7 @@ function vMenus() {
     const d = addD(mon, i), k = ymd(d), S = seanceFor(d), mi = menuOf(d, "midi"), so = menuOf(d, "soir");
     return `<details class="card mday" data-d="${k}"${k === ck ? " open" : ""}><summary><div><b>${cap(fmt(d))}${k === tk ? " · aujourd'hui" : ""}</b><div class="note">${S ? "Séance le soir" : "Sans séance"} · soir : ${PROT[so.p] || "poisson"}</div></div></summary><div class="bd2">
       <div class="mlab">Midi${mi.perso ? ' <span class="tag">sur mesure</span>' : ""}</div><p class="mt">${esc(mi.t)}</p>
-      <p class="note" style="margin:2px 0 6px">15 min avant : 4 Algue-Iode + 2 Tricatione. Crudités d'abord, puis le plat chaud. Rien à boire pendant le repas.${S && !mi.perso ? " Jour de séance : 80 g de quinoa." : ""}</p>${menuHtml(mi)}
+      <p class="note" style="margin:2px 0 6px">15 min avant : 4 Algue-Iode + 2 Tricatione. Crudités d'abord, puis le plat chaud. Rien à boire pendant le repas.${S && !mi.perso ? " Jour de séance : 80 g de quinoa ou de légumineuses." : ""}</p>${menuHtml(mi)}
       <div class="row2">${mi.perso ? `<button class="btn ghost" data-undo="midi" data-d="${k}">Revenir au menu prévu</button>` : ""}<button class="btn ghost" data-gen="midi" data-d="${k}">Composer avec mon frigo</button></div>
       <div class="mlab" style="margin-top:16px">Soir${so.perso ? ' <span class="tag">sur mesure</span>' : ""}</div><p class="mt">${esc(so.t)}</p>
       <p class="note" style="margin:2px 0 6px">Avant : 2 Xenosulf + 2 Hepaclem. Pas de soupe. Cru ou vapeur.</p>${menuHtml(so)}
@@ -1078,12 +1081,12 @@ function genMenu(rep, k) {
     cr.forEach(id => add(id, ING[id][2].c, id === "avocat" ? "p" : "g"));
     l.push(["Crudités", listFr(cr.map(id => id === "avocat" ? "un demi-avocat en tranches" : gTxt(ING[id][2].c, id) + (ING[id][2].ct ? " " + ING[id][2].ct : ""))) + `. 1 c. à soupe d'${oil}, ${acid}, ${sp}.`]);
     plat.forEach(id => add(id, ING[id][2].vp, "g"));
-    const q = S ? 80 : 60; add("quinoa", q, "g");
+    const q = S ? 80 : 60, bases = K("base"), bz = bases.length ? pick(bases) : "quinoa"; add(bz, q, "g");
     let p = listFr(plat.map(id => `${gTxt(ING[id][2].vp, id)}${ING[id][2].vt ? " " + ING[id][2].vt : ""} (${ING[id][2].v[0] === ING[id][2].v[1] ? ING[id][2].v[0] : ING[id][2].v[0] + " à " + ING[id][2].v[1]} min vapeur)`)) + ".";
     if (H("oignon")) { ing.push(["oignon", .5, "p"]); p += ` Un demi-oignon émincé fondu à l'eau${H("ail") ? " avec une gousse d'ail" : ""}, couvert, 10 min.`; }
     const ps = plat.map(spOf).find(x => x && x !== sp);
     if (ps) p += ` Parfumer : ${ps}.`;
-    p += ` Sur ${q} g de quinoa (poids cru, 12 à 15 min de cuisson)${S ? ", portion des jours de séance" : ""}.`;
+    p += ` Avec ${q} g de ${ING[bz][2].n} (${ING[bz][2].cu})${S ? ". Portion des jours de séance" : ""}.`;
     l.push(["Plat", p]);
     if (H("tahini")) { ing.push(["tahini", 0, "x"]); l.push(["Sauce", `1 c. à soupe de tahini, ${acid}, 2 c. à soupe d'eau${H("curcuma") ? ", une pointe de curcuma" : ""}, poivre.`]); }
     const ole = shuffle(K("ole")), gr = shuffle(K("graine")); let ds = [];
@@ -1092,7 +1095,7 @@ function genMenu(rep, k) {
     if (!ds.length) { ds.push("25 g d'amandes"); add("amandes", 25, "g"); }
     if (herbs.length) ds.push(lc(pick(herbs)));
     l.push(["Dessus", cap(listFr(ds)) + `, un filet d'${oil}.`]);
-    return {t: `${cap(listFr(plat.map(lc)))} vapeur, quinoa${ole.length ? ", " + lc(ole[0]) : ""}`, l, ing, miss: [...new Set(miss)], warn: ""};
+    return {t: `${cap(listFr(plat.map(lc)))} vapeur, ${ING[bz][2].n}${ole.length ? ", " + lc(ole[0]) : ""}`, l, ing, miss: [...new Set(miss)], warn: ""};
   }
   // soir
   const n = weekProt(k), ok = p => p === "poisson" || n[p] < 2;
