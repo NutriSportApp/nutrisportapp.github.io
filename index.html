@@ -189,6 +189,29 @@ a{color:var(--g);font-weight:600}
 svg.fx[data-fx=torsion_allonge] .so,svg.fx[data-fx=torsion_allonge] .gr{display:none}
 svg.fx[data-fx=coquillage] .so,svg.fx[data-fx=coquillage] .gr{display:none}
 svg.fx[data-fx=rotations_buste] .so,svg.fx[data-fx=rotations_buste] .gr,svg.fx[data-fx=ytw_allonge] .so,svg.fx[data-fx=ytw_allonge] .gr,svg.fx[data-fx=toucher_talons] .so,svg.fx[data-fx=toucher_talons] .gr{display:none}
+.seg{display:flex;background:var(--gs);border-radius:14px;padding:3px;gap:3px;margin:8px 0 10px}
+.seg a{flex:1;text-align:center;font-size:14px;font-weight:700;border-radius:11px;padding:8px 4px;color:var(--g);text-decoration:none}
+.seg a.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px var(--shc)}
+.wnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 2px}.wnav b{font-size:15px}
+.mday{padding:0}.mday summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:13px 16px}
+.mday summary::-webkit-details-marker{display:none}
+.mday summary::after{content:"›";margin-left:auto;font-size:22px;color:var(--mute);transition:transform .2s}.mday[open] summary::after{transform:rotate(90deg)}
+.mday .bd2{padding:2px 16px 14px;border-top:1px solid var(--line)}
+.mlab{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--g);margin:12px 0 2px;display:flex;gap:8px;align-items:center}
+.mlab .tag{font-size:11px;text-transform:none;letter-spacing:0;padding:1px 8px}
+.mt{font-weight:700;font-size:17px;margin:0 0 2px;line-height:1.3}
+.ml{margin:6px 0;font-size:15px;line-height:1.45}
+.mday .row2,.gres .row2{margin-top:10px}.mday .btn,.gres .btn{height:42px;font-size:14px}
+.mlink{color:var(--g);font-weight:700}
+.tgl{display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer}.tgl input{width:22px;height:22px;accent-color:var(--acc)}
+.addrow{display:flex;gap:8px;padding-top:10px;border-top:1px solid var(--line)}.addrow .btn{height:48px;width:52px;padding:0;font-size:22px;flex:none}
+input[type=text],input[type=search]{font:inherit;font-size:16px;height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card2);color:var(--ink);padding:0 12px;width:100%;-webkit-appearance:none;appearance:none}
+.frow{display:flex;gap:8px;align-items:center;margin-top:22px}.frow .pill{height:48px;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:7px 13px;cursor:pointer;box-shadow:0 1px 2px var(--shc)}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.gres{border:2px solid var(--gs)}
+.wnav .sa{flex:none;width:44px;height:40px;border:0;border-radius:12px;background:var(--card);box-shadow:0 1px 2px var(--shc);color:var(--g);font-size:24px;cursor:pointer;padding:0}
 </style>
 </head>
 <body>
@@ -207,6 +230,7 @@ svg.fx[data-fx=rotations_buste] .so,svg.fx[data-fx=rotations_buste] .gr,svg.fx[d
 <nav class="tabs" id="tabs">
   <a href="#aujourdhui" data-v="aujourdhui"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Aujourd'hui</a>
   <a href="#regime" data-v="regime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21c-5 0-8-4-8-9 4 0 8 2 8 9zM12 21c0-7 4-12 8-13 0 7-3 13-8 13z"/></svg>Régime</a>
+  <a href="#menus" data-v="menus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 11h18a9 9 0 0 1-18 0zM9 7c0-1.5 1.5-1.5 1.5-3M14 7c0-1.5 1.5-1.5 1.5-3"/></svg>Menus</a>
   <a href="#suivi" data-v="suivi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19h16M6 15l4-4 3 3 5-6"/></svg>Suivi</a>
   <a href="#feuille" data-v="feuille"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg>Feuille de route</a>
 </nav>
@@ -522,7 +546,7 @@ setInterval(tick, 40); tick();
 const app = document.getElementById("app");
 const ring = p => { const r = 50, c = 2 * Math.PI * r; return `<svg class="ring" viewBox="0 0 118 118" aria-hidden="true"><circle cx="59" cy="59" r="${r}" fill="none" stroke="var(--gs)" stroke-width="12"/><circle class="p" cx="59" cy="59" r="${r}" fill="none" stroke="var(--m)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - p)}" transform="rotate(-90 59 59)"/><text x="59" y="67" text-anchor="middle" font-size="24" font-weight="800" fill="currentColor">${Math.round(p * 100)}%</text></svg>`; };
 const box = (grp, id, on, n, d, right = "") => `<label class="chk ${on ? "done" : ""}"><input type="checkbox" data-g="${grp}" data-id="${esc(id)}" ${on ? "checked" : ""}><div><div class="n">${n}</div>${d ? `<div class="d">${d}</div>` : ""}</div>${right ? `<span class="reps">${right}</span>` : ""}</label>`;
-const regimeItems = d => REGIME;
+const regimeItems = d => REGIME.map(r => r[0] === "midi" || r[0] === "soir" ? [r[0], r[1], menuDesc(d, r[0])] : r);
 const progress = d => { const S = seanceFor(d), D = days[ymd(d)] || {}, list = S ? items(S.s) : [], reg = regimeItems(d);
   return {total: list.length + reg.length, done: list.filter(i => D.ex && D.ex[i.k]).length + reg.filter(r => D.re && D.re[r[0]]).length}; };
 function strip(c) {
@@ -721,7 +745,7 @@ function bkTxt() {
 }
 async function exportData() {
   const name = "mon-programme-sauvegarde-" + ymd(new Date()) + ".json";
-  const blob = new Blob([JSON.stringify({app: "mon-programme", version: 1, exporte_le: new Date().toISOString(), days, todo}, null, 1)], {type: "application/json"});
+  const blob = new Blob([JSON.stringify({app: "mon-programme", version: 1, exporte_le: new Date().toISOString(), days, todo, menus: MN}, null, 1)], {type: "application/json"});
   const file = new File([blob], name, {type: "application/json"});
   try {
     if (navigator.canShare && navigator.canShare({files: [file]})) await navigator.share({files: [file], title: name});
@@ -736,7 +760,7 @@ function importData(f) {
     if (!j || typeof j.days !== "object" || j.days === null) { flash("Ce fichier n'est pas une sauvegarde de l'appli"); return; }
     const n = Object.keys(j.days).length;
     if (!confirm(`Remplacer les données de ce téléphone par cette sauvegarde (${n} jour${n > 1 ? "s" : ""}${j.exporte_le ? ", du " + fmt(new Date(j.exporte_le)) : ""}) ?`)) return;
-    days = j.days; todo = j.todo || {}; saved(); flash("Sauvegarde importée"); render();
+    days = j.days; todo = j.todo || {}; if (j.menus && typeof j.menus === "object") { MN = Object.assign({frigo: {}, courses: {}, extra: []}, j.menus); saveMN(); } saved(); flash("Sauvegarde importée"); render();
   };
   r.readAsText(f);
 }
@@ -755,9 +779,9 @@ document.addEventListener("click", ev => { const b = ev.target.closest && ev.tar
 const ABOUT = `<div class="ab">
 <div class="ab-hero"><svg viewBox="0 0 120 120" width="64" height="64"><circle cx="60" cy="60" r="44" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="11"/><circle cx="60" cy="60" r="44" fill="none" stroke="#f39c38" stroke-width="11" stroke-linecap="round" stroke-dasharray="207 277" transform="rotate(-90 60 60)"/><path d="M41 61l13 13 26-27" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>
 <h1>NutriSport</h1><p>3 mois pour s'alléger, se remettre en forme et se sentir mieux.</p></div>
-<div class="ab-q"><p>« J'ai suivi ce programme en 2019, sur les conseils d'un naturopathe. En 3 mois, j'ai perdu une dizaine de kilos et je me suis senti beaucoup mieux : plus de souplesse, un transit au top. Je le refais aujourd'hui, et j'ai créé cette appli pour m'accompagner, et pour que vous puissiez le faire aussi. »</p><b>Dilahk</b></div>
+<div class="ab-q"><p>« Pas de calcul de calories : des repas simples à heures fixes, des légumes, des protéines, et un peu de sport chaque semaine. L'appli te guide jour après jour pendant 3 mois, menus et liste de courses compris. »</p></div>
 <h2>Le principe</h2>
-<div class="card"><ul class="l"><li><b>13 semaines</b> (3 mois), à partir du lundi de ton choix.</li><li><b>Une alimentation simple et légère</b> : fruits le matin, végétarien le midi, protéines le soir.</li><li><b>Des compléments naturels</b> avant les repas.</li><li><b>Du sport à la maison</b> : 4 séances de 12 à 14 minutes par semaine, sans matériel.</li><li><b>L'appli</b> te dit chaque jour quoi manger, quoi prendre et quelle séance faire, et suit ton poids et tes mensurations.</li></ul></div>
+<div class="card"><ul class="l"><li><b>13 semaines</b> (3 mois), à partir du lundi de ton choix.</li><li><b>Une alimentation simple et légère</b> : fruits le matin, végétarien le midi, protéines le soir.</li><li><b>Des compléments naturels</b> avant les repas.</li><li><b>Du sport à la maison</b> : 4 séances de 12 à 14 minutes par semaine, sans matériel.</li><li><b>L'appli</b> te dit chaque jour quoi manger, quoi prendre et quelle séance faire, propose les menus de la semaine, la liste de courses et des idées de repas avec ce que tu as chez toi, et suit ton poids et tes mensurations.</li></ul></div>
 <h2>Le régime en bref</h2>
 <div class="card ab-meals"><div><i>☀︎</i><b>Matin</b><span>Salade de fruits frais, pollen frais, thé vert</span></div><div><i>◐</i><b>Midi</b><span>Végétarien : légumes vapeur, crudités, quinoa, graines</span></div><div><i>☾</i><b>Soir</b><span>Protéiné : poisson surtout, œufs ou viande 2 fois par semaine, salade verte</span></div></div>
 <div class="card"><b>On supprime</b> les produits laitiers, le pain et les céréales, la charcuterie, les sucres industriels et le sel.<br><b>On boit</b> peu et jamais pendant les repas, de l'eau peu minéralisée.</div>
@@ -765,7 +789,7 @@ const ABOUT = `<div class="ab">
 <div class="card"><ul class="l"><li><b>Pollen frais</b> : fibres et minéraux, avec les fruits du matin.</li><li><b>GAE</b> : huiles essentielles, au petit-déjeuner.</li><li><b>Algue-Iode et Tricatione</b> : iode et prêle (minéraux, articulations), avant le déjeuner.</li><li><b>Xénosulf et Hepaclem</b> : plantes pour le foie et la digestion, avant le dîner.</li></ul><p class="note">Bienfaits tels qu'annoncés par les fabricants. Détails, doses et liens d'achat dans l'onglet Régime.</p></div>
 <h2>Le sport</h2>
 <div class="card">Des séances courtes et progressives, sans saut ni matériel : haut du corps, ventre, jambes en douceur, et une séance « corps entier » optionnelle le samedi. Une séance guidée avec minuteur et animations montre chaque mouvement, et des tests de forme mesurent les progrès aux semaines 1, 4, 8 et 13.</div>
-<div class="card warn"><b>À savoir :</b> c'est mon expérience personnelle et les conseils d'un naturopathe, pas un avis médical. Certains compléments contiennent de l'iode : demande l'avis de ton médecin avant de commencer, surtout en cas de souci de thyroïde, de traitement en cours ou de grossesse.</div>
+<div class="card warn"><b>À savoir :</b> ce programme reprend les conseils d'un naturopathe, ce n'est pas un avis médical. Certains compléments contiennent de l'iode : demande l'avis de ton médecin avant de commencer, surtout en cas de souci de thyroïde, de traitement en cours ou de grossesse.</div>
 <p class="note" style="text-align:center;margin-top:14px">Tes données restent sur ton téléphone. Rien n'est envoyé sur Internet.</p>
 </div>`;
 function showAbout() {
@@ -780,11 +804,361 @@ if (!localStorage.getItem("prog-intro")) {
   document.body.appendChild(ob); document.body.style.overflow = "hidden";
   ob.querySelector(".cta .btn").onclick = () => { setStart(ob.querySelector("#stsel0").value); render(); try { localStorage.setItem("prog-intro", "1"); } catch (e) {} ob.remove(); document.body.style.overflow = ""; window.scrollTo(0, 0); };
 }
-const VIEWS = {aujourdhui: vToday, regime: vRegime, suivi: vSuivi, feuille: vFeuille};
+// ---------- Menus, courses et menu sur mesure (tout est embarqué : marche hors ligne) ----------
+// Ingrédients : [nom, rayon, options]. Rayons : L légumes, P poisson, V viande et œufs, E épicerie, O oléagineux et graines.
+// k = catégorie ; v = vapeur [min, max] ; vp = portion vapeur (g) ; vt = découpe vapeur ; c = portion crue (g) ; ct = découpe crue ;
+// w = poids d'une pièce (g) pour « environ n » ; buy = quantité d'achat fixe ; sp = épice qui va bien.
+const ING = {
+  brocoli: ["Brocoli", "L", {k: "leg", v: [8, 10], vp: 200, vt: "en bouquets", w: 400, sp: "ail"}],
+  choufleur: ["Chou-fleur", "L", {k: "leg", v: [8, 10], vp: 200, vt: "en bouquets", w: 600, sp: "curcuma"}],
+  courgette: ["Courgettes", "L", {k: "leg", v: [5, 7], vp: 250, vt: "en rondelles", c: 120, ct: "en fins rubans", w: 200, sp: "basilic"}],
+  epinards: ["Épinards", "L", {k: "leg", v: [3, 3], vp: 150, vt: "", c: 60, ct: "en jeunes pousses", sp: "muscade"}],
+  haricots: ["Haricots verts", "L", {k: "leg", v: [10, 12], vp: 150, vt: "équeutés", sp: "persil"}],
+  poireau: ["Poireaux", "L", {k: "leg", v: [10, 12], vp: 200, vt: "en tronçons", w: 150, sp: "ciboulette"}],
+  carotte: ["Carottes", "L", {k: "leg", v: [12, 15], vp: 150, vt: "en rondelles", c: 100, ct: "râpées", w: 120, sp: "cumin"}],
+  fenouil: ["Fenouil", "L", {k: "leg", v: [12, 15], vp: 200, vt: "en lamelles", c: 100, ct: "en lamelles très fines", w: 250, sp: "aneth"}],
+  chouvert: ["Chou vert", "L", {k: "leg", v: [12, 15], vp: 200, vt: "en lanières", w: 800, sp: "thym"}],
+  choubx: ["Choux de Bruxelles", "L", {k: "leg", v: [12, 15], vp: 200, vt: "coupés en deux", sp: "muscade"}],
+  patate: ["Patate douce", "L", {k: "leg", v: [15, 20], vp: 200, vt: "en dés de 2 cm", w: 300, sp: "paprika"}],
+  butternut: ["Butternut", "L", {k: "leg", v: [15, 20], vp: 250, vt: "en dés de 2 cm", w: 1000, sp: "muscade"}],
+  potiron: ["Potiron", "L", {k: "leg", v: [15, 20], vp: 250, vt: "en dés de 2 cm", sp: "muscade"}],
+  betterave: ["Betterave crue", "L", {k: "leg", v: [20, 25], vp: 150, vt: "en dés", c: 120, ct: "râpée", w: 150, sp: "persil"}],
+  champignons: ["Champignons de Paris", "L", {k: "leg", v: [6, 8], vp: 150, vt: "en quartiers", c: 80, ct: "en lamelles", sp: "thym"}],
+  celeri: ["Céleri-rave", "L", {k: "leg", v: [12, 15], vp: 200, vt: "en dés", c: 100, ct: "râpé", w: 600, sp: "persil"}],
+  navet: ["Navets", "L", {k: "leg", v: [12, 15], vp: 200, vt: "en quartiers", w: 120, sp: "thym"}],
+  panais: ["Panais", "L", {k: "leg", v: [12, 15], vp: 200, vt: "en rondelles", w: 200, sp: "cumin"}],
+  blettes: ["Blettes", "L", {k: "leg", v: [8, 10], vp: 200, vt: "en lanières", sp: "ail"}],
+  asperges: ["Asperges", "L", {k: "leg", v: [8, 10], vp: 200, vt: "", sp: "citron"}],
+  poivron: ["Poivron", "L", {k: "leg", v: [8, 10], vp: 150, vt: "en lanières", c: 100, ct: "en fines lanières", w: 180, sp: "paprika"}],
+  chourouge: ["Chou rouge", "L", {k: "cru", c: 80, ct: "en fines lanières", w: 800, sp: "cumin"}],
+  concombre: ["Concombre", "L", {k: "cru", c: 150, ct: "en dés", w: 350, sp: "menthe"}],
+  radis: ["Radis", "L", {k: "cru", c: 80, ct: "en rondelles", buy: "1 botte"}],
+  tomate: ["Tomates", "L", {k: "cru", c: 150, ct: "en quartiers", w: 120, sp: "basilic"}],
+  avocat: ["Avocat", "L", {k: "cru", c: 0.5, cu: "", ct: "en tranches", sp: "citron"}],
+  salade: ["Salade verte", "L", {k: "feuille", c: 60, buy: "1 salade"}],
+  mache: ["Mâche", "L", {k: "feuille", c: 60, w: 100, buy: "1 sachet"}],
+  roquette: ["Roquette", "L", {k: "feuille", c: 50, buy: "1 sachet"}],
+  oignon: ["Oignons", "L", {k: "oignon"}],
+  ail: ["Ail", "L", {k: "arom", buy: "1 tête"}],
+  citron: ["Citrons", "L", {k: "acide"}],
+  persil: ["Persil", "L", {k: "herbe", buy: "1 bouquet"}],
+  menthe: ["Menthe", "L", {k: "herbe", buy: "1 bouquet"}],
+  ciboulette: ["Ciboulette", "L", {k: "herbe", buy: "1 bouquet"}],
+  aneth: ["Aneth", "L", {k: "herbe", buy: "1 bouquet"}],
+  basilic: ["Basilic", "L", {k: "herbe", buy: "1 bouquet"}],
+  coriandre: ["Coriandre", "L", {k: "herbe", buy: "1 bouquet"}],
+  gingembre: ["Gingembre frais", "L", {k: "herbe", buy: "1 morceau"}],
+  saumon: ["Saumon", "P", {k: "poisson", v: [10, 12], g: 150, cru: 1}],
+  cabillaud: ["Cabillaud", "P", {k: "poisson", v: [8, 10], g: 180}],
+  lieu: ["Lieu ou colin", "P", {k: "poisson", v: [8, 10], g: 180}],
+  daurade: ["Daurade (filets)", "P", {k: "poisson", v: [8, 10], g: 150, cru: 1}],
+  bar: ["Bar (filets)", "P", {k: "poisson", v: [8, 10], g: 150, cru: 1}],
+  thon: ["Thon frais", "P", {k: "poisson", v: [5, 6], g: 150, cru: 1}],
+  truite: ["Truite (filets)", "P", {k: "poisson", v: [8, 10], g: 150}],
+  maquereau: ["Maquereau (filets)", "P", {k: "poisson", v: [8, 10], g: 150}],
+  sardines: ["Sardines fraîches", "P", {k: "poisson", v: [6, 8], g: 180}],
+  crevettes: ["Crevettes crues", "P", {k: "poisson", v: [4, 5], g: 180}],
+  poulet: ["Poulet (filets)", "V", {k: "viande", v: [15, 18], g: 150}],
+  dinde: ["Dinde (escalopes)", "V", {k: "viande", v: [12, 15], g: 150}],
+  boeuf: ["Bœuf (à tartare ou carpaccio)", "V", {k: "viande", g: 150, cru: 1}],
+  veau: ["Veau (escalopes)", "V", {k: "viande", v: [10, 12], g: 150}],
+  oeufs: ["Œufs", "V", {k: "oeufs"}],
+  quinoa: ["Quinoa", "E", {k: "quinoa"}],
+  olive: ["Huile d'olive vierge extra", "E", {k: "huile", buy: "1 bouteille"}],
+  colza: ["Huile de colza", "E", {k: "huile", buy: "1 bouteille"}],
+  cidre: ["Vinaigre de cidre", "E", {k: "acide", buy: "1 bouteille"}],
+  tahini: ["Tahini (purée de sésame, sans sel)", "E", {k: "sauce", buy: "1 petit pot"}],
+  cumin: ["Cumin", "E", {k: "epice"}], curcuma: ["Curcuma", "E", {k: "epice"}], paprika: ["Paprika doux", "E", {k: "epice"}],
+  muscade: ["Muscade", "E", {k: "epice"}], thym: ["Thym", "E", {k: "epice"}], poivre: ["Poivre", "E", {k: "epice"}],
+  amandes: ["Amandes", "O", {k: "ole", c: 25}], effilees: ["Amandes effilées", "O", {k: "ole", c: 20}],
+  noix: ["Noix", "O", {k: "ole", c: 25}], noisettes: ["Noisettes", "O", {k: "ole", c: 25}],
+  cajou: ["Noix de cajou", "O", {k: "ole", c: 25}], pignons: ["Pignons de pin", "O", {k: "ole", c: 15}],
+  courge: ["Graines de courge", "O", {k: "ole", c: 20}], tournesol: ["Graines de tournesol", "O", {k: "ole", c: 20}],
+  sesame: ["Graines de sésame", "O", {k: "graine", c: 5}], lin: ["Graines de lin", "O", {k: "graine", c: 10}],
+  chia: ["Graines de chia", "O", {k: "graine", c: 10}]
+};
+const RAYON = {L: "Fruits et légumes", P: "Poissonnerie", V: "Boucherie et œufs", E: "Épicerie", O: "Oléagineux et graines (nature, non salés)"};
+const FRIGO_CATS = [
+  ["Légumes", id => ING[id][1] === "L" && (ING[id][2].k === "leg" || ING[id][2].k === "cru")],
+  ["Salades", id => ING[id][2].k === "feuille"],
+  ["Poissons", id => ING[id][2].k === "poisson"],
+  ["Viandes et œufs", id => ING[id][1] === "V"],
+  ["Oléagineux et graines", id => ING[id][1] === "O"],
+  ["Oignon, ail, herbes, citron", id => ["oignon", "arom", "herbe"].includes(ING[id][2].k) || id === "citron"],
+  ["Placard", id => ING[id][1] === "E"]
+];
+// Ce que le régime exclut, pour répondre si on tape un de ces aliments.
+const INTERDIT = [
+  [/fromage|lait|yaourt|yogourt|beurre|cr[eè]me|feta|mozza|ch[eè]vre|emmental|parmesan|ricotta|skyr/, "les produits laitiers"],
+  [/pain|p[aâ]tes|riz|bl[eé]|farine|semoule|avoine|c[eé]r[eé]ale|boulgour|ma[iï]s|biscotte|biscuit|muesli|couscous|sarrasin|orge|seigle|spaghetti|nouille/, "le pain et les céréales"],
+  [/jambon|saucisson|lardon|chorizo|bacon|saucisse|merguez|p[aâ]t[eé]|rillette|charcut/, "la charcuterie"],
+  [/\bsel\b|sauce soja|bouillon|moutarde|cornichon|olive noire|olives/, "le sel (et ce qui en contient)"],
+  [/confiture|soda|coca|jus de|sucre|chocolat|bonbon|g[aâ]teau|sirop|nutella/, "les sucres et boissons industriels"]
+];
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/œ/g, "oe").trim();
+
+// Menus de la semaine. Chaque ligne : [titre de la ligne, texte] ; ing : [id, quantité, unité]. Unités : g, p (pièce), x (sans quantité).
+const MIDIS = [
+  {t: "Brocoli et carottes vapeur, quinoa, amandes", se: 1, l: [
+    ["Crudités", "100 g de carotte râpée et 80 g de chou rouge en fines lanières. 1 c. à soupe d'huile d'olive, le jus d'un demi-citron, une pincée de cumin."],
+    ["Plat", "200 g de brocoli en bouquets (8 à 10 min vapeur) et 150 g de carottes en rondelles (12 à 15 min). Un demi-oignon émincé fondu à l'eau. Sur 80 g de quinoa (poids cru)."],
+    ["Dessus", "25 g d'amandes concassées, un filet d'huile d'olive, poivre."]],
+    ing: [["carotte", 250, "g"], ["chourouge", 80, "g"], ["citron", .5, "p"], ["brocoli", 200, "g"], ["oignon", .5, "p"], ["quinoa", 80, "g"], ["amandes", 25, "g"], ["olive", 0, "x"], ["cumin", 0, "x"], ["poivre", 0, "x"]]},
+  {t: "Courgettes et oignon fondu, quinoa, graines de courge", se: 1, l: [
+    ["Crudités", "150 g de concombre en dés et un demi-avocat, quelques feuilles de menthe, le jus d'un demi-citron."],
+    ["Plat", "250 g de courgettes en rondelles (5 à 7 min vapeur), un oignon entier fondu à l'eau avec une gousse d'ail. Sur 80 g de quinoa."],
+    ["Dessus", "20 g de graines de courge toastées, basilic ou persil, un filet d'huile d'olive."]],
+    ing: [["concombre", 150, "g"], ["avocat", .5, "p"], ["menthe", 0, "x"], ["citron", .5, "p"], ["courgette", 250, "g"], ["oignon", 1, "p"], ["ail", 0, "x"], ["quinoa", 80, "g"], ["courge", 20, "g"], ["basilic", 0, "x"], ["olive", 0, "x"]]},
+  {t: "Chou-fleur et haricots verts, sauce tahini, noix", l: [
+    ["Crudités", "120 g de betterave crue râpée, persil haché, 1 c. à café de vinaigre de cidre, 1 c. à soupe d'huile de colza."],
+    ["Plat", "200 g de chou-fleur en bouquets (8 à 10 min vapeur) et 150 g de haricots verts (10 à 12 min). Sur 60 g de quinoa."],
+    ["Sauce", "1 c. à soupe de tahini, le jus d'un demi-citron, 2 c. à soupe d'eau, une pointe de curcuma, poivre. Mélanger jusqu'à ce que ce soit lisse."],
+    ["Dessus", "25 g de noix et 1 c. à café de graines de sésame."]],
+    ing: [["betterave", 120, "g"], ["persil", 0, "x"], ["cidre", 0, "x"], ["colza", 0, "x"], ["choufleur", 200, "g"], ["haricots", 150, "g"], ["quinoa", 60, "g"], ["tahini", 0, "x"], ["citron", .5, "p"], ["curcuma", 0, "x"], ["noix", 25, "g"], ["sesame", 5, "g"]]},
+  {t: "Bowl tiède patate douce, avocat et quinoa", se: 1, l: [
+    ["Crudités", "6 radis en rondelles et une poignée de salade verte (50 g), citron et huile d'olive."],
+    ["Bowl tiède", "80 g de quinoa, 200 g de patate douce en dés (15 à 20 min vapeur), un demi-oignon fondu, un demi-avocat en tranches."],
+    ["Dessus", "20 g de graines de tournesol, le jus d'un demi-citron, paprika doux."]],
+    ing: [["radis", 80, "g"], ["salade", 50, "g"], ["citron", 1, "p"], ["quinoa", 80, "g"], ["patate", 200, "g"], ["oignon", .5, "p"], ["avocat", .5, "p"], ["tournesol", 20, "g"], ["paprika", 0, "x"], ["olive", 0, "x"]]},
+  {t: "Poireaux et carottes vapeur, quinoa, noisettes", se: 1, l: [
+    ["Crudités", "Un demi-fenouil cru en lamelles très fines (100 g), citron, aneth ou persil."],
+    ["Plat", "200 g de poireaux en tronçons (10 à 12 min vapeur) et 150 g de carottes en rondelles (12 à 15 min). Sur 80 g de quinoa."],
+    ["Sauce", "1 c. à soupe d'huile de colza, 1 c. à café de vinaigre de cidre, ciboulette."],
+    ["Dessus", "25 g de noisettes concassées."]],
+    ing: [["fenouil", 100, "g"], ["citron", .5, "p"], ["aneth", 0, "x"], ["poireau", 200, "g"], ["carotte", 150, "g"], ["quinoa", 80, "g"], ["colza", 0, "x"], ["cidre", 0, "x"], ["ciboulette", 0, "x"], ["noisettes", 25, "g"]]},
+  {t: "Écrasé de butternut, épinards, quinoa, cajou", l: [
+    ["Crudités", "50 g de mâche et 80 g de carotte râpée, 1 c. à soupe de graines de lin, citron et huile d'olive."],
+    ["Plat", "250 g de butternut en dés (15 à 20 min vapeur), écrasée à la fourchette avec 1 c. à soupe d'huile d'olive et une pincée de muscade. À côté, 150 g d'épinards (3 min vapeur). Avec 60 g de quinoa."],
+    ["Dessus", "25 g de noix de cajou."]],
+    ing: [["mache", 50, "g"], ["carotte", 80, "g"], ["lin", 10, "g"], ["citron", .5, "p"], ["butternut", 250, "g"], ["muscade", 0, "x"], ["epinards", 150, "g"], ["quinoa", 60, "g"], ["cajou", 25, "g"], ["olive", 0, "x"]]},
+  {t: "Chou vert et champignons au thym, quinoa, amandes", l: [
+    ["Crudités", "100 g de chou rouge en lanières, 4 radis, persil, vinaigre de cidre et huile de colza."],
+    ["Plat", "200 g de chou vert en lanières (12 à 15 min vapeur) et 150 g de champignons en quartiers (6 à 8 min). Un demi-oignon fondu avec une gousse d'ail et du thym. Sur 60 g de quinoa."],
+    ["Dessus", "20 g d'amandes effilées toastées, un filet d'huile d'olive."]],
+    ing: [["chourouge", 100, "g"], ["radis", 0, "x"], ["persil", 0, "x"], ["cidre", 0, "x"], ["colza", 0, "x"], ["chouvert", 200, "g"], ["champignons", 150, "g"], ["oignon", .5, "p"], ["ail", 0, "x"], ["thym", 0, "x"], ["quinoa", 60, "g"], ["effilees", 20, "g"], ["olive", 0, "x"]]}
+];
+const VINAIG = "1 c. à soupe d'huile d'olive, 1 c. à soupe d'huile de colza, 1 à 2 c. à soupe de vinaigre de cidre, poivre.";
+const VING = [["olive", 0, "x"], ["colza", 0, "x"], ["cidre", 0, "x"], ["poivre", 0, "x"]];
+const SOIRS = [
+  {t: "Saumon vapeur citron-aneth, salade verte", p: "poisson", l: [
+    ["Protéine", "150 g de pavé de saumon, 10 à 12 min à la vapeur. Aneth, zeste et jus d'un demi-citron, poivre."],
+    ["Salade", "80 g de salade verte et 100 g de concombre en fines rondelles."], ["Assaisonnement", VINAIG]],
+    ing: [["saumon", 150, "g"], ["aneth", 0, "x"], ["citron", .5, "p"], ["salade", 80, "g"], ["concombre", 100, "g"], ...VING]},
+  {t: "Poulet vapeur au gingembre, salade et radis", p: "viande", l: [
+    ["Protéine", "150 g de filet de poulet, 15 à 18 min à la vapeur (le cœur doit être blanc). Gingembre frais râpé et thym, poivre."],
+    ["Salade", "80 g de salade verte et 4 radis en rondelles."], ["Assaisonnement", VINAIG]],
+    ing: [["poulet", 150, "g"], ["gingembre", 0, "x"], ["thym", 0, "x"], ["salade", 80, "g"], ["radis", 0, "x"], ...VING]},
+  {t: "Œufs à la coque et bâtonnets de légumes, mâche", p: "oeufs", l: [
+    ["Protéine", "2 œufs à la coque : dans l'eau frémissante 3 min (4 min s'ils sortent du frigo). Ciboulette, poivre."],
+    ["À tremper", "Des bâtonnets de carotte et de concombre à la place des mouillettes."],
+    ["Salade", "80 g de mâche."], ["Assaisonnement", VINAIG]],
+    ing: [["oeufs", 2, "p"], ["ciboulette", 0, "x"], ["carotte", 80, "g"], ["concombre", 80, "g"], ["mache", 80, "g"], ...VING]},
+  {t: "Tartare de daurade au citron, salade verte", p: "poisson", l: [
+    ["Protéine", "150 g de filets de daurade extra-frais sans peau, en petits dés au couteau. Mélanger avec le jus d'un citron, 1 c. à soupe d'huile d'olive, coriandre ou ciboulette, poivre. Servir aussitôt, bien frais."],
+    ["Salade", "80 g de salade verte et 100 g de concombre."], ["Assaisonnement", VINAIG]],
+    ing: [["daurade", 150, "g"], ["citron", 1, "p"], ["coriandre", 0, "x"], ["salade", 80, "g"], ["concombre", 100, "g"], ...VING]},
+  {t: "Carpaccio de bœuf au basilic, roquette", p: "viande", l: [
+    ["Protéine", "150 g de bœuf (filet ou rumsteck) en tranches très fines (plus facile s'il a passé 20 min au congélateur). Arroser d'huile d'olive et de citron, basilic, poivre."],
+    ["Salade", "60 g de roquette."], ["Assaisonnement", VINAIG]],
+    ing: [["boeuf", 150, "g"], ["citron", .5, "p"], ["basilic", 0, "x"], ["roquette", 60, "g"], ...VING]},
+  {t: "Cabillaud vapeur au persil, carottes râpées", p: "poisson", l: [
+    ["Protéine", "180 g de dos de cabillaud, 8 à 10 min à la vapeur. Persil haché, jus d'un demi-citron, poivre."],
+    ["Salade", "80 g de salade verte et 80 g de carotte râpée."], ["Assaisonnement", VINAIG]],
+    ing: [["cabillaud", 180, "g"], ["persil", 0, "x"], ["citron", .5, "p"], ["salade", 80, "g"], ["carotte", 80, "g"], ...VING]},
+  {t: "Œufs à la coque, mâche et radis", p: "oeufs", l: [
+    ["Protéine", "2 œufs à la coque : dans l'eau frémissante 3 min (4 min s'ils sortent du frigo). Persil, paprika, poivre."],
+    ["Salade", "80 g de mâche et 4 radis en rondelles, un demi-avocat si tu en as."], ["Assaisonnement", VINAIG]],
+    ing: [["oeufs", 2, "p"], ["persil", 0, "x"], ["paprika", 0, "x"], ["mache", 80, "g"], ["radis", 0, "x"], ...VING]}
+];
+const PROT = {poisson: "Poisson", oeufs: "Œufs", viande: "Viande"};
+
+// ---------- Mémoire des menus (sur ce téléphone, incluse dans la sauvegarde) ----------
+const MKEY = "prog-menus";
+let MN = {}; try { MN = JSON.parse(localStorage.getItem(MKEY) || "{}"); } catch (e) {}
+MN.frigo = MN.frigo || {olive: 1, colza: 1, cidre: 1, poivre: 1}; MN.courses = MN.courses || {}; MN.extra = MN.extra || [];
+const saveMN = () => { try { localStorage.setItem(MKEY, JSON.stringify(MN)); } catch (e) {} };
+let MSUB = {gen: null, rep: "midi", day: null};
+
+const wd = d => (d.getDay() + 6) % 7; // lundi = 0
+const menuOf = (d, r) => { const x = days[ymd(d)]; return x && x.menu && x.menu[r] ? Object.assign({perso: 1}, x.menu[r]) : (r === "midi" ? MIDIS : SOIRS)[wd(d)]; };
+function menuDesc(d, r) { const m = menuOf(d, r); return `${esc(m.t)}${m.perso ? " (sur mesure)" : ""} · <a class="mlink" href="#menus">recette</a>`; }
+const menuHtml = m => m.l.map(x => `<p class="ml"><b>${esc(x[0])} :</b> ${esc(x[1])}</p>`).join("");
+const segMenus = on => `<header class="top"><h1>Menus</h1><p>Midi végétarien, soir protéiné, sans laitiers, céréales ni sel</p></header>
+  <div class="seg" role="tablist">${[["menus", "La semaine"], ["courses", "Courses"], ["frigo", "Mon frigo"]].map(x => `<a role="tab" href="#${x[0]}" class="${x[0] === on ? "on" : ""}">${x[1]}</a>`).join("")}</div>`;
+const weekNav = (mon, id) => `<div class="wnav"><button class="sa" id="${id}p" aria-label="Semaine précédente">‹</button><b>Semaine du ${mon.getDate()} ${MOIS[mon.getMonth()]}</b><button class="sa" id="${id}n" aria-label="Semaine suivante">›</button></div>`;
+
+function vMenus() {
+  const mon = addD(cur, -wd(cur)), tk = ymd(new Date()), ck = ymd(cur);
+  app.innerHTML = segMenus("menus") + weekNav(mon, "mw") + Array.from({length: 7}, (_, i) => {
+    const d = addD(mon, i), k = ymd(d), S = seanceFor(d), mi = menuOf(d, "midi"), so = menuOf(d, "soir");
+    return `<details class="card mday" data-d="${k}"${k === ck ? " open" : ""}><summary><div><b>${cap(fmt(d))}${k === tk ? " · aujourd'hui" : ""}</b><div class="note">${S ? "Séance le soir" : "Sans séance"} · soir : ${PROT[so.p] || "poisson"}</div></div></summary><div class="bd2">
+      <div class="mlab">Midi${mi.perso ? ' <span class="tag">sur mesure</span>' : ""}</div><p class="mt">${esc(mi.t)}</p>
+      <p class="note" style="margin:2px 0 6px">15 min avant : 4 Algue-Iode + 2 Tricatione. Crudités d'abord, puis le plat chaud. Rien à boire pendant le repas.${S && !mi.perso ? " Jour de séance : 80 g de quinoa." : ""}</p>${menuHtml(mi)}
+      <div class="row2">${mi.perso ? `<button class="btn ghost" data-undo="midi" data-d="${k}">Revenir au menu prévu</button>` : ""}<button class="btn ghost" data-gen="midi" data-d="${k}">Composer avec mon frigo</button></div>
+      <div class="mlab" style="margin-top:16px">Soir${so.perso ? ' <span class="tag">sur mesure</span>' : ""}</div><p class="mt">${esc(so.t)}</p>
+      <p class="note" style="margin:2px 0 6px">Avant : 2 Xenosulf + 2 Hepaclem. Pas de soupe. Cru ou vapeur.</p>${menuHtml(so)}
+      <div class="row2">${so.perso ? `<button class="btn ghost" data-undo="soir" data-d="${k}">Revenir au menu prévu</button>` : ""}<button class="btn ghost" data-gen="soir" data-d="${k}">Composer avec mon frigo</button></div>
+    </div></details>`; }).join("") + `<p class="note">Poisson en base, œufs 2 fois et viande 2 fois par semaine. Poisson et viande crus : toujours extra-frais, achetés le jour même.</p>`;
+  document.getElementById("mwp").onclick = () => { cur = addD(cur, -7); render(); };
+  document.getElementById("mwn").onclick = () => { cur = addD(cur, 7); render(); };
+  app.querySelectorAll("details.mday").forEach(x => x.ontoggle = () => { if (x.open) cur = parse(x.dataset.d); });
+  app.querySelectorAll("[data-gen]").forEach(b => b.onclick = () => { MSUB = {gen: null, rep: b.dataset.gen, day: b.dataset.d}; location.hash = "frigo"; });
+  app.querySelectorAll("[data-undo]").forEach(b => b.onclick = () => { const x = days[b.dataset.d]; delete x.menu[b.dataset.undo]; if (!Object.keys(x.menu).length) delete x.menu; saveDay(b.dataset.d); render(); });
+}
+
+// ---------- Liste de courses de la semaine ----------
+const qtyTxt = (id, q) => { const o = ING[id][2];
+  if (o.buy) return o.buy;
+  if (q.g) { const g = Math.ceil(q.g / 10) * 10, t = g >= 1000 ? f1(g / 1000) + " kg" : g + " g";
+    if (!o.w) return t; const n = q.g / o.w; return t + (n >= .75 ? ` (environ ${Math.max(1, Math.round(n))})` : " (1 petit)"); }
+  if (q.p) { const n = Math.ceil(q.p); return id === "oeufs" ? n + " œufs" : String(n); }
+  return ""; };
+function shopList(mon, mid, soi) {
+  const tot = {};
+  for (let i = 0; i < 7; i++) { const d = addD(mon, i);
+    [mid && menuOf(d, "midi"), soi && menuOf(d, "soir")].filter(Boolean).forEach(m => m.ing.forEach(([id, q, u]) => {
+      if (!ING[id]) return; const t = tot[id] = tot[id] || {};
+      if (u === "g") t.g = (t.g || 0) + q; else if (u === "p") t.p = (t.p || 0) + q; })); }
+  return tot;
+}
+function vCourses() {
+  const mon = addD(cur, -wd(cur)), wk = ymd(mon), C = MN.courses[wk] = MN.courses[wk] || {};
+  const mid = MN.cMid !== 0, soi = MN.cSoir !== 0, tot = shopList(mon, mid, soi);
+  const ids = Object.keys(tot).sort((a, b) => ING[a][0].localeCompare(ING[b][0], "fr"));
+  const ex = MN.extra.filter(x => x.w === wk);
+  const n = ids.length + ex.length, done = ids.filter(id => C[id]).length + ex.filter(x => x.ok).length;
+  app.innerHTML = segMenus("courses") + weekNav(mon, "cw") +
+    `<div class="card"><div class="row2" style="margin:0"><label class="tgl"><input type="checkbox" id="cmid"${mid ? " checked" : ""}> Midis</label><label class="tgl"><input type="checkbox" id="csoir"${soi ? " checked" : ""}> Soirs</label></div>
+    <p class="note" style="margin:8px 0 0">${done} sur ${n} articles dans le panier. Ce que tu as déjà dans « Mon frigo » est signalé « à la maison ».</p></div>` +
+    Object.keys(RAYON).map(r => { const li = ids.filter(id => ING[id][1] === r); if (!li.length) return "";
+      return `<h2>${RAYON[r]}</h2><div class="card">${li.map(id => box("cr", id, C[id], esc(ING[id][0]) + (MN.frigo[id] ? ' <span class="tag">à la maison</span>' : ""), "", esc(qtyTxt(id, tot[id])))).join("")}</div>`; }).join("") +
+    `<h2>En plus</h2><div class="card">${ex.map(x => box("cx", x.id, x.ok, esc(x.t), "")).join("")}
+      <form id="cxf" class="addrow"><input type="text" id="cxt" placeholder="Ajouter un article" autocomplete="off" enterkeyhint="done"><button class="btn" aria-label="Ajouter">+</button></form></div>
+    <div class="row2"><button class="btn" id="cshare">Envoyer la liste</button><button class="btn ghost" id="creset">Tout décocher</button></div>
+    <p class="note">Oléagineux et graines : un sachet de 100 à 200 g dure plusieurs semaines. Vérifier l'étiquette : ni sel, ni huile ajoutée. Hors saison, légumes et herbes surgelés nature conviennent très bien.</p>`;
+  document.getElementById("cwp").onclick = () => { cur = addD(cur, -7); render(); };
+  document.getElementById("cwn").onclick = () => { cur = addD(cur, 7); render(); };
+  document.getElementById("cmid").onchange = e => { MN.cMid = e.target.checked ? 1 : 0; saveMN(); render(); };
+  document.getElementById("csoir").onchange = e => { MN.cSoir = e.target.checked ? 1 : 0; saveMN(); render(); };
+  app.querySelectorAll("input[data-g=cr]").forEach(i => i.onchange = () => { if (i.checked) C[i.dataset.id] = 1; else delete C[i.dataset.id]; saveMN(); render(); });
+  app.querySelectorAll("input[data-g=cx]").forEach(i => i.onchange = () => { const x = MN.extra.find(y => y.id === i.dataset.id); if (x) x.ok = i.checked; saveMN(); render(); });
+  document.getElementById("cxf").onsubmit = e => { e.preventDefault(); const t = document.getElementById("cxt").value.trim(); if (!t) return;
+    MN.extra.push({id: "x" + Date.now(), t, w: wk}); saveMN(); render(); document.getElementById("cxt").focus(); };
+  document.getElementById("creset").onclick = () => { MN.courses[wk] = {}; MN.extra = MN.extra.filter(x => x.w !== wk || !x.ok); saveMN(); render(); };
+  document.getElementById("cshare").onclick = async () => {
+    const txt = `Courses, semaine du ${mon.getDate()} ${MOIS[mon.getMonth()]}\n` + Object.keys(RAYON).map(r => { const li = ids.filter(id => ING[id][1] === r && !C[id]); return li.length ? `\n${RAYON[r]}\n` + li.map(id => `- ${ING[id][0]}${qtyTxt(id, tot[id]) ? " : " + qtyTxt(id, tot[id]) : ""}`).join("\n") : ""; }).join("") + (ex.some(x => !x.ok) ? "\n\nEn plus\n" + ex.filter(x => !x.ok).map(x => "- " + x.t).join("\n") : "");
+    try { if (navigator.share) await navigator.share({title: "Liste de courses", text: txt}); else { await navigator.clipboard.writeText(txt); flash("Liste copiée"); } } catch (e) {}
+  };
+}
+
+// ---------- Menu sur mesure à partir de ce que j'ai chez moi ----------
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
+const lc = id => ING[id][0].replace(/ \(.*\)$/, "").toLowerCase();
+const listFr = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " et " + a[a.length - 1];
+const de = w => /^[aeiouyéèêœh]/i.test(w) ? "d'" + w : "de " + w;
+const gTxt = (g, id) => g + " g " + de(lc(id));
+function weekProt(k) { const d = parse(k), mon = addD(d, -wd(d)), n = {oeufs: 0, viande: 0};
+  for (let i = 0; i < 7; i++) { const x = days[ymd(addD(mon, i))], kk = ymd(addD(mon, i)); if (!x || kk === k) continue;
+    const p = (x.menu && x.menu.soir && x.menu.soir.p) || x.soir; if (n[p] !== undefined) n[p]++; }
+  return n; }
+function genMenu(rep, k) {
+  const has = Object.keys(MN.frigo).filter(id => MN.frigo[id] && ING[id]), H = id => MN.frigo[id], K = k2 => has.filter(id => ING[id][2].k === k2);
+  const miss = [], ing = [], l = [], add = (id, q, u) => { ing.push([id, q, u]); if (!H(id)) miss.push(id); };
+  const herbs = K("herbe").filter(id => id !== "gingembre"), spices = K("epice").filter(id => id !== "poivre");
+  const acid = H("citron") ? "le jus d'un demi-citron" : H("cidre") ? "1 c. à café de vinaigre de cidre" : (miss.push("citron"), "le jus d'un demi-citron");
+  if (H("citron")) ing.push(["citron", .5, "p"]);
+  const oil = H("olive") ? "huile d'olive" : H("colza") ? "huile de colza" : (miss.push("olive"), "huile d'olive");
+  const S = seanceFor(parse(k));
+  if (rep === "midi") {
+    const vap = shuffle(K("leg").filter(id => ING[id][2].v)), crus = shuffle(has.filter(id => ING[id][2].c && ["leg", "cru", "feuille"].includes(ING[id][2].k)));
+    let plat = vap.slice(0, 2); if (!plat.length) { plat = [pick(["courgette", "carotte", "brocoli"])]; }
+    let cr = crus.filter(id => !plat.includes(id)).slice(0, 2); if (!cr.length) cr = [plat.includes("carotte") ? "concombre" : "carotte"];
+    const spOf = id => { const x = ING[id][2].sp; return x && H(x) ? lc(x) : null; }, sp = spOf(cr[0]) || (spices.length ? lc(pick(spices)) : "poivre");
+    cr.forEach(id => add(id, ING[id][2].c, id === "avocat" ? "p" : "g"));
+    l.push(["Crudités", listFr(cr.map(id => id === "avocat" ? "un demi-avocat en tranches" : gTxt(ING[id][2].c, id) + (ING[id][2].ct ? " " + ING[id][2].ct : ""))) + `. 1 c. à soupe d'${oil}, ${acid}, ${sp}.`]);
+    plat.forEach(id => add(id, ING[id][2].vp, "g"));
+    const q = S ? 80 : 60; add("quinoa", q, "g");
+    let p = listFr(plat.map(id => `${gTxt(ING[id][2].vp, id)}${ING[id][2].vt ? " " + ING[id][2].vt : ""} (${ING[id][2].v[0] === ING[id][2].v[1] ? ING[id][2].v[0] : ING[id][2].v[0] + " à " + ING[id][2].v[1]} min vapeur)`)) + ".";
+    if (H("oignon")) { ing.push(["oignon", .5, "p"]); p += ` Un demi-oignon émincé fondu à l'eau${H("ail") ? " avec une gousse d'ail" : ""}, couvert, 10 min.`; }
+    const ps = plat.map(spOf).find(x => x && x !== sp);
+    if (ps) p += ` Parfumer : ${ps}.`;
+    p += ` Sur ${q} g de quinoa (poids cru, 12 à 15 min de cuisson)${S ? ", portion des jours de séance" : ""}.`;
+    l.push(["Plat", p]);
+    if (H("tahini")) { ing.push(["tahini", 0, "x"]); l.push(["Sauce", `1 c. à soupe de tahini, ${acid}, 2 c. à soupe d'eau${H("curcuma") ? ", une pointe de curcuma" : ""}, poivre.`]); }
+    const ole = shuffle(K("ole")), gr = shuffle(K("graine")); let ds = [];
+    if (ole.length) { ds.push(gTxt(ING[ole[0]][2].c, ole[0])); ing.push([ole[0], ING[ole[0]][2].c, "g"]); }
+    if (gr.length) { ds.push(`1 c. à soupe de ${lc(gr[0])}`); ing.push([gr[0], ING[gr[0]][2].c, "g"]); }
+    if (!ds.length) { ds.push("25 g d'amandes"); add("amandes", 25, "g"); }
+    if (herbs.length) ds.push(lc(pick(herbs)));
+    l.push(["Dessus", cap(listFr(ds)) + `, un filet d'${oil}.`]);
+    return {t: `${cap(listFr(plat.map(lc)))} vapeur, quinoa${ole.length ? ", " + lc(ole[0]) : ""}`, l, ing, miss: [...new Set(miss)], warn: ""};
+  }
+  // soir
+  const n = weekProt(k), ok = p => p === "poisson" || n[p] < 2;
+  const prots = has.filter(id => ["poisson", "viande", "oeufs"].includes(ING[id][2].k)), okp = prots.filter(id => ok(ING[id][2].k === "oeufs" ? "oeufs" : ING[id][2].k));
+  let warn = "", pid;
+  if (okp.length) { const fish = okp.filter(id => ING[id][2].k === "poisson"); pid = fish.length && Math.random() < .7 ? pick(fish) : pick(okp); }
+  else if (prots.length) { pid = pick(prots); warn = `Cette semaine, tu as déjà eu ${ING[pid][2].k === "oeufs" ? "des œufs" : "de la viande"} 2 fois : le poisson serait plus dans le régime.`; }
+  else { pid = pick(["cabillaud", "saumon", "lieu"]); }
+  const o = ING[pid][2], kind = o.k === "oeufs" ? "oeufs" : o.k, herb = herbs.length ? lc(pick(herbs)) : "", hb = herb ? herb + ", " : "";
+  let pr, title;
+  if (kind === "oeufs") { add("oeufs", 2, "p"); pr = `2 œufs à la coque : dans l'eau frémissante 3 min (4 min s'ils sortent du frigo). ${cap(hb)}poivre.`; title = "Œufs à la coque"; }
+  else { add(pid, o.g, "g"); const raw = o.cru && (!o.v || Math.random() < .5);
+    if (raw && pid === "boeuf") { pr = `${o.g} g de bœuf en tranches très fines (20 min au congélateur avant, c'est plus facile). Arroser d'${oil} et de citron, ${hb}poivre.`; title = "Carpaccio de bœuf"; }
+    else if (raw) { pr = `${gTxt(o.g, pid)} extra-frais sans peau, en petits dés au couteau. Mélanger avec ${acid}, 1 c. à soupe d'${oil}, ${hb}poivre. Servir aussitôt, bien frais.`; title = "Tartare de " + lc(pid); }
+    else { pr = `${gTxt(o.g, pid)}, ${o.v[0]} à ${o.v[1]} min à la vapeur${kind === "viande" ? " (bien cuit à cœur)" : ""}. ${cap(hb + (H("gingembre") && Math.random() < .5 ? "gingembre râpé, " : "") + acid)}, poivre.`; title = cap(lc(pid)) + " vapeur"; }
+    title = title.replace(/ de ([aeiouyéèêœh])/i, " d'$1"); }
+  l.push(["Protéine", pr]);
+  const fe = K("feuille"); let f = fe.length ? pick(fe) : "salade"; add(f, 80, "g");
+  const ex = shuffle(has.filter(id => ["cru"].includes(ING[id][2].k) || (ING[id][2].c && ["carotte", "fenouil", "celeri", "poivron", "champignons"].includes(id)))).slice(0, 1);
+  ex.forEach(id => add(id, id === "avocat" ? .5 : Math.min(100, ING[id][2].c), id === "avocat" ? "p" : "g"));
+  l.push(["Salade", gTxt(80, f) + (ex.length ? ` et ${ex[0] === "avocat" ? "un demi-avocat" : gTxt(Math.min(100, ING[ex[0]][2].c), ex[0]) + (ING[ex[0]][2].ct ? " " + ING[ex[0]][2].ct : "")}` : "") + "."]);
+  ["olive", "colza", "cidre"].forEach(id => H(id) ? ing.push([id, 0, "x"]) : miss.push(id));
+  l.push(["Assaisonnement", VINAIG]);
+  return {t: `${title}, ${lc(f)}${ex.length ? " et " + lc(ex[0]) : ""}`, p: kind, l, ing, miss: [...new Set(miss)], warn};
+}
+function vFrigo() {
+  const tk = ymd(new Date()); if (!MSUB.day || MSUB.day < tk) MSUB.day = tk;
+  const n = Object.keys(MN.frigo).filter(id => MN.frigo[id]).length, G = MSUB.gen;
+  const dOpts = Array.from({length: 7}, (_, i) => addD(new Date(), i));
+  app.innerHTML = segMenus("frigo") + `
+  <div class="card"><p style="margin:0">Coche ce que tu as chez toi. L'appli compose un menu qui suit le régime avec ces ingrédients, et te dit ce qui manque.</p>
+    <div class="grid2" style="margin-top:12px"><div><label class="f" for="grep">Repas</label><select id="grep"><option value="midi"${MSUB.rep === "midi" ? " selected" : ""}>Midi</option><option value="soir"${MSUB.rep === "soir" ? " selected" : ""}>Soir</option></select></div>
+    <div><label class="f" for="gday">Pour</label><select id="gday">${dOpts.map(d => `<option value="${ymd(d)}"${ymd(d) === MSUB.day ? " selected" : ""}>${ymd(d) === tk ? "Aujourd'hui" : cap(fmt(d))}</option>`).join("")}</select></div></div>
+    <button class="btn" id="ggo" style="width:100%;margin-top:12px">${G ? "Une autre idée" : "Proposer un menu"}</button></div>
+  ${G ? `<div class="card gres"><div class="mlab">${MSUB.rep === "midi" ? "Midi" : "Soir"} · ${MSUB.day === tk ? "aujourd'hui" : fmt(parse(MSUB.day))}</div><p class="mt">${esc(G.t)}</p>
+    ${G.warn ? `<p class="note" style="color:var(--c)">${esc(G.warn)}</p>` : ""}${menuHtml(G)}
+    ${G.miss.length ? `<p class="note" style="margin:10px 0 0"><b style="color:var(--ink)">Il te manque :</b> ${esc(listFr(G.miss.map(lc)))}.</p>` : `<p class="note" style="margin:10px 0 0">Tu as tout ce qu'il faut.</p>`}
+    <div class="row2">${G.miss.length ? `<button class="btn ghost" id="gadd">Ajouter aux courses</button>` : ""}<button class="btn" id="gkeep">Garder ce menu</button></div></div>` : ""}
+  <div class="frow"><input type="search" id="gq" placeholder="Chercher un ingrédient" autocomplete="off"><button class="pill" id="gclr" type="button">Tout décocher</button></div>
+  <p class="note" id="gmsg" style="margin:6px 4px 0">${n} ingrédient${n > 1 ? "s" : ""} chez toi.</p>
+  ${FRIGO_CATS.map(([nm, f]) => { const li = Object.keys(ING).filter(f); return `<h2>${nm}</h2><div class="chips">${li.map(id => `<button type="button" class="chip${MN.frigo[id] ? " on" : ""}" data-i="${id}" aria-pressed="${MN.frigo[id] ? "true" : "false"}">${esc(ING[id][0])}</button>`).join("")}</div>`; }).join("")}`;
+  document.getElementById("grep").onchange = e => { MSUB.rep = e.target.value; MSUB.gen = null; render(); };
+  document.getElementById("gday").onchange = e => { MSUB.day = e.target.value; MSUB.gen = null; render(); };
+  document.getElementById("ggo").onclick = () => { MSUB.gen = genMenu(MSUB.rep, MSUB.day); render(); window.scrollTo(0, 0); };
+  const kp = document.getElementById("gkeep"); if (kp) kp.onclick = () => { const x = day(MSUB.day); x.menu = x.menu || {}; const {miss, warn, ...m} = G; x.menu[MSUB.rep] = m;
+    if (MSUB.rep === "soir") x.soir = m.p; saveDay(MSUB.day); flash("Menu gardé"); cur = parse(MSUB.day); MSUB.gen = null; location.hash = "menus"; };
+  const ad = document.getElementById("gadd"); if (ad) ad.onclick = () => { const wk = ymd(addD(parse(MSUB.day), -wd(parse(MSUB.day))));
+    G.miss.forEach(id => { if (!MN.extra.some(x => x.w === wk && x.t === ING[id][0])) MN.extra.push({id: "x" + Date.now() + id, t: ING[id][0], w: wk}); }); saveMN(); flash("Ajouté aux courses"); };
+  document.getElementById("gclr").onclick = () => { MN.frigo = {}; saveMN(); MSUB.gen = null; render(); };
+  app.querySelectorAll(".chip").forEach(b => b.onclick = () => { const id = b.dataset.i; if (MN.frigo[id]) delete MN.frigo[id]; else MN.frigo[id] = 1; saveMN();
+    b.classList.toggle("on", !!MN.frigo[id]); b.setAttribute("aria-pressed", MN.frigo[id] ? "true" : "false");
+    const c = Object.keys(MN.frigo).length; document.getElementById("gmsg").textContent = `${c} ingrédient${c > 1 ? "s" : ""} chez toi.`; });
+  const q = document.getElementById("gq"), msg = document.getElementById("gmsg");
+  q.oninput = () => { const v = norm(q.value); let shown = 0;
+    app.querySelectorAll(".chip").forEach(b => { const s = !v || norm(ING[b.dataset.i][0]).includes(v) || norm(b.dataset.i).includes(v); b.hidden = !s; if (s) shown++; });
+    app.querySelectorAll(".chips").forEach(c => { const h = ![...c.children].some(b => !b.hidden); c.hidden = h; c.previousElementSibling.hidden = h; });
+    const bad = v.length > 2 && INTERDIT.find(r => r[0].test(v));
+    msg.innerHTML = bad && !shown ? `<b style="color:var(--c)">Pas dans le régime :</b> on supprime ${bad[1]}.` : v && !shown ? "Pas encore dans la liste. Ajoute-le à tes courses dans l'onglet Courses si besoin." : `${Object.keys(MN.frigo).length} ingrédients chez toi.`; };
+}
+
+const VIEWS = {aujourdhui: vToday, regime: vRegime, menus: vMenus, courses: vCourses, frigo: vFrigo, suivi: vSuivi, feuille: vFeuille};
+const TABOF = {courses: "menus", frigo: "menus"};
 function render() {
   if (!P) return;
   const v = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : "aujourdhui";
-  document.querySelectorAll("#tabs a").forEach(a => a.classList.toggle("on", a.dataset.v === v));
+  document.querySelectorAll("#tabs a").forEach(a => a.classList.toggle("on", a.dataset.v === (TABOF[v] || v)));
   VIEWS[v]();
   app.insertAdjacentHTML("beforeend", '<p class="credit">Développée par Dilahk</p>');
 }
