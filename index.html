@@ -813,7 +813,7 @@ const ABOUT = `<div class="ab">
 <h2>Le sport</h2>
 <div class="card">Des séances courtes et progressives, sans saut ni matériel : haut du corps, ventre, jambes en douceur, et une séance « corps entier » optionnelle le samedi. Une séance guidée avec minuteur et animations montre chaque mouvement, et des tests de forme mesurent les progrès aux semaines 1, 4, 8 et 13.</div>
 <div class="card warn"><b>À savoir :</b> ce programme reprend les conseils d'un naturopathe, ce n'est pas un avis médical. Certains compléments contiennent de l'iode : demande l'avis de ton médecin avant de commencer, surtout en cas de souci de thyroïde, de traitement en cours ou de grossesse.</div>
-<p class="note" style="text-align:center;margin-top:14px">Tes données restent sur ton téléphone. Rien n'est envoyé sur Internet.</p>
+<p class="note" style="text-align:center;margin-top:14px">Tes données (poids, mesures, menus) restent sur ton téléphone. Seul un compteur anonyme, sans cookie, compte les ouvertures de l'appli.</p>
 </div>`;
 function showAbout() {
   vs.innerHTML = `<div class="vs-bg"></div><div class="vs-in"><div class="vs-h"><b></b><button type="button" class="vs-x" aria-label="Fermer">×</button></div>${ABOUT}</div>`;
@@ -1322,5 +1322,6 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 }
 </script>
+<script data-goatcounter="https://nutrisport.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
