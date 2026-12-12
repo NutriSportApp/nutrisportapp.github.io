@@ -217,6 +217,21 @@ input[type=text],input[type=search]{font:inherit;font-size:16px;height:48px;bord
 .ck>div{flex:1}.ck b{display:block;font-weight:600}.ck span{display:block;color:var(--mute);font-size:14px;line-height:1.4}
 .ck em{font-style:normal;font-weight:700;color:var(--g);font-size:14px;white-space:nowrap;padding-top:1px}
 .ck[hidden],.cks[hidden]{display:none}
+.illc{display:flex;gap:10px;align-items:flex-start}.illc .illu{width:44%;max-width:200px;flex:none;height:auto}
+.illc ol{margin:0;padding:0;list-style:none;counter-reset:m;flex:1}.illc li{counter-increment:m;position:relative;padding:6px 0 6px 30px;font-size:14px;line-height:1.4;border-top:1px solid var(--line)}.illc li:first-child{border-top:0}
+.illc li::before{content:counter(m);position:absolute;left:0;top:7px;width:20px;height:20px;border-radius:50%;background:var(--m);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
+.illc li b{display:block}
+.illn{font-size:13px;color:var(--mute);margin:8px 0 0}
+.forme .bil{margin:6px 0 4px;font-size:17px;font-weight:600;line-height:1.35}
+.fm{border-top:1px solid var(--line);padding:12px 0 2px;margin-top:10px}.fm p{margin:6px 0;font-size:15px;line-height:1.45}
+.fh{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.fh em{font-style:normal;font-weight:800;font-size:22px;font-variant-numeric:tabular-nums}
+.gauge{position:relative;height:10px;border-radius:99px;margin:10px 0 4px;background:linear-gradient(90deg,#5b9bd5 0 14%,#2e9e6a 14% 40%,#f39c38 40% 60%,#e8743b 60% 80%,#d4432d 80%)}
+.gauge i{position:absolute;top:-5px;width:4px;height:20px;margin-left:-2px;border-radius:2px;background:var(--ink);box-shadow:0 0 0 2px var(--card)}
+.gl{position:relative;height:14px;font-size:11px;color:var(--mute);font-variant-numeric:tabular-nums}.gl span{position:absolute;transform:translateX(-50%)}.gl span:first-child{transform:none}.gl span:last-child{transform:translateX(-100%)}
+.lv{display:inline-block;font-size:12px;font-weight:800;border-radius:99px;padding:1px 9px;margin-right:4px;vertical-align:1px}
+.lv0{background:var(--gs);color:var(--g)}.lv1{background:color-mix(in srgb,var(--m) 22%,transparent);color:light-dark(#9a5a10,#f6b866)}.lv2{background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c)}
+.evg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.evg div{background:var(--card2);border-radius:12px;padding:8px 10px}.evg span{display:block;font-size:12px;color:var(--mute)}.evg b{font-size:17px;font-variant-numeric:tabular-nums}
+.evg b.dn{color:var(--g)}.evg b.up{color:var(--c)}
 </style>
 </head>
 <body>
@@ -677,7 +692,10 @@ function vSuivi() {
   <div class="kpis"><div class="kpi"><b>${last ? f1(last[1]) + " kg" : "–"}</b><span>Poids actuel</span></div><div class="kpi"><b>${lost !== null ? (lost >= 0 ? "−" : "+") + f1(Math.abs(lost)) + " kg" : "–"}</b><span>Depuis le départ</span></div><div class="kpi"><b>${ses} / ${plan || 4}</b><span>Séances cette semaine</span></div></div>
   ${lost !== null && pts.length > 1 ? `<div class="card" style="padding:10px 14px"><div class="note">Vers l'objectif de 10 kg</div><div style="height:12px;background:var(--gs);border-radius:99px;margin-top:6px;overflow:hidden"><div style="height:100%;width:${Math.max(0, Math.min(100, lost * 10))}%;background:var(--m)"></div></div></div>` : ""}
   <div class="card"><b>Évolution du poids</b>${pts.length > 1 ? `<div class="fig"><svg id="sg" role="img" aria-label="Courbe du poids"></svg></div>` : `<p class="note" style="margin:4px 0 0">La courbe apparaît après deux pesées. Conseil : se peser le lundi matin, à jeun.</p>`}</div>
+  <h2>Mon état de forme</h2>${formeHtml()}
   <h2>Nouvelle mesure</h2>
+  <div class="card"><b>Où prendre les mesures</b><div class="illc" style="margin-top:8px">${mesuresIllu()}<ol>${ILLU_TXT.map(x => `<li><b>${x[0]}</b>${x[1]}</li>`).join("")}</ol></div>
+    <p class="illn">Mètre ruban de couturière, bien à plat et à l'horizontale, sans serrer. Debout, le matin à jeun, sur la peau, toujours au même endroit.</p></div>
   <form class="card" id="fm"><label class="f" for="md">Date</label><input type="date" id="md" value="${k}">
     <div class="grid2" style="margin-top:10px">${FIELDS.map(f => `<div><label class="f" for="m-${f[0]}">${f[1]}</label><input type="number" inputmode="decimal" step="0.1" min="0" id="m-${f[0]}" value="${num(D[f[0]]) ?? ""}"></div>`).join("")}</div>
     <button class="btn" style="margin-top:12px;width:100%">Enregistrer</button></form>
@@ -690,7 +708,7 @@ function vSuivi() {
     <p class="note" style="margin:6px 0 0">${bkTxt()}</p>
     <div class="row2"><button class="btn" id="bx">Exporter</button><button class="btn ghost" id="bi">Importer</button></div>
     <input type="file" id="bf" accept=".json,application/json" hidden></div>`;
-  document.getElementById("bx").onclick = exportData;
+  bindForme(); document.getElementById("bx").onclick = exportData;
   document.getElementById("bi").onclick = () => document.getElementById("bf").click();
   document.getElementById("bf").onchange = e => { const f = e.target.files[0]; if (f) importData(f); e.target.value = ""; };
   const md = document.getElementById("md");
@@ -750,7 +768,7 @@ function bkTxt() {
 }
 async function exportData() {
   const name = "mon-programme-sauvegarde-" + ymd(new Date()) + ".json";
-  const blob = new Blob([JSON.stringify({app: "mon-programme", version: 1, exporte_le: new Date().toISOString(), days, todo, menus: MN}, null, 1)], {type: "application/json"});
+  const blob = new Blob([JSON.stringify({app: "mon-programme", version: 1, exporte_le: new Date().toISOString(), days, todo, menus: MN, profil: PF}, null, 1)], {type: "application/json"});
   const file = new File([blob], name, {type: "application/json"});
   try {
     if (navigator.canShare && navigator.canShare({files: [file]})) await navigator.share({files: [file], title: name});
@@ -765,7 +783,7 @@ function importData(f) {
     if (!j || typeof j.days !== "object" || j.days === null) { flash("Ce fichier n'est pas une sauvegarde de l'appli"); return; }
     const n = Object.keys(j.days).length;
     if (!confirm(`Remplacer les données de ce téléphone par cette sauvegarde (${n} jour${n > 1 ? "s" : ""}${j.exporte_le ? ", du " + fmt(new Date(j.exporte_le)) : ""}) ?`)) return;
-    days = j.days; todo = j.todo || {}; if (j.menus && typeof j.menus === "object") { MN = Object.assign({frigo: {}, courses: {}, extra: []}, j.menus); saveMN(); } saved(); flash("Sauvegarde importée"); render();
+    days = j.days; todo = j.todo || {}; if (j.menus && typeof j.menus === "object") { MN = Object.assign({frigo: {}, courses: {}, extra: []}, j.menus); saveMN(); } if (j.profil && typeof j.profil === "object") { PF = j.profil; savePF(); } saved(); flash("Sauvegarde importée"); render();
   };
   r.readAsText(f);
 }
@@ -1204,6 +1222,83 @@ function vCuisson() {
   q.oninput = () => { const v = norm(q.value);
     app.querySelectorAll(".ck").forEach(x => x.hidden = !!v && !x.dataset.s.includes(v));
     app.querySelectorAll(".cks").forEach(c => { const h = ![...c.children].some(x => !x.hidden); c.hidden = h; c.previousElementSibling.hidden = h; }); };
+}
+
+// ---------- Suivi : où prendre les mesures, profil (taille, sexe) et état de forme indicatif ----------
+const PKEY = "prog-profil";
+let PF = {}; try { PF = JSON.parse(localStorage.getItem(PKEY) || "{}"); } catch (e) {}
+const savePF = () => { try { localStorage.setItem(PKEY, JSON.stringify(PF)); } catch (e) {} };
+
+// Silhouette de face, trois mètres ruban : 1 poitrine, 2 taille, 3 hanches.
+function mesuresIllu() {
+  const tape = (y, x1, x2, n) => { const cx = (x1 + x2) / 2, rx = (x2 - x1) / 2;
+    return `<path d="M${x1} ${y}A${rx} 6 0 0 0 ${x2} ${y}" fill="none" stroke="var(--m)" stroke-width="3" stroke-dasharray="1 0"/>
+      <path d="M${x1} ${y}A${rx} 6 0 0 1 ${x2} ${y}" fill="none" stroke="var(--m)" stroke-width="2" stroke-dasharray="3 3" opacity=".55"/>
+      <line x1="${x2 + 4}" y1="${y + 3}" x2="166" y2="${y + 3}" stroke="var(--m)" stroke-width="1.5"/>
+      <circle cx="176" cy="${y + 3}" r="10" fill="var(--m)"/><text x="176" y="${y + 7.5}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${n}</text>`; };
+  return `<svg class="illu" viewBox="0 0 200 300" role="img" aria-label="Où placer le mètre ruban : 1 poitrine, 2 taille, 3 hanches">
+    <g fill="var(--gs)" stroke="var(--g)" stroke-width="2" stroke-linejoin="round">
+      <path d="M134 61Q147 63 149 76L157 140Q158 151 152 152Q147 152 146 144L139 98Z"/><path d="M66 61Q53 63 51 76L43 140Q42 151 48 152Q53 152 54 144L61 98Z"/>
+      <path d="M102 174H135Q134 210 128 240L124 287H110L106 240Q103 210 102 174Z"/><path d="M98 174H65Q66 210 72 240L76 287H90L94 240Q97 210 98 174Z"/>
+      <path d="M66 61Q100 51 134 61L136 100Q131 124 127 135Q134 155 135 176H65Q66 155 73 135Q69 124 64 100Z"/>
+      <rect x="93" y="40" width="14" height="16" rx="3"/><circle cx="100" cy="27" r="16"/>
+    </g>
+    <circle cx="100" cy="137" r="1.6" fill="var(--g)"/>
+    ${tape(96, 64, 136, 1)}${tape(135, 73, 127, 2)}${tape(166, 67, 134, 3)}
+  </svg>`;
+}
+const ILLU_TXT = [
+  ["Poitrine", "Sous les aisselles, à la hauteur des mamelons, bras le long du corps."],
+  ["Taille", "Au niveau du nombril, entre le bas des côtes et le haut des hanches, après avoir soufflé normalement, sans rentrer le ventre."],
+  ["Hanches", "Autour de la partie la plus large des fesses, pieds joints."]
+];
+
+// Seuils indicatifs de l'OMS et usuels (pas un diagnostic).
+const IMC_CAT = [[18.5, "Maigreur", "#5b9bd5"], [25, "Corpulence normale", "#2e9e6a"], [30, "Surpoids", "#f39c38"], [35, "Obésité modérée", "#e8743b"], [40, "Obésité sévère", "#d4432d"], [99, "Obésité massive", "#a8321f"]];
+const lastOf = f => { const k = Object.keys(days).filter(x => num(days[x][f]) !== null).sort(); return k.length ? {first: num(days[k[0]][f]), last: num(days[k[k.length - 1]][f]), d0: k[0], d1: k[k.length - 1], n: k.length} : null; };
+const sgn = (v, u) => (v > 0 ? "+" : v < 0 ? "−" : "") + f1(Math.abs(v)) + " " + u;
+function lvl(c, t) { return `<span class="lv lv${c}">${t}</span>`; }
+function formeHtml() {
+  const h = num(PF.stature), sx = PF.sexe, P = lastOf("poids"), W = lastOf("taille"), C = lastOf("poitrine"), Hh = lastOf("hanches");
+  const prof = `<div class="card"><b>Mon profil</b><p class="note" style="margin:2px 0 10px">Pour calculer l'IMC et lire les mesures. Reste sur ce téléphone.</p>
+    <div class="grid2"><div><label class="f" for="pf-st">Ma taille (hauteur, cm)</label><input type="number" inputmode="numeric" min="100" max="230" id="pf-st" value="${h ?? ""}" placeholder="ex. 178"></div>
+    <div><label class="f" for="pf-sx">Je suis</label><select id="pf-sx"><option value="">Choisir…</option><option value="h"${sx === "h" ? " selected" : ""}>Un homme</option><option value="f"${sx === "f" ? " selected" : ""}>Une femme</option></select></div></div></div>`;
+  if (!P) return prof + `<div class="card"><b>Mon état de forme</b><p class="note" style="margin:4px 0 0">Enregistre une première pesée ci-dessous pour voir ton analyse.</p></div>`;
+  const out = [];
+  if (h) { const m = h / 100, imc = P.last / (m * m), imc0 = P.first / (m * m), ci = IMC_CAT.findIndex(c => imc < c[0]), cat = IMC_CAT[ci];
+    const pos = Math.max(0, Math.min(100, (imc - 15) / 25 * 100)), lo = 18.5 * m * m, hi = 24.9 * m * m;
+    out.push(`<div class="fm"><div class="fh"><b>IMC</b><em style="color:${cat[2]}">${f1(Math.round(imc * 10) / 10)}</em></div>
+      <div class="gauge"><i style="left:${pos}%"></i></div><div class="gl">${[[15, "15"], [18.5, "18,5"], [25, "25"], [30, "30"], [35, "35"], [40, "40"]].map(x => `<span style="left:${(x[0] - 15) / 25 * 100}%">${x[1]}</span>`).join("")}</div>
+      <p>${lvl(ci === 1 ? 0 : ci === 2 || ci === 0 ? 1 : 2, cat[1])} Poids de forme pour ta taille (IMC 18,5 à 25) : <b>${Math.round(lo)} à ${Math.round(hi)} kg</b>.${P.last > hi ? ` Il te reste environ <b>${f1(Math.round((P.last - hi) * 10) / 10)} kg</b> pour l'atteindre.` : ""}${P.n > 1 ? ` Depuis le départ : IMC ${sgn(Math.round((imc - imc0) * 10) / 10, "")}.`.replace(" .", ".") : ""}</p></div>`); }
+  if (W) { const lim = sx === "f" ? [80, 88] : sx === "h" ? [94, 102] : null;
+    const c = lim ? (W.last < lim[0] ? 0 : W.last < lim[1] ? 1 : 2) : null;
+    let t = `<div class="fm"><div class="fh"><b>Tour de taille</b><em>${f1(W.last)} cm</em></div><p>`;
+    t += lim ? `${lvl(c, ["Bon", "Un peu élevé", "Élevé"][c])} Repères : moins de ${lim[0]} cm ${sx === "f" ? "pour une femme" : "pour un homme"}, élevé au-delà de ${lim[1]} cm. C'est la mesure qui reflète le mieux la graisse du ventre.` : `Indique si tu es un homme ou une femme pour avoir les repères.`;
+    if (h) { const r = W.last / h; t += `<br>Tour de taille ÷ hauteur : <b>${(Math.round(r * 100) / 100).toLocaleString("fr-FR")}</b> ${lvl(r < .5 ? 0 : r < .6 ? 1 : 2, r < .5 ? "Bon" : r < .6 ? "À surveiller" : "Élevé")} (repère : moins de 0,5, soit un tour de taille inférieur à la moitié de ta hauteur).`; }
+    out.push(t + `</p></div>`); }
+  if (W && Hh) { const r = W.last / Hh.last, lim = sx === "f" ? .85 : .9;
+    out.push(`<div class="fm"><div class="fh"><b>Taille ÷ hanches</b><em>${(Math.round(r * 100) / 100).toLocaleString("fr-FR")}</em></div><p>${sx ? lvl(r <= lim ? 0 : 1, r <= lim ? "Bon" : "Élevé") + ` Repère : ${String(lim).replace(".", ",")} ou moins ${sx === "f" ? "pour une femme" : "pour un homme"}. Plus il est bas, moins la graisse se concentre sur le ventre.` : "Indique si tu es un homme ou une femme pour avoir le repère."}</p></div>`); }
+  const ev = [["Poids", P, "kg"], ["Tour de taille", W, "cm"], ["Tour de poitrine", C, "cm"], ["Tour de hanches", Hh, "cm"]].filter(x => x[1] && x[1].n > 1);
+  if (ev.length) { const d0 = parse(ev[0][1].d0);
+    out.push(`<div class="fm"><div class="fh"><b>Évolution depuis le ${d0.getDate()} ${MOIS[d0.getMonth()]}</b></div><div class="evg">${ev.map(([n, x, u]) => { const dv = Math.round((x.last - x.first) * 10) / 10; return `<div><span>${n}</span><b class="${dv < 0 ? "dn" : dv > 0 ? "up" : ""}">${sgn(dv, u)}</b></div>`; }).join("")}</div></div>`); }
+  const tk = Object.keys(days).filter(k => days[k].tests && Object.keys(days[k].tests).length).sort();
+  if (tk.length > 1) { const a = days[tk[0]].tests, b = days[tk[tk.length - 1]].tests;
+    const li = [["test_pompes", "Pompes", ""], ["test_gainage", "Gainage", " s"], ["test_pont", "Pont", " s"]].filter(x => num(a[x[0]]) !== null && num(b[x[0]]) !== null)
+      .map(x => `<div><span>${x[1]}</span><b class="${b[x[0]] > a[x[0]] ? "dn" : ""}">${num(a[x[0]])} → ${num(b[x[0]])}${x[2]}</b></div>`);
+    if (li.length) out.push(`<div class="fm"><div class="fh"><b>Condition physique</b></div><div class="evg">${li.join("")}</div></div>`); }
+  // Bilan en une phrase
+  let bil = [];
+  if (h) { const imc = P.last / ((h / 100) ** 2); bil.push(imc < 18.5 ? "ton poids est un peu bas pour ta taille" : imc < 25 ? "ton poids est dans la zone de forme pour ta taille" : imc < 30 ? "tu es en léger surpoids d'après l'IMC" : "l'IMC indique une surcharge pondérale"); }
+  if (W && h) bil.push(W.last / h < .5 ? "ton tour de taille est bon" : "réduire le tour de taille reste la priorité");
+  if (P.n > 1 && P.last < P.first) bil.push(`tu as déjà perdu ${f1(Math.round((P.first - P.last) * 10) / 10)} kg`);
+  const head = bil.length ? `<p class="bil">${cap(listFr(bil))}.</p>` : "";
+  return prof + `<div class="card forme"><b>Mon état de forme</b>${head}${out.join("") || `<p class="note" style="margin:4px 0 0">Renseigne ta taille ci-dessus pour calculer l'IMC.</p>`}
+    <p class="note" style="margin:12px 0 0">Analyse indicative, à partir de repères de l'OMS. L'IMC ne distingue pas le muscle de la graisse. Ce n'est pas un avis médical.</p></div>`;
+}
+function bindForme() {
+  const st = document.getElementById("pf-st"), sx = document.getElementById("pf-sx");
+  if (st) st.onchange = () => { const v = num(st.value); if (v !== null && v >= 100 && v <= 230) PF.stature = v; else delete PF.stature; savePF(); flash("Enregistré"); render(); };
+  if (sx) sx.onchange = () => { if (sx.value) PF.sexe = sx.value; else delete PF.sexe; savePF(); flash("Enregistré"); render(); };
 }
 
 const VIEWS = {aujourdhui: vToday, regime: vRegime, menus: vMenus, courses: vCourses, frigo: vFrigo, cuisson: vCuisson, suivi: vSuivi, feuille: vFeuille};
